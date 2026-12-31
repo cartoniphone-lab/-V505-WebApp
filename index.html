@@ -338,6 +338,15 @@ function channel20(data){
  }
  return best||{note:'Non confermato · servono almeno due massimi e due minimi coerenti con bordi paralleli.'};
 }
+function figureVolume(data,f){
+ const i=f.hit??data.length-1,ref=data.slice(i-20,i),v=data[i].volume;
+ const label=f.hit===null?'Volume ultima seduta':'Volume alla rottura';
+ if(i<20||![...ref,data[i]].every(r=>Number.isFinite(r.volume)&&r.volume>=0))return label+' · dati insufficienti';
+ const avg=ref.reduce((s,r)=>s+r.volume,0)/20;
+ if(!avg)return label+' · media nulla';
+ const ratio=v/avg;
+ return label+' · '+ratio.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:3})+'× la media delle 20 sedute precedenti · '+(ratio>1.5?'elevato':ratio>1?'sopra la media':ratio===1?'in media':'sotto la media');
+}
 function figures21(data){
  const n=data.length-1,begin=Math.max(0,n-90),p=[],items=[];
  if(n<28)return {items,note:'Servono almeno 29 sedute.'};
@@ -358,19 +367,31 @@ function figures21(data){
    if(a.i<20||z.i-a.i<6||z.i-a.i>60||pts.some((q,j)=>j&&q.i-pts[j-1].i<2))continue;
    const move=data[a.i-1].close/data[a.i-20].close-1;
    if(Math.abs(move)<.03)continue;
-   const dir=Math.sign(move),scale=a.v,cont=size===4;
+   const dir=Math.sign(move),scale=a.v;
+   let cont=size===4;
    let name,target,stop;
    if(cont){
     const [u,v,w,x]=a.d>0?[a,c,b,d]:[b,d,a,c];
     const upper=line(u,v),lower=line(w,x),dh=(v.v-u.v)/scale,dl=(x.v-w.v)/scale;
     if(upper(n)<=lower(n)||upper(a.i)-lower(a.i)<scale*.03)continue;
-    if(Math.abs(dh)<=.01&&Math.abs(dl)<=.01)name='Rettangolo';
-    else if(dh<-.01&&dl>.01)name='Triangolo simmetrico';
+    const base=data[a.i-10].close,impulse=dir*(a.v-base);
+    const retrace=Math.max(...pts.map(q=>dir*(a.v-q.v)));
+    const pole=dir*(data[a.i-1].close/base-1)>=.08&&impulse>0&&retrace<=.6*impulse&&z.i-a.i<=20;
+    const H=(upper(z.i)-upper(a.i))/scale,L=(lower(z.i)-lower(a.i))/scale;
+    const ratio=(upper(z.i)-lower(z.i))/(upper(a.i)-lower(a.i));
+    if(pole&&dir*H<-.01&&dir*L<-.01&&Math.abs(H-L)<=.01&&ratio>=.8&&ratio<=1.2)name='Bandiera';
+    else if(H*L>0&&Math.min(Math.abs(H),Math.abs(L))>.01&&ratio<=.75){
+     name=H>0?'Cuneo ascendente':'Cuneo discendente';
+     cont=dir*H<0;
+    }
+    else if(Math.abs(dh)<=.01&&Math.abs(dl)<=.01)name='Rettangolo';
+    else if(dh<-.01&&dl>.01)name=pole?'Pennant':'Triangolo simmetrico';
     else if(Math.abs(dh)<=.01&&dl>.01&&dir>0)name='Triangolo ascendente';
     else if(Math.abs(dl)<=.01&&dh<-.01&&dir<0)name='Triangolo discendente';
     else continue;
     if(data.slice(a.i,z.i+1).some((r,j)=>r.close>upper(a.i+j)+scale*.01||r.close<lower(a.i+j)-scale*.01))continue;
-    target=dir>0?upper:lower;stop=dir>0?lower:upper;
+    const upward=(cont?dir:-dir)>0;
+    target=upward?upper:lower;stop=upward?lower:upper;
    }else{
     if(a.d!==dir||Math.abs(a.v-z.v)>scale*.02)continue;
     if(size===3){
@@ -391,8 +412,10 @@ function figures21(data){
     if(diff>0&&hit===null)hit=i;
    }
    if(bad||(hit===null&&end!==p.length)||items.some(t=>t.name===name))continue;
-   const lines=[target,...(cont?[stop]:[])].map(f=>[[cont?a.i:b.i,f(cont?a.i:b.i)],[n,f(n)]]);
-   items.push({name,pts,lines,side,cont,hit,level:target(n),known:Math.max(z.i+2,hit??0)});
+   const left=size===4?a.i:b.i;
+   const lines=[target,...(size===4?[stop]:[])].map(f=>[[left,f(left)],[n,f(n)]]);
+   const poleStart=['Bandiera','Pennant'].includes(name)?{i:a.i-10,v:data[a.i-10].close}:null;
+   items.push({name,pts:poleStart?[poleStart,...pts]:pts,lines,side,cont,hit,level:target(n),known:Math.max(z.i+2,hit??0)});
   }
  }
  items.sort((a,b)=>Number(b.hit!==null)-Number(a.hit!==null)||b.known-a.known||b.pts.length-a.pts.length);
@@ -418,9 +441,9 @@ function render16(box,row,node,data,clearFn){
  const pick=node(panel,'select','');pick.setAttribute('aria-label','Figura sul grafico');pick.style.cssText='width:100%;margin-top:8px';
  fig.items.forEach((f,i)=>{node(pick,'option',f.name).value=i});
  node(pick,'option','Nascondi figure').value='off';pick.hidden=!fig.items.length;
- const report=node(panel,'p',''),guide=node(panel,'details','');
+ const report=node(panel,'p',''),volReport=node(panel,'p',''),guide=node(panel,'details','');
  node(guide,'summary','Criteri di riconoscimento');
- node(guide,'p','Ricerca sulle ultime 91 sedute, indipendente dallo zoom. Estremi locali con due sedute per lato, ultimo estremo entro 15 sedute. Movimento precedente di almeno 3% in valore assoluto tra la ventesima e la prima seduta prima della figura. Doppi massimi e minimi e testa e spalle anche rovesciato, con estremi esterni entro il 2%. Rettangoli e triangoli simmetrici, ascendenti o discendenti sono ipotesi di continuazione. Conferma alla chiusura oltre la linea viola tratteggiata nella direzione indicata. Un rientro annulla la conferma. Cerchi sugli estremi giornalieri, curva sulle chiusure. Soglie sperimentali, senza filtro sui volumi.');
+ node(guide,'p','Ricerca sulle ultime 91 sedute, indipendente dallo zoom. Estremi locali con due sedute per lato, ultimo estremo entro 15 sedute. Movimento precedente di almeno 3% in valore assoluto tra la ventesima e la prima seduta prima della figura. Doppi massimi e minimi e testa e spalle anche rovesciato, con estremi esterni entro il 2%. Rettangoli e triangoli simmetrici, ascendenti o discendenti sono ipotesi di continuazione. Conferma alla chiusura oltre la linea viola tratteggiata nella direzione indicata. Un rientro annulla la conferma. Cerchi sugli estremi giornalieri, curva sulle chiusure. Bandiere e pennant richiedono un impulso di almeno 8% tra la decima e la prima seduta precedenti, poi un consolidamento entro 20 sedute tra gli estremi e un ritracciamento massimo del 60% dell’impulso fino al primo estremo. I cunei hanno bordi inclinati nello stesso verso e ampiezza ridotta di almeno il 25%. Si cerca una rottura opposta alla pendenza. Volume elevato oltre 1,5 volte la media precedente. Il volume è informativo e non determina la conferma. Soglie sperimentali.');
  pick.onchange=()=>draw();
  const cv=node(box,'canvas','Grafico delle chiusure');cv.width=660;cv.height=560;cv.setAttribute('aria-label','Breakout, prezzi e volumi giornalieri con media delle 20 sedute precedenti');cv.style.width='100%';
  const detail=node(box,'p','');detail.style.fontVariantNumeric='tabular-nums';
@@ -428,6 +451,7 @@ function render16(box,row,node,data,clearFn){
  function draw(){
  const f=fig.items[pick.value],from=Math.max(0,data.length-Number(period.value));
  const points=f?f.pts.map(q=>[q.i,q.v]):[],extra=points.concat(f?.lines.flat()||[]).map(q=>q[1]);
+ volReport.textContent=f?figureVolume(data,f):'';
  report.textContent=!fig.items.length?fig.note:!f?'Figure nascoste':(f.cont?'Continuazione':'Inversione')+(f.side>0?' rialzista':' ribassista')+' · '+(f.hit===null?'In formazione':'Confermata · rottura '+data[f.hit].date+' · rilevabile dal '+data[f.known].date)+' · Livello odierno '+val(f.level)+(f.pts[0].i<from?' · Amplia il periodo per vedere tutta la figura.':'');
  const ctx=cv.getContext('2d'),series=[c,...ma].map(a=>a.slice(-Number(period.value))),all=extra.concat(series.flat()).filter(x=>x!==null),lo=Math.min(...all,...(show?[ch.l,ch.floor]:[])),hi=Math.max(...all,...(show?[ch.h,ch.top]:[]));
  ctx.fillStyle='#f4f6f2';ctx.fillRect(0,0,660,560);ctx.font='22px system-ui';ctx.fillStyle='#123937';ctx.fillText(val(hi),10,25);ctx.fillText(val(lo),10,357);
