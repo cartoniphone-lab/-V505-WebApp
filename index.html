@@ -296,25 +296,47 @@ function channel20(data){
  const a=data.slice(-61,-1);
  if(a.length<60)return {note:'Servono 61 sedute.'};
  if(a.some(r=>!(r.low>0&&r.low<=r.close&&r.high>=r.close)))return {note:'Massimi o minimi giornalieri mancanti o incoerenti.'};
- const slope=a.reduce((s,r,i)=>s+(i-29.5)*r.close,0)/17995;
- const l=Math.min(...a.map((r,i)=>r.low-slope*i)),h=Math.max(...a.map((r,i)=>r.high-slope*i));
- const width=h-l,mid=a.reduce((s,r)=>s+r.close,0)/60;
- if(width<=0||l+60*slope<=0)return {note:'Ampiezza o proiezione non valida.'};
- const tol=Math.min(width*.1,mid*.005);
- function contacts(key,sign,b){
- const hits=[];
- for(let i=2;i<58;i++){
- const v=a[i][key];
- if(Math.abs(v-b-i*slope)>tol||i-(hits.at(-1)??-5)<5)continue;
- if([-2,-1,1,2].every(j=>sign*(v-a[i+j][key])>0))hits.push(i);
+ const mid=a.reduce((s,r)=>s+r.close,0)/60;
+ function pivots(key,sign){
+  const out=[];
+  for(let i=2;i<58;i++)
+   if([-2,-1,1,2].every(j=>sign*(a[i][key]-a[i+j][key])>0))out.push(i);
+  return out;
  }
- return hits;
+ const peaks=pivots('high',1),troughs=pivots('low',-1);
+ const slopes=new Set([0]);
+ for(const [ids,key] of [[peaks,'high'],[troughs,'low']])
+  for(const i of ids)for(const j of ids)if(j-i>=5)slopes.add((a[j][key]-a[i][key])/(j-i));
+ let best=null,score=-1;
+ for(const slope of slopes){
+  const l=Math.min(...a.map((r,i)=>r.low-slope*i)),h=Math.max(...a.map((r,i)=>r.high-slope*i));
+  const width=h-l,floor=l+60*slope,top=h+60*slope;
+  if(width<=0||floor<=0)continue;
+  const tol=Math.min(width*.1,mid*.005);
+  function contacts(ids,key,b){
+   const hits=[];
+   for(const i of ids){
+    if(Math.abs(a[i][key]-b-i*slope)>tol)continue;
+    const prev=hits.at(-1);
+    if(prev!==undefined){
+     const delta=a[i][key]-a[prev][key];
+     if(i-prev<5)continue;
+     if(slope && delta*slope<=0)return [];
+    }
+    hits.push(i);
+   }
+   return hits;
+  }
+  const lows=contacts(troughs,'low',l),highs=contacts(peaks,'high',h);
+  if(Math.min(lows.length,highs.length)<2)continue;
+  if(!slope && ![lows,highs].every((ids,k)=>ids.every(i=>a[i][k?'high':'low']===a[ids[0]][k?'high':'low'])))continue;
+  const rank=(lows.length+highs.length)*100+lows.at(-1)+highs.at(-1)-lows[0]-highs[0];
+  if(rank<=score)continue;
+  score=rank;
+  const trend=slope>0?'rialzista':slope<0?'ribassista':'laterale',p=data.at(-1).close;
+  best={floor,top,l,h,slope,lows,highs,trend,below:p<floor,above:p>top};
  }
- const lows=contacts('low',-1,l),highs=contacts('high',1,h);
- if(Math.min(lows.length,highs.length)<2)return {note:'Canale non confermato · '+highs.length+' massimi e '+lows.length+' minimi validi.'};
- const floor=l+60*slope,top=h+60*slope,p=data.at(-1).close;
- const trend=Math.abs(slope)*59<=mid*.01?'laterale':slope>0?'rialzista':'ribassista';
- return {floor,top,l,h,slope,lows,highs,trend,below:p<floor,above:p>top};
+ return best||{note:'Non confermato · servono almeno due massimi e due minimi coerenti con bordi paralleli.'};
 }
 function render16(box,row,node,data,clearFn){
  const last=data.at(-1),{c,ma,rsi,mac,sig}=indicators11(data),val=x=>x===null?'N/D':fmt(x);
@@ -391,7 +413,7 @@ function render16(box,row,node,data,clearFn){
  toggle.onclick=()=>{show=!show;toggle.textContent=show?'Nascondi canale':'Mostra canale';toggle.setAttribute('aria-pressed',String(show));draw()};
  period.onchange=draw;draw();
  const help=node(box,'details','');node(help,'summary','Come leggere il canale');
- node(help,'p','Linee tratteggiate e cerchi indicano i bordi e i contatti. Pendenza da regressione sulle 60 chiusure precedenti, bordi sugli estremi giornalieri. Laterale se la variazione della retta è entro l’1% del prezzo medio. Servono due estremi locali per lato, separati di almeno 5 sedute sullo stesso bordo. Tolleranza pari al minore tra 0,5% del prezzo medio e 10% dell’ampiezza. ▼ indica una chiusura sotto il bordo inferiore. Solo il canale più recente è rappresentato. Nessun ordine automatico.');
+ node(help,'p','Linee tratteggiate e cerchi indicano i bordi e i contatti. Nelle 60 sedute precedenti cerchiamo bordi paralleli con massimi e minimi entrambi crescenti o entrambi decrescenti. Più contatti rafforzano il canale. Servono due estremi locali per lato, separati di almeno 5 sedute sullo stesso bordo. Tolleranza pari al minore tra 0,5% del prezzo medio e 10% dell’ampiezza. ▼ indica una chiusura sotto il bordo inferiore. Solo il canale più recente è rappresentato. Nessun ordine automatico.');
  const legend=node(box,'p','▲ Breakout · Chiusura sopra il massimo delle 20 sedute precedenti ed entro il +3%, volume ≥ 1,5× la media delle stesse sedute. Prezzo di riferimento a chiusura. Gli altri filtri di ingresso restano da verificare.');
  legend.style.color='#1355c2';
  node(box,'p','Tocca o scorri per leggere prezzi e volumi. Barre verdi se il prezzo sale rispetto alla chiusura precedente, rosse se scende, grigie se invariato o senza confronto. Linea viola sui volumi = media delle 20 sedute precedenti. Punto arancione oltre il 150% della media.');
