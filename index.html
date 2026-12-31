@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{max-width:760px;margin:auto;padding:24px 18px 50px;background:#f4f6f2;color:#123937;font:16px/1.45 system-ui}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:800;letter-spacing:2px;border-bottom:1px solid #d5ded9;padding-bottom:16px}small{font-size:12px;letter-spacing:.5px;font-weight:600}header small{background:#e2ebe4;padding:6px 10px;border-radius:20px}h1{font-size:30px;letter-spacing:-1px;margin:26px 0 12px}h2{font-size:19px}article{padding:22px;border-radius:20px;background:#103e3e;color:white}strong{font-size:36px;letter-spacing:-1px}p,summary{font-size:14px}article p{color:#c8e8db;margin:4px 0 15px}button,input,select,.btn{font:inherit;border:1px solid #becfc7;border-radius:10px;padding:10px;color:inherit;background:white;max-width:100%;min-width:0}button,.btn,summary,select{cursor:pointer}select{width:100%;margin-bottom:14px}button,.btn{font-size:14px;font-weight:600}button{background:#116456;color:white;border:0}section,details{background:white;border-radius:16px;padding:16px;margin-top:14px}section h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{width:100%;margin:4px 0 12px}label{font-size:14px}a{color:#14685d}i{display:block;height:9px;border-radius:9px;background:#60d4ae;margin:5px 0 10px}#chart{font-size:13px;font-variant-numeric:tabular-nums}#msg{color:#993700}code{overflow-wrap:anywhere}summary{font-weight:700}
 </style>
 <header>V505 <small>ANALISI LOCALE</small></header>
-<h1>Flussi di cassa</h1>
+<h1>Bilanci V505</h1><section><small>WALMART · V26 · MILIONI USD</small><p id="origine">Archivio storico incorporato</p><select id="anno" aria-label="Anno Walmart"></select><div id="bil"></div><label class="btn">Apri CSV Walmart V26<input type="file" hidden id="wfile" accept=".csv,text/csv"></label><p role="status" id="esito"></p></section><h1>Flussi di cassa</h1>
 <select id="pick" aria-label="Società e periodo"></select>
 <article aria-live="polite"><small>FREE CASH FLOW · MLN USD</small><br><strong id="fcf"></strong><p id="change"></p><div id="chart"></div></article>
 <p id="source"></p>
@@ -14,7 +14,7 @@
 <section><h2>Analizza altri bilanci</h2><p>Apri un CSV sul dispositivo. I dati restano nella scheda e si cancellano alla chiusura. Importa solo dati annuali omogenei in milioni di USD.</p>
 <div class="line"><label class="btn">Apri CSV<input hidden type="file" id="file" accept=".csv,text/csv"></label><button id="download">Scarica esempio</button></div>
 <p id="status" role="status"></p><details><summary>Formato del CSV</summary><code>ticker,anno,cfo,capex<br>MSFT,2025,136162,64551</code><p>Un record per anno e ticker. Decimali con punto, nessun campo vuoto. L'importazione sostituisce la tabella in memoria.</p></details></section>
-<p>V505 · Prova web 01 · Dati storici o inseriti manualmente. Nessuna quotazione in tempo reale, connessione al motore privato o esecuzione di ordini.</p>
+<p>V505 · Prova web 02 · Dati storici o inseriti manualmente. Nessuna quotazione in tempo reale, connessione al motore privato o esecuzione di ordini.</p>
 <script>
 const $=id=>document.getElementById(id),raw='ticker,anno,cfo,capex\nMSFT,2025,136162,64551\nMSFT,2024,118548,44477\nMSFT,2023,87582,28107',fmt=n=>n.toLocaleString('it-IT',{maximumFractionDigits:4}),num=s=>{if(!/^-?\d+(\.\d+)?$/.test(s.trim())||Math.abs(+s)>1e12)throw Error();return +s};
 let data,official;
@@ -30,4 +30,25 @@ $('go').onclick=()=>{try{let c=num($('cfo').value.replace(',','.')),k=num($('cap
 $('pick').onchange=$('reset').onclick=show;
 $('file').onchange=async e=>{try{let f=e.target.files[0];if(f.size>150000)throw Error();load(await f.text(),false);$('status').textContent=data.length+' record caricati.'}catch{$('status').textContent='CSV non valido. Controlla intestazione, importi e duplicati.'}e.target.value=''};
 $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([raw],{type:'text/csv'}));a.download='V505_esempio.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};load(raw,true)
+
+const storico="fiscal_year,assets_usd_m,current_liabilities,long_term_debt,operating_lease_noncurrent,finance_lease_noncurrent,deferred_tax_and_other,total_equity,mezzanine_equity,liabilities_component_sum,residual,source,status\n2021,252496,92645,41194,12909,3847,14370,87531,0,164965,0,https://www.sec.gov/Archives/edgar/data/104169/000010416922000012/R5.htm,COMPONENT_SUM_RECONCILED\n2022,244860,87379,34864,13009,4243,13474,91891,0,152969,0,https://www.sec.gov/Archives/edgar/data/104169/000010416922000012/R5.htm,COMPONENT_SUM_RECONCILED\n2023,243197,92198,34649,12828,4843,14688,83754,237,159206,0,https://www.sec.gov/Archives/edgar/data/104169/000010416924000056/R5.htm,COMPONENT_SUM_RECONCILED\n2024,252399,92415,36132,12943,5709,14629,90349,222,161828,0,https://www.sec.gov/Archives/edgar/data/104169/000010416924000056/R5.htm,COMPONENT_SUM_RECONCILED\n2025,260823,96584,33401,12825,5923,14398,97421,271,163131,0,https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/R5.htm,COMPONENT_SUM_RECONCILED\n2026,284668,107469,34624,13941,5905,16549,105887,293,178488,0,https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/R5.htm,COMPONENT_SUM_RECONCILED";
+function bilanci(s){
+let [h,...lines]=s.trim().split(/\r?\n/);
+if(h!==storico.split('\n')[0]||!lines.length||lines.length>100)throw Error();
+let anni=new Set();
+let rows=lines.map(l=>{
+let a=l.split(',');
+if(a.length!==13||!/^\d{4}$/.test(a[0])||anni.has(a[0])||!a.slice(1,11).every(v=>/^-?\d{1,12}$/.test(v))||!/^https:\/\/www\.sec\.gov\/Archives\/edgar\/data\/104169\/\d+\/R\d+\.htm$/.test(a[11]))throw Error();
+anni.add(a[0]);return a}).sort((a,b)=>b[0]-a[0]);
+$('anno').replaceChildren(...rows.map((a,i)=>new Option('FY '+a[0],i)));
+$('anno').onchange=()=>{
+let a=rows[+$('anno').value],n=a.map(Number),p=n.slice(2,7).reduce((x,y)=>x+y),d=n[1]-p-n[7]-n[8];
+let ok=p===n[9]&&d===n[10]&&d===0&&a[12]==='COMPONENT_SUM_RECONCILED';
+$('bil').replaceChildren();
+for(let [k,v] of [['Attività',n[1]],['Passività',p],['Patrimonio netto',n[7]],['Mezzanine equity',n[8]],['Scarto',d]]){let b=document.createElement('p');b.textContent=k+'  '+fmt(v);$('bil').append(b)}
+let link=document.createElement('a');link.href=a[11];link.textContent='Prospetto SEC ↗';link.target='_blank';link.rel='noopener noreferrer';
+$('bil').append(ok?'Quadratura corretta · ':'Da verificare · ',link,document.createElement('p'))};
+$('anno').onchange()}
+bilanci(storico);
+$('wfile').onchange=async e=>{try{let f=e.target.files[0];if(!f||f.size>150000)throw Error();bilanci(await f.text());$('origine').textContent='CSV locale · Fonte non verificata';$('esito').textContent='Importazione completata'}catch{$('esito').textContent='CSV incompatibile. Restano visibili i dati precedenti.'}e.target.value=''};
 </script></html>
