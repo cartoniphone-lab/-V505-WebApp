@@ -274,22 +274,48 @@ function render16(box,row,node,data,clearFn){
  row('Chiusura',val(last.close));row('Volume',val(last.volume));
  const period=node(box,'select','');period.setAttribute('aria-label','Sedute visibili');
  for(const n of [21,63,126,252,500]){const opt=node(period,'option',n+' sedute');opt.value=n}period.value='252';
- const cv=node(box,'canvas','Grafico delle chiusure');cv.width=660;cv.height=370;cv.style.width='100%';
+ const cv=node(box,'canvas','Grafico delle chiusure');cv.width=660;cv.height=560;cv.setAttribute('aria-label','Prezzi e volumi giornalieri con media delle 20 sedute precedenti');cv.style.width='100%';
  const detail=node(box,'p','');detail.style.fontVariantNumeric='tabular-nums';
  const colors=['#113c39','#1677b4','#ac5e00','#8c4ab6','#be3443'];
  function draw(){
  const ctx=cv.getContext('2d'),series=[c,...ma].map(a=>a.slice(-Number(period.value))),all=series.flat().filter(x=>x!==null),lo=Math.min(...all),hi=Math.max(...all);
- ctx.fillStyle='#f4f6f2';ctx.fillRect(0,0,660,370);ctx.font='22px system-ui';ctx.fillStyle='#123937';ctx.fillText(val(hi),10,25);ctx.fillText(val(lo),10,357);
+ ctx.fillStyle='#f4f6f2';ctx.fillRect(0,0,660,560);ctx.font='22px system-ui';ctx.fillStyle='#123937';ctx.fillText(val(hi),10,25);ctx.fillText(val(lo),10,357);
  series.forEach((a,j)=>{ctx.beginPath();ctx.strokeStyle=colors[j];ctx.lineWidth=j?3:5;
  a.forEach((v,i)=>{if(v===null)return;const x=10+640*i/Math.max(1,a.length-1),y=hi===lo?180:320-280*(v-lo)/(hi-lo);ctx.lineTo(x,y);ctx.lineTo(x+0.5,y)});ctx.stroke()});
  const count=series[0].length;
- function inspect(i){const r=data.at(i-count);detail.textContent=r.date+' · Chiusura '+val(r.close)+' · Vol. '+val(r.volume)}
+ const start=data.length-count,step=640/Math.max(1,count-1),xAt=i=>10+i*step;
+ const bars=data.slice(start).map((r,i)=>{
+   const k=start+i,prev=data.slice(Math.max(0,k-20),k);
+   const avg=prev.length===20&&prev.every(p=>p.volume>=0&&p.volume!=null)?prev.reduce((a,p)=>a+p.volume,0)/20:null;
+   const v=r.volume>=0?r.volume:null,prior=data[k-1]?.close;
+   return {v,avg,peak:avg>0&&v>1.5*avg,color:prior==null||r.close===prior?'#758789':r.close>prior?'#138263':'#c63e49'};
+ });
+ const maxV=Math.max(1,...bars.flatMap(b=>[b.v,b.avg])),vy=v=>548-126*v/maxV;
+ ctx.fillStyle='#123937';
+ const hasVol=bars.some(b=>b.v!=null);
+ ctx.fillText(hasVol?'Volumi · max scala '+new Intl.NumberFormat('it-IT').format(maxV):'Volumi non disponibili',10,399);
+ if(hasVol){
+ const w=Math.min(16,step*.82);
+ bars.forEach(({v,color,peak},i)=>{
+   if(v==null)return;
+   ctx.fillStyle=color;ctx.fillRect(xAt(i)-w/2,vy(v),w,548-vy(v));
+   if(peak){ctx.fillStyle='#a45000';ctx.beginPath();ctx.arc(xAt(i),vy(v)-6,4,0,Math.PI*2);ctx.fill()}
+ });
+ ctx.beginPath();ctx.strokeStyle='#5146b4';ctx.lineWidth=3;
+ bars.forEach(({avg},i)=>{if(avg!=null){if(!i||bars[i-1].avg==null)ctx.moveTo(xAt(i),vy(avg));else ctx.lineTo(xAt(i),vy(avg))}});ctx.stroke();
+ }
+ const base=ctx.getImageData(0,0,660,560);
+ function inspect(i){
+ const r=data.at(i-count),b=bars[i];
+ ctx.putImageData(base,0,0);ctx.fillStyle='#113c3966';ctx.fillRect(xAt(i)-1,32,2,516);
+ detail.textContent=r.date+' · Chiusura '+val(r.close)+' · Vol. '+val(b.v)+' · Media 20 prec. '+val(b.avg)+(b.avg>0&&b.v!=null?' · '+val(b.v/b.avg)+'×':'')+(b.peak?' · Volume anomalo':'');
+ }
  inspect(count-1);
  cv.style.touchAction='pan-y';
  cv.onpointerdown=cv.onpointermove=e=>{const rect=cv.getBoundingClientRect();inspect(Math.max(0,Math.min(count-1,Math.round(((e.clientX-rect.left)*660/rect.width-10)/640*(count-1)))))};
  }
  period.onchange=draw;draw();
- node(box,'p','Chiusure in verde scuro. Tocca o scorri sul grafico per leggere data, prezzo e volume.');
+ node(box,'p','Tocca o scorri per leggere prezzi e volumi. Barre verdi se il prezzo sale rispetto alla chiusura precedente, rosse se scende, grigie se invariato o senza confronto. Linea viola sui volumi = media delle 20 sedute precedenti. Punto arancione oltre il 150% della media.');
  ma.forEach((a,i)=>{row('Media '+[20,50,100,200][i],val(a.at(-1)));box.lastChild.style.color=colors[i+1]});
  row('RSI 14 · Wilder',val(rsi));row('MACD 12/26',val(mac));row('Segnale 9',val(sig));row('Istogramma',val(sig===null?null:mac-sig));
  node(box,'p','RSI da 15 chiusure con variazioni, MACD da 26, segnale da 34. Per tutte le medie servono 200 sedute. Nessun aggiornamento automatico.');
