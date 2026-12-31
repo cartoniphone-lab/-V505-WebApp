@@ -1,9 +1,9 @@
-<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none';form-action 'none'"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="V505"><title>V505 · Copertura e bilanci</title>
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/legacy/build/; style-src 'unsafe-inline'; base-uri 'none';form-action 'none'"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="V505"><title>V505 · Copertura e bilanci</title>
 <style>
 *{box-sizing:border-box}body{max-width:760px;margin:auto;padding:24px 18px 50px;background:#f4f6f2;color:#123937;font:16px/1.45 system-ui}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:800;letter-spacing:2px;border-bottom:1px solid #d5ded9;padding-bottom:16px}small{font-size:12px;letter-spacing:.5px;font-weight:600}header small{background:#e2ebe4;padding:6px 10px;border-radius:20px}h1{font-size:30px;letter-spacing:-1px;margin:26px 0 12px}h2{font-size:19px}article{padding:22px;border-radius:20px;background:#103e3e;color:white}strong{font-size:36px;letter-spacing:-1px}p,summary{font-size:14px}article p{color:#c8e8db;margin:4px 0 15px}button,input,select,.btn{font:inherit;border:1px solid #becfc7;border-radius:10px;padding:10px;color:inherit;background:white;max-width:100%;min-width:0}button,.btn,summary,select{cursor:pointer}select{width:100%;margin-bottom:14px}button,.btn{font-size:14px;font-weight:600}button{background:#116456;color:white;border:0}section,details{background:white;border-radius:16px;padding:16px;margin-top:14px}section h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{width:100%;margin:4px 0 12px}label{font-size:14px}a{color:#14685d}i{display:block;height:9px;border-radius:9px;background:#60d4ae;margin:5px 0 10px}#chart{font-size:13px;font-variant-numeric:tabular-nums}#msg{color:#993700}code{overflow-wrap:anywhere}summary{font-weight:700}
 </style>
 <header>V505 <small>ANALISI LOCALE</small></header>
-<h1>Copertura del motore</h1><article><small>ARCHIVIO V378 · SELEZIONE PARZIALE</small><div id="tot"></div><div id="zone"></div><p>Righe per area geografica. Dati storici, senza quotazioni in tempo reale.</p></article>
+<h1>Analizza PDF Capital.com</h1><section><small>LSEG · STOCK REPORTS PLUS</small><p>Apri un report in inglese con testo selezionabile (max 20 MB). Il lettore PDF.js viene scaricato da jsDelivr. Il documento resta sul dispositivo.</p><label class="btn">Scegli PDF<input hidden type="file" id="pdfin" accept=".pdf,application/pdf"></label><p role="status" id="pmsg"></p><div id="pout" style="overflow-wrap:anywhere"></div><button hidden id="pex">Esporta JSON</button> <button hidden id="pclear">Cancella risultati</button></section><h1>Copertura del motore</h1><article><small>ARCHIVIO V378 · SELEZIONE PARZIALE</small><div id="tot"></div><div id="zone"></div><p>Righe per area geografica. Dati storici, senza quotazioni in tempo reale.</p></article>
 <section><details><summary>Consulta un archivio privato sul dispositivo</summary><p>Seleziona snapshot.json V378. La ricerca usa solo le righe dello screening. Il file resta in questa scheda. Chiudila per terminare.</p><label class="btn">Apri JSON<input id="snap" hidden type="file" accept=".json,application/json"></label><p id="avviso" role="status"></p><input hidden id="cerca" placeholder="Cerca ticker" aria-label="Cerca ticker"><div id="ris"></div></details></section><h1>Bilanci V505</h1><section><small>WALMART · V26 · MILIONI USD</small><p id="origine">Archivio storico incorporato</p><select id="anno" aria-label="Anno Walmart"></select><div id="bil"></div><label class="btn">Apri CSV Walmart V26<input type="file" hidden id="wfile" accept=".csv,text/csv"></label><p role="status" id="esito"></p></section><h1>Flussi di cassa</h1>
 <select id="pick" aria-label="Società e periodo"></select>
 <article aria-live="polite"><small>FREE CASH FLOW · MLN USD</small><br><strong id="fcf"></strong><p id="change"></p><div id="chart"></div></article>
@@ -15,7 +15,7 @@
 <section><h2>Analizza altri bilanci</h2><p>Apri un CSV sul dispositivo. I dati restano nella scheda e si cancellano alla chiusura. Importa solo dati annuali omogenei in milioni di USD.</p>
 <div class="line"><label class="btn">Apri CSV<input hidden type="file" id="file" accept=".csv,text/csv"></label><button id="download">Scarica esempio</button></div>
 <p id="status" role="status"></p><details><summary>Formato del CSV</summary><code>ticker,anno,cfo,capex<br>MSFT,2025,136162,64551</code><p>Un record per anno e ticker. Decimali con punto, nessun campo vuoto. L'importazione sostituisce la tabella in memoria.</p></details></section>
-<p>V505 · Prova web 03 · Dati storici o inseriti manualmente. Nessuna quotazione in tempo reale, connessione al motore privato o esecuzione di ordini.</p>
+<p>V505 · Prova web 04 · Dati storici o inseriti manualmente. Nessuna quotazione in tempo reale, connessione al motore privato o esecuzione di ordini.</p>
 <script>
 const $=id=>document.getElementById(id),raw='ticker,anno,cfo,capex\nMSFT,2025,136162,64551\nMSFT,2024,118548,44477\nMSFT,2023,87582,28107',fmt=n=>n.toLocaleString('it-IT',{maximumFractionDigits:4}),num=s=>{if(!/^-?\d+(\.\d+)?$/.test(s.trim())||Math.abs(+s)>1e12)throw Error();return +s};
 let data,official;
@@ -67,4 +67,53 @@ $('ris').replaceChildren();$('avviso').textContent=v.length+' risultati storici 
 for(let x of v.slice(0,20)){let p=document.createElement('p');p.textContent=[x.ticker,x.region,x.data_quality,'FCF yield '+(x.fcf_yield===null?'n.d.':fmt(100*x.fcf_yield)+'%')].join(' · ');$('ris').append(p)}};
 $('snap').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';e.target.disabled=true;elenco=[];$('ris').replaceChildren();$('cerca').hidden=true;$('cerca').value='';
 try{if(f.size>8000000)throw Error();elenco=leggi(JSON.parse(await f.text()));$('cerca').hidden=false;$('cerca').oninput()}catch{$('avviso').textContent='Archivio incompatibile o superiore a 8 MB.'}finally{e.target.disabled=false}};
+function estrai(pages){
+const lines=pages.map(items=>{
+let rows=[];
+for(let item of items.sort((a,b)=>b[1]-a[1])){
+let row=rows.at(-1);if(!row||Math.abs(row[0][1]-item[1])>1.5)rows.push([item]);else row.push(item)}
+return rows.map(r=>r.sort((a,b)=>a[0]-b[0]).map(i=>i[2].trim()).join(' ').replace(/\s+/g,' '))});
+let head=lines[0].join('\n'),id=head.match(/([^\n]*)\(([A-Z0-9.]+)-([A-Z]+)\)/),date=head.match(/Report Date:\s*(\d{4}-[A-Za-z]+-\d+)/);
+if(!id||!date)throw Error('Società o data non riconosciuta. Serve un report LSEG con testo selezionabile.');
+let fields={};
+function field(k,label,page,re){
+let hits=(lines[page-1]||[]).map(l=>l.match(re)).filter(Boolean);
+let values=[...new Set(hits.map(m=>Number(m[1].replaceAll(',',''))))];
+let ok=values.length===1&&Number.isFinite(values[0]);
+fields[k]={label,page,value:ok?values[0]:null,status:ok?'ESTRATTO_NON_VALIDATO':values.length>1?'CONFLITTO':'NON_ACQUISITO',evidence:hits.map(m=>m[0])}}
+field('price','Chiusura USD',1,/^([\d,.]+) \(USD\)/);
+field('market_cap_b','Capitalizzazione · mld',1,/^([\d,.]+)B\s+[\d,.]+\s+[\d,.]+/);
+field('target_mean','Target medio USD · consenso',3,/Mean \(USD\) ([\d,.]+)(?= |$)/);
+for(let [k,label,pattern,pct] of [
+['debt_capital_pct','Debito / capitale %','Debt-to-Capital',1],['roe_pct','ROE %','Return On Equity',1],['current_ratio','Current ratio','Current Ratio'],['interest_coverage','Copertura interessi','Interest Coverage'],['gross_margin_pct','Margine lordo %','Gross Margin',1],['net_margin_pct','Margine netto %','Net Margin',1],['revenue_growth_pct','Crescita ricavi %','Revenue Growth',1],['dividend_yield_pct','Dividend yield %','Current Div\\. Yield',1],['dividend_payout_pct','Payout %','Dividend Payout',1],['forward_pe','P/E forward','Forward PE'],['trailing_pe','P/E storico','Trailing PE'],['beta_1y','Beta vs S&P 500','Beta vs\\. S&P 500']]){
+field(k,label,k.endsWith('_pe')?6:k==='beta_1y'?8:5,new RegExp('(?:^| )'+pattern+' (-?[0-9,]+(?:\\.[0-9]+)?)'+(pct?'%':'')+'(?= |$)'))}
+return {company:id[1].trim(),ticker:id[2],market:id[3],date:date[1],fields,status:'DA_RICONCILIARE'}}
+let ultimo=null;
+function pulisci(){ultimo=null;$('pout').replaceChildren();$('pmsg').textContent='';$('pex').hidden=$('pclear').hidden=true}
+$('pclear').onclick=pulisci;
+function modulo(nome,hash){return new Promise((ok,no)=>{
+let s=document.createElement('script');s.type='module';s.crossOrigin='anonymous';s.integrity='sha384-'+hash;s.src='https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/legacy/build/'+nome+'.min.mjs';s.onload=ok;s.onerror=()=>no(Error('Lettore non disponibile. Controlla la rete e riprova.'));document.head.append(s)})}
+$('pdfin').onchange=async e=>{
+let input=e.target,f=input.files[0];if(!f)return;input.value='';input.disabled=true;pulisci();let task;
+try{
+if(!f.size||f.size>20000000)throw Error('File vuoto o superiore a 20 MB.');
+$('pmsg').textContent='Caricamento lettore…';
+await Promise.all([modulo('pdf','6zU5bB1wEqUZzeK01BDZ2dc5AOrAbcMxbx0gu7x6eWz9+hNR0VYhfWaI/AkN+F++'),modulo('pdf.worker','QGrM6l+AboyGtbJadvQyoqHfn1ZWsw9wVXdUeqpGwaUGgXwageydCHusHcD4no2i')]);
+let bytes=await f.arrayBuffer();
+let sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+task=globalThis.pdfjsLib.getDocument({data:new Uint8Array(bytes),isEvalSupported:false,useSystemFonts:true,useWasm:false});
+let doc=await task.promise,pages=[];
+for(let n=1;n<=Math.min(doc.numPages,8);n++){
+$('pmsg').textContent='Lettura pagina '+n;
+let pg=await doc.getPage(n);pages.push((await pg.getTextContent()).items.filter(i=>i.str?.trim()).map(i=>[i.transform[4],i.transform[5],i.str]));pg.cleanup()}
+let r=estrai(pages),v=Object.values(r.fields),count=v.filter(i=>i.value!==null).length;
+if(!count)throw Error('Formato non riconosciuto. Nessun indicatore estratto.');
+ultimo={...r,sha256};$('pmsg').textContent=[r.company,r.ticker,r.market,r.date].join(' · ');
+function add(parent,tag,t){let el=document.createElement(tag);el.textContent=t;parent.append(el);return el}
+let box=$('pout');add(box,'h2',count+' di 15 indicatori letti');add(box,'p','Dati da verificare. Tocca una voce per vedere il testo rilevato. Il target medio è il consenso degli analisti, non una stima del valore intrinseco.');
+for(let x of v){let d=add(box,'details','');add(d,'summary',x.label+' · '+(x.value===null?(x.status==='CONFLITTO'?'Conflitto':'N/D'):fmt(x.value)));add(d,'p','Pag. '+x.page+' · '+(x.evidence.join(' / ')||'Nessun valore compatibile'))}
+$('pex').hidden=$('pclear').hidden=false
+}catch(err){pulisci();$('pmsg').textContent=/^(Lettore |File vuoto|Società |Formato non)/.test(err.message)?err.message:'PDF non leggibile. Verifica che il file sia integro, senza password e con testo selezionabile.'}
+finally{input.disabled=false;if(task)await task.destroy().catch(()=>{})}};
+$('pex').onclick=()=>{if(!ultimo)return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(ultimo,null,2)],{type:'application/json'}));a.download=ultimo.ticker+'_evidenze.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
 </script></html>
