@@ -3,9 +3,12 @@
 *{box-sizing:border-box}body{max-width:760px;margin:auto;padding:24px 18px 50px;background:#f4f6f2;color:#123937;font:16px/1.45 system-ui}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:800;letter-spacing:2px;border-bottom:1px solid #d5ded9;padding-bottom:16px}small{font-size:12px;letter-spacing:.5px;font-weight:600}header small{background:#e2ebe4;padding:6px 10px;border-radius:20px}h1{font-size:30px;letter-spacing:-1px;margin:26px 0 12px}h2{font-size:19px}article{padding:22px;border-radius:20px;background:#103e3e;color:white}strong{font-size:36px;letter-spacing:-1px}p,summary{font-size:14px}article p{color:#c8e8db;margin:4px 0 15px}button,input,select,.btn{font:inherit;border:1px solid #becfc7;border-radius:10px;padding:10px;color:inherit;background:white;max-width:100%;min-width:0}button,.btn,summary,select{cursor:pointer}select{width:100%;margin-bottom:14px}button,.btn{font-size:14px;font-weight:600}button{background:#116456;color:white;border:0}section,details{background:white;border-radius:16px;padding:16px;margin-top:14px}section h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{width:100%;margin:4px 0 12px}label{font-size:14px}a{color:#14685d}i{display:block;height:9px;border-radius:9px;background:#60d4ae;margin:5px 0 10px}#chart{font-size:13px;font-variant-numeric:tabular-nums}#msg{color:#993700}code{overflow-wrap:anywhere}summary{font-weight:700}
 .pick{position:relative;display:block;text-align:center;overflow:hidden;margin:12px 0}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#joint{overflow-wrap:anywhere}#joint article{padding:16px;margin:14px 0}#joint h2{margin:6px 0 10px}#joint h3,#pout h3{font-size:16px;margin:20px 0 6px}.metric9{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe9e3;padding:9px 0;font-size:14px}.metric9 b{text-align:right}.note9{background:#fff3d8;color:#704609;padding:12px;border-radius:10px}#pout details{margin:0;padding:10px 0;border-radius:0;border-bottom:1px solid #dfe9e3}#pout summary{font-weight:500}#joint .verdict{margin:12px 0;padding:14px;background:#f2f6f3;border-radius:12px;border-left:4px solid #46716a}#joint .verdict b{display:block;font-size:18px;margin:3px 0}#joint .verdict p{margin:4px 0}#joint .watch{background:#fff5da;border-color:#bf8217}</style>
 <header>V505 <small>ANALISI LOCALE</small></header>
-<section translate="no"><small>TWELVE DATA · TEST 15</small><p>Apple (AAPL) · fino a 500 sedute USA, esclusa oggi. La chiave viene inviata solo a Twelve Data e cancellata dal campo al tocco.</p>
+<section translate="no"><small>V505 · MERCATI 16</small><h2>Analisi tecnica</h2>
+<label for="market16">Mercato</label> <select id="market16"><option value="US">USA · USD</option><option value="MI">Milano · EUR</option></select>
+<p><label for="ticker16">Ticker</label><input id="ticker16" value="AAPL" maxlength="29" spellcheck="false" autocomplete="off"></p>
+<p>Fino a 500 sedute, esclusa oggi. Milano richiede un piano abilitato. Chiave e ticker inviati a Twelve Data al tocco. La chiave viene rimossa dal campo.</p>
 <label for="quickKey">Chiave API Twelve Data</label><input id="quickKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Incolla qui la nuova chiave">
-<button id="quickTest">Verifica connessione</button><p role="status" id="quickMsg"></p></section>
+<button id="quickTest">Scarica e analizza</button><p role="status" id="quickMsg"></p><div id="results16"></div><p>Apri sotto un report Capital/LSEG con lo stesso ticker e mercato per vedere lo storico nella scheda.</p></section>
 <h1>Analizza PDF Capital.com</h1><section><small>LSEG · STOCK REPORTS PLUS · PDF 14</small><p>Apri un report in inglese con testo selezionabile (max 20 MB). Il lettore PDF.js viene scaricato da jsDelivr. Il documento resta sul dispositivo.</p><label class="btn pick" style="background:#116456;color:white">Apri PDF Capital.com<input type="file" id="pdfin" accept=".pdf,application/pdf"></label><label class="btn pick">Riapri scheda JSON<input type="file" id="reportPick" accept=".json,application/json"></label><p>Apri una scheda salvata in File. L’abbinamento alla base è locale e non cambia i punteggi.</p><p role="status" id="pmsg"></p><label class="btn pick">Carica base V378<input type="file" id="basePick" accept=".json,application/json"></label><p id="baseInfo">Per le strategie seleziona V505_base_V378_strategie.json in questa scheda.</p><div id="joint" aria-live="polite"></div><div id="pout" style="overflow-wrap:anywhere"></div><button hidden id="pex">Esporta scheda JSON</button> <div id="handoff"><h2>Archivia su GitHub</h2><p>Hai già il JSON in File? Passa al caricamento.</p><div hidden id="exportStep"><p>1. Salva la scheda in File. Include solo i dati estratti dal PDF, senza la base V378.</p><button id="saveFile">Salva scheda in File</button><p id="fileStatus" role="status" style="overflow-wrap:anywhere"></p></div><label>Repository privato di cartoniphone-lab (nome ricordato su questo dispositivo)<input id="repoName" autocapitalize="none" autocomplete="off" spellcheck="false" style="box-sizing:border-box;width:100%"></label><p id="dest" style="overflow-wrap:anywhere"></p><button type="button" id="uploadLink">Apri caricamento su GitHub ↗</button><p>Verifica il lucchetto e il ramo dev/v505-audit. Seleziona il JSON e conferma con Commit changes. Se il file esiste già, annulla. L’importazione nel motore avviene separatamente.</p></div><button hidden id="pclear">Cancella risultati</button></section><h1>Copertura del motore</h1><article><small>ARCHIVIO V378 · SELEZIONE PARZIALE</small><div id="tot"></div><div id="zone"></div><p>Righe per area geografica. Dati storici, senza quotazioni in tempo reale.</p></article>
 <section><details><summary>Consulta un archivio privato sul dispositivo</summary><p>Seleziona snapshot.json V378. La ricerca usa solo le righe dello screening. Il file resta in questa scheda. Chiudila per terminare.</p><label class="btn">Apri JSON<input id="snap" hidden type="file" accept=".json,application/json"></label><p id="avviso" role="status"></p><input hidden id="cerca" placeholder="Cerca ticker" aria-label="Cerca ticker"><div id="ris"></div></details></section><h1>Bilanci V505</h1><section><small>WALMART · V26 · MILIONI USD</small><p id="origine">Archivio storico incorporato</p><select id="anno" aria-label="Anno Walmart"></select><div id="bil"></div><label class="btn">Apri CSV Walmart V26<input type="file" hidden id="wfile" accept=".csv,text/csv"></label><p role="status" id="esito"></p></section><h1>Flussi di cassa</h1>
 <select id="pick" aria-label="Società e periodo"></select>
@@ -172,8 +175,54 @@ function online12(box,node,symbol){
  go.onclick=()=>request14(false);probe.onclick=()=>request14(true);
  function request14(test){return run15(test,key,probe,go,msg,t,mi,symbol)}
 }
-$('quickTest').onclick=()=>run15(true,$('quickKey'),$('quickTest'),$('quickTest'),$('quickMsg'));
-async function run15(test,key,probe,go,msg,t,mi,symbol){
+let quote16=null;
+function match16(r,q){
+ return !!(r&&q&&(r.market==='US'?!q.mi&&r.ticker===q.symbol:['MI','IT'].includes(r.market)&&q.mi&&marketSymbol11(r)===q.symbol))
+}
+$('quickTest').onclick=async()=>{
+ const b=$('quickTest'),key=$('quickKey'),m=$('quickMsg'),input=$('ticker16'),market=$('market16');
+ const mi=market.value==='MI',raw=input.value.trim().toUpperCase(),t=mi?raw.replace(/\.MI$/,''):raw;
+ if(!/^[A-Z0-9][A-Z0-9.]{0,28}$/.test(t)||/\.MI$/.test(t)){m.textContent='Controlla ticker e mercato. Per RACE.MI scegli Milano.';return}
+ const symbol=t+(mi?'.MI':'');
+ $('results16').replaceChildren();quote16=null;
+ input.disabled=market.disabled=true;
+ try{await run15(false,key,b,b,m,t,mi,symbol,rows=>{
+ quote16={symbol,mi,rows};
+ m.textContent='Connessione riuscita · '+symbol+' · '+(mi?'EUR':'USD');
+ const box=$('results16');box.replaceChildren();
+ function node(p,t,v){const n=document.createElement(t);n.textContent=v;p.append(n);return n}
+ function row(k,v){const line=node(box,'div','');line.className='metric9';node(line,'span',k);node(line,'b',v)}
+ node(box,'h2',symbol+' · '+(mi?'Milano':'USA'));
+ render16(box,row,node,rows,()=>{quote16=null;box.replaceChildren();m.textContent=''});
+ if(match16(ultimo,quote16)){history11=rows;integra()}
+ })}
+ finally{input.disabled=market.disabled=false}
+};
+function levels16(rows){
+ const a=rows.slice(-20),mean=a.reduce((s,r)=>s+r.close,0)/20;
+ const delta=2*Math.sqrt(a.reduce((s,r)=>s+(r.close-mean)**2,0)/20);
+ const prev=rows.slice(-21,-1),cl=prev.map(r=>r.close);
+ const vol=prev.every(r=>r.volume!=null)?prev.reduce((s,r)=>s+r.volume,0)/20:0;
+ return {low:mean-delta,high:mean+delta,support:Math.min(...cl),resistance:Math.max(...cl),ratio:vol&&rows.at(-1).volume!=null?rows.at(-1).volume/vol:null}
+}
+function analysis16(box,row,node,data,ma,rsi,mac,sig,val){
+ if(data.length<21){node(box,'p','Servono 21 sedute per i livelli. Giudizio sospeso.');return}
+ const last=data.at(-1),{low,high,support,resistance,ratio}=levels16(data);
+ row('Bollinger 20 · ±2σ',val(low)+' – '+val(high));
+ row('Supporto',val(support));row('Resistenza',val(resistance));
+ node(box,'p','Livelli indicativi sulle 20 chiusure precedenti, esclusa l’ultima.');
+ row('Volume / media 20 precedente',ratio===null?'N/D':val(ratio)+'×');
+ if(data.length<200||rsi===null||Date.now()-Date.parse(last.date)>7*86400000){node(box,'p','Giudizio sospeso. Servono 200 sedute, RSI valido e dati recenti.');return}
+ const p=last.close,f=ma[1].at(-1),s=ma[3].at(-1);
+ const up=p>f&&f>s,down=p<f&&f<s;
+ const bull=up&&mac>sig&&rsi>50,bear=down&&mac<sig&&rsi<50;
+ const title=bull?'Rialzista':bear?'Ribassista':'Segnali misti';
+ node(box,'h3','Quadro tecnico · '+title);
+ node(box,'p',(up?'Chiusura sopra la media 50, a sua volta sopra la 200.':down?'Chiusura sotto la media 50, a sua volta sotto la 200.':'Prezzo e medie 50 e 200 senza un ordine direzionale.')+' MACD '+(mac>sig?'sopra':mac<sig?'sotto':'sul')+' il segnale. RSI '+val(rsi)+(rsi>=70?' in ipercomprato.':rsi<=30?' in ipervenduto.':'.'));
+ node(box,'p',(p>resistance?'Superata la resistenza. ':p<support?'Perso il supporto. ':'Chiusura nel range precedente. ')+(ratio===null?'Volume non confrontabile.':ratio>1?'Volume sopra la media.':'Volume nella media o inferiore.')+' Lettura descrittiva, senza segnali operativi.');
+}
+
+async function run15(test,key,probe,go,msg,t,mi,symbol,done){
  const token=key.value.trim();key.value='';
  if(!/^[A-Za-z0-9_-]{8,128}$/.test(token)){msg.textContent='Verifica la chiave personale.';return}
  probe.disabled=go.disabled=true;msg.textContent='Scaricamento in corso…';
@@ -181,7 +230,7 @@ async function run15(test,key,probe,go,msg,t,mi,symbol){
  try{
  const url=test?'https://api.twelvedata.com/time_series?symbol=AAPL&interval=1day&outputsize=500':'https://api.twelvedata.com/time_series?interval=1day&outputsize=500&symbol='+encodeURIComponent(t)+(mi?'&mic_code=XMIL':'&country=United%20States');
  const res=await fetch(url,{headers:{Authorization:'apikey '+token},cache:'no-store',credentials:'omit',redirect:'error',signal:controller.signal});
- const d=await res.json().catch(()=>null);
+ const d=await res.json().catch(e=>{if(controller.signal.aborted)throw e;return null});
  const prefix=test?'Test AAPL · ':symbol+' · ';
  if(!res.ok||!d||d.status==='error'||Number(d.code)>=400){msg.textContent=prefix+explain14(res.status,d);return}
  if(test){
@@ -194,6 +243,7 @@ async function run15(test,key,probe,go,msg,t,mi,symbol){
  }
  let data;try{data=series12(d,t,mi)}catch{msg.textContent='Serie incompleta o mercato, ticker o valuta non confermati. Importazione annullata.';return}
  if(!go.isConnected)return;
+ if(done){done(data);return}
  history11=data;integra()
  }catch{msg.textContent=controller.signal.aborted?'Tempo scaduto dopo 18 secondi.':'Connessione non riuscita o bloccata dal browser. Riprova o usa il CSV.'}
  finally{clearTimeout(timer);probe.disabled=go.disabled=false}
@@ -215,20 +265,36 @@ function technical11(box,row,node,symbol){
  }catch(e){msg.textContent=e.message+(history11?' Resta visibile la serie precedente.':'');input.value='';input.disabled=false}
  };
  if(!history11)return;
- const data=history11,last=data.at(-1),{c,ma,rsi,mac,sig}=indicators11(data),val=x=>x===null?'N/D':fmt(x);
+ render16(box,row,node,history11,()=>{history11=null;integra()})
+}
+function render16(box,row,node,data,clearFn){
+ const last=data.at(-1),{c,ma,rsi,mac,sig}=indicators11(data),val=x=>x===null?'N/D':fmt(x);
  node(box,'p',data.length+' sedute · '+data[0].date+' → '+last.date+' · '+(data.source||'Fonte CSV non verificata'));
  if(Date.now()-Date.parse(last.date)>7*86400000)node(box,'p','Ultima chiusura più vecchia di 7 giorni.').className='note9';
  row('Chiusura',val(last.close));row('Volume',val(last.volume));
+ const period=node(box,'select','');period.setAttribute('aria-label','Sedute visibili');
+ for(const n of [21,63,126,252,500]){const opt=node(period,'option',n+' sedute');opt.value=n}period.value='252';
  const cv=node(box,'canvas','Grafico delle chiusure');cv.width=660;cv.height=370;cv.style.width='100%';
- const ctx=cv.getContext('2d'),series=[c,...ma].map(a=>a.slice(-252)),all=series.flat().filter(x=>x!==null),lo=Math.min(...all),hi=Math.max(...all),colors=['#113c39','#1677b4','#ac5e00','#8c4ab6','#be3443'];
+ const detail=node(box,'p','');detail.style.fontVariantNumeric='tabular-nums';
+ const colors=['#113c39','#1677b4','#ac5e00','#8c4ab6','#be3443'];
+ function draw(){
+ const ctx=cv.getContext('2d'),series=[c,...ma].map(a=>a.slice(-Number(period.value))),all=series.flat().filter(x=>x!==null),lo=Math.min(...all),hi=Math.max(...all);
  ctx.fillStyle='#f4f6f2';ctx.fillRect(0,0,660,370);ctx.font='22px system-ui';ctx.fillStyle='#123937';ctx.fillText(val(hi),10,25);ctx.fillText(val(lo),10,357);
  series.forEach((a,j)=>{ctx.beginPath();ctx.strokeStyle=colors[j];ctx.lineWidth=j?3:5;
  a.forEach((v,i)=>{if(v===null)return;const x=10+640*i/Math.max(1,a.length-1),y=hi===lo?180:320-280*(v-lo)/(hi-lo);ctx.lineTo(x,y);ctx.lineTo(x+0.5,y)});ctx.stroke()});
- node(box,'p','Chiusure in verde scuro · '+data.at(-series[0].length).date+' → '+last.date);
+ const count=series[0].length;
+ function inspect(i){const r=data.at(i-count);detail.textContent=r.date+' · Chiusura '+val(r.close)+' · Vol. '+val(r.volume)}
+ inspect(count-1);
+ cv.style.touchAction='pan-y';
+ cv.onpointerdown=cv.onpointermove=e=>{const rect=cv.getBoundingClientRect();inspect(Math.max(0,Math.min(count-1,Math.round(((e.clientX-rect.left)*660/rect.width-10)/640*(count-1)))))};
+ }
+ period.onchange=draw;draw();
+ node(box,'p','Chiusure in verde scuro. Tocca o scorri sul grafico per leggere data, prezzo e volume.');
  ma.forEach((a,i)=>{row('Media '+[20,50,100,200][i],val(a.at(-1)));box.lastChild.style.color=colors[i+1]});
  row('RSI 14 · Wilder',val(rsi));row('MACD 12/26',val(mac));row('Segnale 9',val(sig));row('Istogramma',val(sig===null?null:mac-sig));
  node(box,'p','RSI da 15 chiusure con variazioni, MACD da 26, segnale da 34. Per tutte le medie servono 200 sedute. Nessun aggiornamento automatico.');
- const clear=node(box,'button','Rimuovi storico');clear.onclick=()=>{history11=null;integra()}
+ analysis16(box,row,node,data,ma,rsi,mac,sig,val);
+ const clear=node(box,'button','Rimuovi storico');clear.onclick=clearFn
 }
 
 function marketSymbol11(r){
@@ -357,7 +423,7 @@ function parseCard(d){
 }
 function showReport(r,sha256){
 const v=Object.values(r.fields),count=v.filter(i=>i.value!==null).length;
-ultimo={...r,sha256};integra();$('pmsg').textContent=[r.company,r.ticker,r.market,r.date].join(' · ');
+ultimo={...r,sha256};history11=match16(ultimo,quote16)?quote16.rows:null;integra();$('pmsg').textContent=[r.company,r.ticker,r.market,r.date].join(' · ');
 function add(parent,tag,t){let el=document.createElement(tag);el.textContent=t;parent.append(el);return el}
 let box=$('pout');add(box,'h2','Dettaglio del report LSEG');
 add(box,'p','Tocca un indicatore per leggere la fonte. Il target medio esprime il consenso degli analisti.');
