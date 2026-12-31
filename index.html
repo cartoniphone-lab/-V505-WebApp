@@ -338,6 +338,66 @@ function channel20(data){
  }
  return best||{note:'Non confermato · servono almeno due massimi e due minimi coerenti con bordi paralleli.'};
 }
+function figures21(data){
+ const n=data.length-1,begin=Math.max(0,n-90),p=[],items=[];
+ if(n<28)return {items,note:'Servono almeno 29 sedute.'};
+ if(data.slice(begin).some(r=>!(r.low>0&&r.high>=r.close&&r.close>=r.low)))return {items,note:'Occorrono massimi e minimi giornalieri validi.'};
+ for(let i=begin+2;i<=n-2;i++){
+  const is=(k,d)=>[-2,-1,1,2].every(j=>d*(data[i][k]-data[i+j][k])>0);
+  const h=is('high',1),l=is('low',-1);
+  if(h===l)continue;
+  const t={i,d:h?1:-1,v:h?data[i].high:data[i].low},prev=p.at(-1);
+  if(prev?.d!==t.d)p.push(t);
+  else if(t.d*(t.v-prev.v)>0)p[p.length-1]=t;
+ }
+ const line=(a,b)=>i=>a.v+(b.v-a.v)*(i-a.i)/(b.i-a.i);
+ for(let end=p.length;end>=3&&p[end-1].i>=n-15;end--){
+  for(const size of [5,4,3]){
+   if(end<size)continue;
+   const pts=p.slice(end-size,end),[a,b,c,d,e]=pts,z=pts.at(-1);
+   if(a.i<20||z.i-a.i<6||z.i-a.i>60||pts.some((q,j)=>j&&q.i-pts[j-1].i<2))continue;
+   const move=data[a.i-1].close/data[a.i-20].close-1;
+   if(Math.abs(move)<.03)continue;
+   const dir=Math.sign(move),scale=a.v,cont=size===4;
+   let name,target,stop;
+   if(cont){
+    const [u,v,w,x]=a.d>0?[a,c,b,d]:[b,d,a,c];
+    const upper=line(u,v),lower=line(w,x),dh=(v.v-u.v)/scale,dl=(x.v-w.v)/scale;
+    if(upper(n)<=lower(n)||upper(a.i)-lower(a.i)<scale*.03)continue;
+    if(Math.abs(dh)<=.01&&Math.abs(dl)<=.01)name='Rettangolo';
+    else if(dh<-.01&&dl>.01)name='Triangolo simmetrico';
+    else if(Math.abs(dh)<=.01&&dl>.01&&dir>0)name='Triangolo ascendente';
+    else if(Math.abs(dl)<=.01&&dh<-.01&&dir<0)name='Triangolo discendente';
+    else continue;
+    if(data.slice(a.i,z.i+1).some((r,j)=>r.close>upper(a.i+j)+scale*.01||r.close<lower(a.i+j)-scale*.01))continue;
+    target=dir>0?upper:lower;stop=dir>0?lower:upper;
+   }else{
+    if(a.d!==dir||Math.abs(a.v-z.v)>scale*.02)continue;
+    if(size===3){
+     if(Math.min(dir*(a.v-b.v),dir*(c.v-b.v))<scale*.03)continue;
+     name=dir>0?'Doppio massimo':'Doppio minimo';target=()=>b.v;
+    }else{
+     if(Math.min(dir*(c.v-a.v),dir*(c.v-e.v))<scale*.02||Math.abs(b.v-d.v)>scale*.04||Math.min(dir*(a.v-b.v),dir*(e.v-d.v))<scale*.03)continue;
+     name=dir>0?'Testa e spalle':'Testa e spalle rovesciato';target=line(b,d);
+    }
+    const limit=dir>0?Math.max(...pts.map(q=>q.v)):Math.min(...pts.map(q=>q.v));
+    stop=()=>limit;
+   }
+   const side=cont?dir:-dir;
+   let hit=null,bad=false;
+   for(let i=z.i;i<=n;i++){
+    const diff=side*(data[i].close-target(i));
+    if(side*(target(i)-stop(i))<=0||side*(data[i].close-stop(i))<0||(hit!==null&&diff<=0)){bad=true;break}
+    if(diff>0&&hit===null)hit=i;
+   }
+   if(bad||(hit===null&&end!==p.length)||items.some(t=>t.name===name))continue;
+   const lines=[target,...(cont?[stop]:[])].map(f=>[[cont?a.i:b.i,f(cont?a.i:b.i)],[n,f(n)]]);
+   items.push({name,pts,lines,side,cont,hit,level:target(n),known:Math.max(z.i+2,hit??0)});
+  }
+ }
+ items.sort((a,b)=>Number(b.hit!==null)-Number(a.hit!==null)||b.known-a.known||b.pts.length-a.pts.length);
+ return {items,note:'Nessuna figura recente con i requisiti previsti.'};
+}
 function render16(box,row,node,data,clearFn){
  const last=data.at(-1),{c,ma,rsi,mac,sig}=indicators11(data),val=x=>x===null?'N/D':fmt(x);
  node(box,'p',data.length+' sedute · '+data[0].date+' → '+last.date+' · '+(data.source||'Fonte CSV non verificata'));
@@ -352,11 +412,24 @@ function render16(box,row,node,data,clearFn){
  toggle.hidden=!show;toggle.type='button';toggle.setAttribute('aria-pressed',String(show));
  info.textContent=ch.note?'Canale · '+ch.note:'Canale '+ch.trend+' · '+ch.highs.length+' massimi e '+ch.lows.length+' minimi · '+(Math.min(ch.highs.length,ch.lows.length)>=3?'3+ contatti per lato · ':'')+last.date+' · '+val(ch.floor)+' – '+val(ch.top)+' · '+(ch.below?'▼ Chiusura sotto il bordo inferiore':ch.above?'Chiusura sopra il bordo superiore':'Chiusura nel canale');
  if(ch.below)info.style.color='#a02536';
+ const fig=figures21(data),panel=node(box,'div','');
+ panel.style.cssText='padding:12px;background:#f3eefb;border-radius:12px;margin:12px 0';
+ node(panel,'strong','Figure tecniche · '+last.date);
+ const pick=node(panel,'select','');pick.setAttribute('aria-label','Figura sul grafico');pick.style.cssText='width:100%;margin-top:8px';
+ fig.items.forEach((f,i)=>{node(pick,'option',f.name).value=i});
+ node(pick,'option','Nascondi figure').value='off';pick.hidden=!fig.items.length;
+ const report=node(panel,'p',''),guide=node(panel,'details','');
+ node(guide,'summary','Criteri di riconoscimento');
+ node(guide,'p','Ricerca sulle ultime 91 sedute, indipendente dallo zoom. Estremi locali con due sedute per lato, ultimo estremo entro 15 sedute. Movimento precedente di almeno 3% in valore assoluto tra la ventesima e la prima seduta prima della figura. Doppi massimi e minimi e testa e spalle anche rovesciato, con estremi esterni entro il 2%. Rettangoli e triangoli simmetrici, ascendenti o discendenti sono ipotesi di continuazione. Conferma alla chiusura oltre la linea viola tratteggiata nella direzione indicata. Un rientro annulla la conferma. Cerchi sugli estremi giornalieri, curva sulle chiusure. Soglie sperimentali, senza filtro sui volumi.');
+ pick.onchange=()=>draw();
  const cv=node(box,'canvas','Grafico delle chiusure');cv.width=660;cv.height=560;cv.setAttribute('aria-label','Breakout, prezzi e volumi giornalieri con media delle 20 sedute precedenti');cv.style.width='100%';
  const detail=node(box,'p','');detail.style.fontVariantNumeric='tabular-nums';
  const colors=['#113c39','#1677b4','#ac5e00','#8c4ab6','#be3443'];
  function draw(){
- const ctx=cv.getContext('2d'),series=[c,...ma].map(a=>a.slice(-Number(period.value))),all=series.flat().filter(x=>x!==null),lo=Math.min(...all,...(show?[ch.l,ch.floor]:[])),hi=Math.max(...all,...(show?[ch.h,ch.top]:[]));
+ const f=fig.items[pick.value],from=Math.max(0,data.length-Number(period.value));
+ const points=f?f.pts.map(q=>[q.i,q.v]):[],extra=points.concat(f?.lines.flat()||[]).map(q=>q[1]);
+ report.textContent=!fig.items.length?fig.note:!f?'Figure nascoste':(f.cont?'Continuazione':'Inversione')+(f.side>0?' rialzista':' ribassista')+' · '+(f.hit===null?'In formazione':'Confermata · rottura '+data[f.hit].date+' · rilevabile dal '+data[f.known].date)+' · Livello odierno '+val(f.level)+(f.pts[0].i<from?' · Amplia il periodo per vedere tutta la figura.':'');
+ const ctx=cv.getContext('2d'),series=[c,...ma].map(a=>a.slice(-Number(period.value))),all=extra.concat(series.flat()).filter(x=>x!==null),lo=Math.min(...all,...(show?[ch.l,ch.floor]:[])),hi=Math.max(...all,...(show?[ch.h,ch.top]:[]));
  ctx.fillStyle='#f4f6f2';ctx.fillRect(0,0,660,560);ctx.font='22px system-ui';ctx.fillStyle='#123937';ctx.fillText(val(hi),10,25);ctx.fillText(val(lo),10,357);
  series.forEach((a,j)=>{ctx.beginPath();ctx.strokeStyle=colors[j];ctx.lineWidth=j?3:5;
  a.forEach((v,i)=>{if(v===null)return;const x=10+640*i/Math.max(1,a.length-1),y=hi===lo?180:320-280*(v-lo)/(hi-lo);ctx.lineTo(x,y);ctx.lineTo(x+0.5,y)});ctx.stroke()});
@@ -399,6 +472,18 @@ function render16(box,row,node,data,clearFn){
  const x=xAt(i),y=(hi===lo?180:320-280*(data[start+i].close-lo)/(hi-lo))+8;
  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-9,y+17);ctx.lineTo(x+9,y+17);ctx.closePath();
  ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#1355c2';ctx.fill();
+ }
+ if(f&&hi>lo){
+  ctx.save();ctx.beginPath();ctx.rect(3,30,654,302);ctx.clip();
+  const xy=([i,v])=>[xAt(i-start),320-280*(v-lo)/(hi-lo)];
+  ctx.strokeStyle='#7627a8';ctx.lineWidth=3;
+  for(const path of [points,...f.lines]){
+   ctx.beginPath();ctx.moveTo(...xy(path[0]));
+   path.slice(1).forEach(q=>ctx.lineTo(...xy(q)));ctx.stroke();ctx.setLineDash([10,6]);
+  }
+  ctx.setLineDash([]);ctx.fillStyle='white';
+  for(const q of points){ctx.beginPath();ctx.arc(...xy(q),5,0,Math.PI*2);ctx.fill();ctx.stroke()}
+  ctx.restore();
  }
  const base=ctx.getImageData(0,0,660,560);
  function inspect(i){
