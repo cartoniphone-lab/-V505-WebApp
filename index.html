@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{max-width:760px;margin:auto;padding:24px 18px 50px;background:#f4f6f2;color:#123937;font:16px/1.45 system-ui}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:800;letter-spacing:2px;border-bottom:1px solid #d5ded9;padding-bottom:16px}small{font-size:12px;letter-spacing:.5px;font-weight:600}header small{background:#e2ebe4;padding:6px 10px;border-radius:20px}h1{font-size:30px;letter-spacing:-1px;margin:26px 0 12px}h2{font-size:19px}article{padding:22px;border-radius:20px;background:#103e3e;color:white}strong{font-size:36px;letter-spacing:-1px}p,summary{font-size:14px}article p{color:#c8e8db;margin:4px 0 15px}button,input,select,.btn{font:inherit;border:1px solid #becfc7;border-radius:10px;padding:10px;color:inherit;background:white;max-width:100%;min-width:0}button,.btn,summary,select{cursor:pointer}select{width:100%;margin-bottom:14px}button,.btn{font-size:14px;font-weight:600}button{background:#116456;color:white;border:0}section,details{background:white;border-radius:16px;padding:16px;margin-top:14px}section h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{width:100%;margin:4px 0 12px}label{font-size:14px}a{color:#14685d}i{display:block;height:9px;border-radius:9px;background:#60d4ae;margin:5px 0 10px}#chart{font-size:13px;font-variant-numeric:tabular-nums}#msg{color:#993700}code{overflow-wrap:anywhere}summary{font-weight:700}
 .pick{position:relative;display:block;text-align:center;overflow:hidden;margin:12px 0}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#joint{overflow-wrap:anywhere}#joint article{padding:16px;margin:14px 0}#joint h2{margin:6px 0 10px}#joint h3,#pout h3{font-size:16px;margin:20px 0 6px}.metric9{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe9e3;padding:9px 0;font-size:14px}.metric9 b{text-align:right}.note9{background:#fff3d8;color:#704609;padding:12px;border-radius:10px}#pout details{margin:0;padding:10px 0;border-radius:0;border-bottom:1px solid #dfe9e3}#pout summary{font-weight:500}#joint .verdict{margin:12px 0;padding:14px;background:#f2f6f3;border-radius:12px;border-left:4px solid #46716a}#joint .verdict b{display:block;font-size:18px;margin:3px 0}#joint .verdict p{margin:4px 0}#joint .watch{background:#fff5da;border-color:#bf8217}.decision33{margin:14px 0;padding:14px;border-radius:14px;background:#edf5f2;border-left:4px solid #296358;overflow-wrap:anywhere}.decision33[data-state="VENDERE"]{background:#fff0eb;border-color:#a53120}.decision33[data-state="OSSERVARE"]{background:#fff6e2;border-color:#a27019}.decision33 h3{margin:7px 0;font-size:21px}.decision33 p,.decision33 li{font-size:15px;line-height:1.42}.decision33 ul{padding-left:19px;margin:6px 0 14px}.decision33 label{display:block;margin:12px 0}.decision33 select{width:100%;margin-top:5px}</style>
 <header>V505 <small>ANALISI LOCALE</small></header>
-<section translate="no"><small>V505 · MERCATI 34</small><h2>Analisi titoli</h2><p>Segnale tecnico giornaliero · Acquistare, vendere o osservare</p><a href="#fond33">Vai all’analisi fondamentale ↓</a>
+<section translate="no"><small>V505 · MERCATI 35</small><h2>Analisi titoli</h2><p>Segnale tecnico giornaliero · Acquistare, vendere o osservare</p><a href="#fond33">Vai all’analisi fondamentale ↓</a>
 <label for="market16">Mercato</label> <select id="market16"><option value="US">USA · USD</option><option value="MI">Milano · EUR</option><option value="L">Londra · GBP / GBX</option><option value="PA">Parigi · EUR</option><option value="DE">Xetra · EUR</option><option value="F">Francoforte · EUR</option><option value="MC">Madrid · EUR</option></select>
 <div class="verdict" style="margin:12px 0;padding:12px;background:#edf5f2;border-radius:12px"><label for="lookup27"><b>Cerca per nome, ISIN o ticker</b></label><input id="lookup27" type="search" maxlength="90" placeholder="L’Oréal o FR0000120321" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;font-size:16px"><p id="note27" role="status"></p><div id="hits27"></div><button type="button" id="online27">Cerca online sul mercato scelto</button><p>Puoi usare anche ticker assenti dall’elenco. Per nome o ISIN prova la ricerca online. Solo al tocco inviamo la ricerca e il mercato a OpenFIGI. Azioni e ricevute di deposito.</p></div><p><label for="ticker16">Ticker libero · suffisso automatico</label><input id="ticker16" placeholder="Simbolo di borsa" maxlength="29" spellcheck="false" autocomplete="off"></p>
 <p>Fino a 5.000 sedute, esclusa oggi. Seleziona la borsa per provare un esempio. Azioni ordinarie e ADR USA (es. TM per Toyota). Verifica il singolo titolo in Mediolanum. Accesso dati secondo il piano. Chiave e ticker inviati a Twelve Data al tocco. La chiave viene rimossa dal campo.</p>
@@ -787,13 +787,95 @@ function signal33(rows){
  }
  return {state,buy,sell,missing,w,why:exit?'Rotto il limite inferiore del canale rialzista. Uscita tattica prioritaria. '+missing.join(' '):missing.length?missing.join(' '):state==='ACQUISTARE'?'Punteggio, trend, momentum, volumi, conferma settimanale e rischio concordano.':state==='VENDERE'?'Punteggio ribassista e perdita del supporto confermata.':'Le condizioni per acquistare o vendere non sono tutte soddisfatte.'}
 }
+function models35(rows,ind,books){
+ const i=rows.length-1,p=rows[i].close,prev=rows.slice(-21,-1),ch=channel20(rows),br=breakout19(rows,i);
+ const {ma,rsi,mac,sig,rs,ms}=ind,a=ma[1].at(-1),b=ma[3].at(-1);
+ const {support,ratio}=levels16(rows),loss=p<support&&ratio>=1.5,broken=ch.trend==='rialzista'&&ch.below;
+ const w=weighted34(rows,ind,ch,br,loss);
+ const rising=rsi>50&&rsi<70&&rsi>rs.at(-2)&&mac>sig&&mac>ms.at(-2);
+ const bull=p>a&&a>b&&rising&&br.hit,bear=p<a&&a<b&&rsi<50&&mac<sig&&loss;
+ const alt=w&&{...w,score:w.groups.reduce((sum,g,j)=>sum+(j===3?g.parts.reduce((z,[,d],k)=>z+[15,7,3][k]*(1+d)/2,0):g.points*[20,15,20,25,10,10][j]/g.weight),0)};
+ if(bull&&w&&books)for(const [j,obj] of [w,alt].entries()){
+ const z=books[j];z.setups++;if(obj.rr>=2)z.riskOk++;if(obj.score>=70&&obj.weekly===1)z.confirmed++
+ }
+ const hi=Math.max(...prev.map(r=>r.high)),lo=Math.min(...prev.slice(-10).map(r=>r.low));
+ const entry=p>hi&&p>a&&a>b&&rising&&ratio>1;
+ return [decision34(w,broken,!w,bull,bear),decision34(alt,broken,!alt,bull,bear),broken||p<lo?'VENDERE':entry?'ACQUISTARE':'OSSERVARE']
+}
+async function back35(rows,fx,tick){
+ if(rows.length<202||!Number.isFinite(fx)||fx<=0)throw Error('Servono almeno 202 sedute e un cambio positivo.');
+ if(rows.some((r,i)=>!(r.close>0&&r.high>=r.close&&r.low>0&&r.low<=r.close&&Number.isFinite(r.volume)&&r.volume>=0)||i&&r.date<=rows[i-1].date))throw Error('Controlla date, massimi, minimi e volumi.');
+ const all=indicators11(rows),books=['A · Mercati 34','A2 · Canali e livelli 25%','B · Donchian 20/10'].map(name=>({name,setups:0,riskOk:0,confirmed:0,cash:10000,peak:10000,dd:0,q:0,trades:[],days:0}));
+ for(let i=199;i<rows.length;i++){
+ if(i%50===0&&tick)await tick(i);
+ const p=rows[i].close*fx;
+ for(const z of books){
+ if(z.q)z.days++;
+ if(z.q&&(z.sell||i===rows.length-1)){
+ const pnl=z.q*(p-z.inPrice)-14;
+ z.cash+=z.q*p-7;z.trades.push({pnl,regime:z.regime,entry:z.entry,end:rows[i].date,reason:z.sell||'Fine campione'});z.q=0;z.sell=null
+ }else if(z.next&&i<rows.length-1&&z.next*p+7<=z.cash){
+ z.q=z.next;z.inPrice=p;z.entry=rows[i].date;z.cash-=z.q*p+7
+ }
+ z.next=0;
+ const equity=z.cash+z.q*p;z.peak=Math.max(z.peak,equity);z.dd=Math.max(z.dd,1-equity/z.peak)
+ }
+ if(i===rows.length-1)break;
+ const start=Math.max(0,i-249),cut=v=>v.slice(start,i+1);
+ const ind={ma:all.ma.map(cut),c:cut(all.c),rs:cut(all.rs),ms:cut(all.ms),rsi:all.rs[i],mac:all.ms[i],sig:all.ss[i]};
+ const states=models35(cut(rows),ind,books),rel=rows[i].close/all.ma[3][i];
+ books.forEach((z,k)=>{
+ if(z.q){if(p<=.9*z.inPrice)z.sell='Stop −10%';else if(states[k]==='VENDERE')z.sell='Uscita tecnica'}
+ else if(states[k]==='ACQUISTARE'&&i<rows.length-2){
+ z.next=Math.max(0,Math.floor((.02*z.cash-14)/(.1*p)));
+ z.regime=rel>1.05?'Rialzo':rel<.95?'Ribasso':'Laterale'
+ }
+ })
+ }
+ return books
+}
+function ui35(parent,node,rows,unit){
+ const d=node(parent,'details','');d.style.cssText='margin:16px 0;padding:12px;background:#edf5f2;border-radius:12px';
+ node(d,'summary','Backtest tattico · A / A2 / Donchian');
+ node(d,'p','Simulazione separata dal segnale. Usa tutte le sedute scaricate fino al '+rows.at(-1).date+' incluse quelle prima dello zoom. Prime 200 per gli indicatori. Consigliati almeno 5 anni.');
+ node(d,'p','A mantiene i pesi attuali. A2 passa a 20/15/20/25/10/10 con canale 15, rotture 7 e pullback 3. B entra sopra i massimi delle 20 sedute precedenti con trend, RSI e MACD crescenti e volumi sopra media. Esce sotto i minimi delle precedenti 10. Variante sperimentale, non una replica di Unger.');
+ node(d,'p','Solo acquisti, capitale 10.000 €, 7 € per ordine. Rischio teorico 2% incluse commissioni, quantità intere al segnale. Stop −10% sulla chiusura e uscita per rottura del canale rialzista per tutti. Esecuzione alla chiusura successiva, liquidazione finale. Perdite anche superiori allo stop. Esclusi dividendi, imposte e slippage.');
+ let input;
+ if(unit!=='EUR'){
+ const label=node(d,'label','Euro per 1 '+(unit||'unità di prezzo')+' · cambio costante ipotetico, attenzione ai pence');input=node(label,'input','');input.inputMode='decimal'
+ }
+ const btn=node(d,'button','Esegui confronto'),out=node(d,'div','');btn.type='button';out.setAttribute('role','status');
+ if(input)input.oninput=()=>out.replaceChildren();
+ btn.onclick=async()=>{
+ btn.disabled=true;if(input)input.disabled=true;
+ try{
+ const books=await back35(rows,input?Number(input.value.replace(',','.')):1,async i=>{
+ if(!d.isConnected)throw Error('Interrotto');
+ out.textContent='Calcolo '+Math.floor(i*100/rows.length)+'%';await new Promise(r=>setTimeout(r,0))
+ });
+ out.replaceChildren();
+ node(out,'p',rows[199].date+' → '+rows.at(-1).date+' · Regime del titolo al segnale di ingresso rispetto alla MA200, laterale entro ±5%.');
+ for(const z of books){
+ const n=z.trades.length,pnl=z.cash-10000;
+ node(out,'h3',z.name);node(out,'p',n?n+' operazioni · netto '+fmt(pnl)+' € ('+fmt(pnl/100)+'%) · drawdown massimo '+fmt(100*z.dd)+'% · media '+fmt(pnl/n)+' € · esposizione '+fmt(z.days*100/(rows.length-200))+'%':'Nessuna operazione. Risultato non valutabile.');
+ if(z!==books[2])node(out,'p','Sedute con trend, momentum e breakout validi · '+z.setups+'. Tra queste, '+z.confirmed+' con punteggio e settimana favorevoli, '+z.riskOk+' con rendimento/rischio ≥ 2.');
+ if(!n)continue;
+ for(const regime of ['Rialzo','Laterale','Ribasso']){
+ const t=z.trades.filter(x=>x.regime===regime);node(out,'p',regime+' · '+(t.length?t.length+' operazioni · '+fmt(t.reduce((sum,x)=>sum+x.pnl,0))+' €':'nessun ingresso'))
+ }
+ const log=node(out,'details','');node(log,'summary','Operazioni simulate');for(const t of z.trades)node(log,'p',t.entry+' → '+t.end+' · '+t.reason+' · '+fmt(t.pnl)+' €')
+ }
+ node(out,'p','Test storico su un solo titolo. Nessuna modifica automatica ai pesi.')
+ }catch(e){out.textContent=e.message}finally{btn.disabled=false;if(input)input.disabled=false}
+ }
+}
 function panel33(parent,node,rows){
  const x=signal33(rows),box=node(parent,'div','');box.className='decision33';box.dataset.state=x.state;
  node(box,'small','SEGNALE TECNICO · GIORNALIERO · '+rows.at(-1).date);
  node(box,'h3',x.state);node(box,'p',x.why);
  const fmt34=v=>v.toLocaleString('it-IT',{maximumFractionDigits:3});
  node(box,'strong','Punteggio tecnico · '+(x.w?fmt34(x.w.score)+'/100':'N/D'));
- node(box,'p','50 = neutro. Pesi sperimentali, senza backtest. Il punteggio non è una probabilità.');
+ node(box,'p','50 = neutro. Pesi sperimentali, non validati. Il punteggio non è una probabilità.');
  if(x.w){
  for(const g of x.w.groups){
  const det=node(box,'details','');det.style.margin='9px 0';
@@ -862,7 +944,7 @@ function render16(parent,unused,node,raw,clearFn){
  if(!lo||!hi||lo>hi||hi>end){msg.textContent='Verifica le date. Ultima seduta disponibile '+end;return}
  const rows=raw.filter(r=>r.date<=hi),first=rows.findIndex(r=>r.date>=lo);
  if(first<0){msg.textContent='Nessuna seduta nel periodo. Scegli altre date.';return}
- panel33(summary,node,rows);
+ panel33(summary,node,rows);ui35(summary,node,rows,raw.unit);
  const data=[];let prev;
  for(const r of rows){
  const d=new Date(r.date);d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);
