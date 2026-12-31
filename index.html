@@ -1,9 +1,9 @@
 <!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://proxy.cors.dev/ https://api.openfigi.com/v3/ https://api.twelvedata.com/time_series https://query1.finance.yahoo.com/v8/finance/chart/; img-src 'self'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/legacy/build/; style-src 'unsafe-inline'; base-uri 'none';form-action 'none'"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="V505"><title>V505 · Copertura e bilanci</title>
 <style>
 *{box-sizing:border-box}body{max-width:760px;margin:auto;padding:24px 18px 50px;background:#f4f6f2;color:#123937;font:16px/1.45 system-ui}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:800;letter-spacing:2px;border-bottom:1px solid #d5ded9;padding-bottom:16px}small{font-size:12px;letter-spacing:.5px;font-weight:600}header small{background:#e2ebe4;padding:6px 10px;border-radius:20px}h1{font-size:30px;letter-spacing:-1px;margin:26px 0 12px}h2{font-size:19px}article{padding:22px;border-radius:20px;background:#103e3e;color:white}strong{font-size:36px;letter-spacing:-1px}p,summary{font-size:14px}article p{color:#c8e8db;margin:4px 0 15px}button,input,select,.btn{font:inherit;border:1px solid #becfc7;border-radius:10px;padding:10px;color:inherit;background:white;max-width:100%;min-width:0}button,.btn,summary,select{cursor:pointer}select{width:100%;margin-bottom:14px}button,.btn{font-size:14px;font-weight:600}button{background:#116456;color:white;border:0}section,details{background:white;border-radius:16px;padding:16px;margin-top:14px}section h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{width:100%;margin:4px 0 12px}label{font-size:14px}a{color:#14685d}i{display:block;height:9px;border-radius:9px;background:#60d4ae;margin:5px 0 10px}#chart{font-size:13px;font-variant-numeric:tabular-nums}#msg{color:#993700}code{overflow-wrap:anywhere}summary{font-weight:700}
-.pick{position:relative;display:block;text-align:center;overflow:hidden;margin:12px 0}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#joint{overflow-wrap:anywhere}#joint article{padding:16px;margin:14px 0}#joint h2{margin:6px 0 10px}#joint h3,#pout h3{font-size:16px;margin:20px 0 6px}.metric9{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe9e3;padding:9px 0;font-size:14px}.metric9 b{text-align:right}.note9{background:#fff3d8;color:#704609;padding:12px;border-radius:10px}#pout details{margin:0;padding:10px 0;border-radius:0;border-bottom:1px solid #dfe9e3}#pout summary{font-weight:500}#joint .verdict{margin:12px 0;padding:14px;background:#f2f6f3;border-radius:12px;border-left:4px solid #46716a}#joint .verdict b{display:block;font-size:18px;margin:3px 0}#joint .verdict p{margin:4px 0}#joint .watch{background:#fff5da;border-color:#bf8217}</style>
+.pick{position:relative;display:block;text-align:center;overflow:hidden;margin:12px 0}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#joint{overflow-wrap:anywhere}#joint article{padding:16px;margin:14px 0}#joint h2{margin:6px 0 10px}#joint h3,#pout h3{font-size:16px;margin:20px 0 6px}.metric9{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe9e3;padding:9px 0;font-size:14px}.metric9 b{text-align:right}.note9{background:#fff3d8;color:#704609;padding:12px;border-radius:10px}#pout details{margin:0;padding:10px 0;border-radius:0;border-bottom:1px solid #dfe9e3}#pout summary{font-weight:500}#joint .verdict{margin:12px 0;padding:14px;background:#f2f6f3;border-radius:12px;border-left:4px solid #46716a}#joint .verdict b{display:block;font-size:18px;margin:3px 0}#joint .verdict p{margin:4px 0}#joint .watch{background:#fff5da;border-color:#bf8217}.decision33{margin:14px 0;padding:14px;border-radius:14px;background:#edf5f2;border-left:4px solid #296358;overflow-wrap:anywhere}.decision33[data-state="VENDERE"]{background:#fff0eb;border-color:#a53120}.decision33[data-state="OSSERVARE"]{background:#fff6e2;border-color:#a27019}.decision33 h3{margin:7px 0;font-size:21px}.decision33 p,.decision33 li{font-size:15px;line-height:1.42}.decision33 ul{padding-left:19px;margin:6px 0 14px}.decision33 label{display:block;margin:12px 0}.decision33 select{width:100%;margin-top:5px}</style>
 <header>V505 <small>ANALISI LOCALE</small></header>
-<section translate="no"><small>V505 · MERCATI 32</small><h2>Analisi tecnica</h2>
+<section translate="no"><small>V505 · MERCATI 33</small><h2>Analisi titoli</h2><p>Segnale tecnico giornaliero · Acquistare, vendere o osservare</p><a href="#fond33">Vai all’analisi fondamentale ↓</a>
 <label for="market16">Mercato</label> <select id="market16"><option value="US">USA · USD</option><option value="MI">Milano · EUR</option><option value="L">Londra · GBP / GBX</option><option value="PA">Parigi · EUR</option><option value="DE">Xetra · EUR</option><option value="F">Francoforte · EUR</option><option value="MC">Madrid · EUR</option></select>
 <div class="verdict" style="margin:12px 0;padding:12px;background:#edf5f2;border-radius:12px"><label for="lookup27"><b>Cerca per nome, ISIN o ticker</b></label><input id="lookup27" type="search" maxlength="90" placeholder="L’Oréal o FR0000120321" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;font-size:16px"><p id="note27" role="status"></p><div id="hits27"></div><button type="button" id="online27">Cerca online sul mercato scelto</button><p>Puoi usare anche ticker assenti dall’elenco. Per nome o ISIN prova la ricerca online. Solo al tocco inviamo la ricerca e il mercato a OpenFIGI. Azioni e ricevute di deposito.</p></div><p><label for="ticker16">Ticker libero · suffisso automatico</label><input id="ticker16" placeholder="Simbolo di borsa" maxlength="29" spellcheck="false" autocomplete="off"></p>
 <p>Fino a 5.000 sedute, esclusa oggi. Seleziona la borsa per provare un esempio. Azioni ordinarie e ADR USA (es. TM per Toyota). Verifica il singolo titolo in Mediolanum. Accesso dati secondo il piano. Chiave e ticker inviati a Twelve Data al tocco. La chiave viene rimossa dal campo.</p>
@@ -18,7 +18,7 @@
 <textarea id="paste25" style="width:95%" placeholder="Incolla JSON Yahoo"></textarea><input type="file" id="file25"><button id="load25">Importa e analizza</button></details><div id="fr24" hidden><label for="mode24">Ricerca Parigi</label> <select id="mode24"><option value="country">Francia · Paese</option><option value="mic">XPAR · Borsa</option></select><p>Dati di fine giornata · piano minimo indicato da Twelve Data: Grow. Accettiamo solo XPAR in EUR.</p></div>
 <label for="quickKey">Chiave API Twelve Data</label><input id="quickKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Incolla qui la nuova chiave">
 <button id="quickTest">Analizza con Twelve Data</button><p role="status" id="quickMsg"></p><details><summary>Esiti delle prove in questa pagina</summary><ul id="tests17"></ul></details></details><div id="results16"></div><p>Solo per USA e Milano, apri sotto un report Capital/LSEG con lo stesso ticker e mercato per vedere lo storico nella scheda.</p></section>
-<h1>Analizza PDF Capital.com</h1><section><small>LSEG · STOCK REPORTS PLUS · PDF 14</small><p>Apri un report in inglese con testo selezionabile (max 20 MB). Il lettore PDF.js viene scaricato da jsDelivr. Il documento resta sul dispositivo.</p><label class="btn pick" style="background:#116456;color:white">Apri PDF Capital.com<input type="file" id="pdfin" accept=".pdf,application/pdf"></label><label class="btn pick">Riapri scheda JSON<input type="file" id="reportPick" accept=".json,application/json"></label><p>Apri una scheda salvata in File. L’abbinamento alla base è locale e non cambia i punteggi.</p><p role="status" id="pmsg"></p><label class="btn pick">Carica base V378<input type="file" id="basePick" accept=".json,application/json"></label><p id="baseInfo">Per le strategie seleziona V505_base_V378_strategie.json in questa scheda.</p><div id="joint" aria-live="polite"></div><div id="pout" style="overflow-wrap:anywhere"></div><button hidden id="pex">Esporta scheda JSON</button> <div id="handoff"><h2>Archivia su GitHub</h2><p>Hai già il JSON in File? Passa al caricamento.</p><div hidden id="exportStep"><p>1. Salva la scheda in File. Include solo i dati estratti dal PDF, senza la base V378.</p><button id="saveFile">Salva scheda in File</button><p id="fileStatus" role="status" style="overflow-wrap:anywhere"></p></div><label>Repository privato di cartoniphone-lab (nome ricordato su questo dispositivo)<input id="repoName" autocapitalize="none" autocomplete="off" spellcheck="false" style="box-sizing:border-box;width:100%"></label><p id="dest" style="overflow-wrap:anywhere"></p><button type="button" id="uploadLink">Apri caricamento su GitHub ↗</button><p>Verifica il lucchetto e il ramo dev/v505-audit. Seleziona il JSON e conferma con Commit changes. Se il file esiste già, annulla. L’importazione nel motore avviene separatamente.</p></div><button hidden id="pclear">Cancella risultati</button></section><h1>Copertura del motore</h1><article><small>ARCHIVIO V378 · SELEZIONE PARZIALE</small><div id="tot"></div><div id="zone"></div><p>Righe per area geografica. Dati storici, senza quotazioni in tempo reale.</p></article>
+<h1 id="fond33">Analisi fondamentale</h1><p>Scelta della strategia · Buy &amp; Hold o trading tattico. Apri il report per valutare l’impresa e motivare la scelta.</p><section><small>LSEG · STOCK REPORTS PLUS · PDF 14</small><p>Apri un report in inglese con testo selezionabile (max 20 MB). Il lettore PDF.js viene scaricato da jsDelivr. Il documento resta sul dispositivo.</p><label class="btn pick" style="background:#116456;color:white">Apri PDF Capital.com<input type="file" id="pdfin" accept=".pdf,application/pdf"></label><label class="btn pick">Riapri scheda JSON<input type="file" id="reportPick" accept=".json,application/json"></label><p>Apri una scheda salvata in File. L’abbinamento alla base è locale e non cambia i punteggi.</p><p role="status" id="pmsg"></p><label class="btn pick">Carica base V378<input type="file" id="basePick" accept=".json,application/json"></label><p id="baseInfo">Per le strategie seleziona V505_base_V378_strategie.json in questa scheda.</p><div id="joint" aria-live="polite"></div><div id="pout" style="overflow-wrap:anywhere"></div><button hidden id="pex">Esporta scheda JSON</button> <div id="handoff"><h2>Archivia su GitHub</h2><p>Hai già il JSON in File? Passa al caricamento.</p><div hidden id="exportStep"><p>1. Salva la scheda in File. Include solo i dati estratti dal PDF, senza la base V378.</p><button id="saveFile">Salva scheda in File</button><p id="fileStatus" role="status" style="overflow-wrap:anywhere"></p></div><label>Repository privato di cartoniphone-lab (nome ricordato su questo dispositivo)<input id="repoName" autocapitalize="none" autocomplete="off" spellcheck="false" style="box-sizing:border-box;width:100%"></label><p id="dest" style="overflow-wrap:anywhere"></p><button type="button" id="uploadLink">Apri caricamento su GitHub ↗</button><p>Verifica il lucchetto e il ramo dev/v505-audit. Seleziona il JSON e conferma con Commit changes. Se il file esiste già, annulla. L’importazione nel motore avviene separatamente.</p></div><button hidden id="pclear">Cancella risultati</button></section><h1>Copertura del motore</h1><article><small>ARCHIVIO V378 · SELEZIONE PARZIALE</small><div id="tot"></div><div id="zone"></div><p>Righe per area geografica. Dati storici, senza quotazioni in tempo reale.</p></article>
 <section><details><summary>Consulta un archivio privato sul dispositivo</summary><p>Seleziona snapshot.json V378. La ricerca usa solo le righe dello screening. Il file resta in questa scheda. Chiudila per terminare.</p><label class="btn">Apri JSON<input id="snap" hidden type="file" accept=".json,application/json"></label><p id="avviso" role="status"></p><input hidden id="cerca" placeholder="Cerca ticker" aria-label="Cerca ticker"><div id="ris"></div></details></section><h1>Bilanci V505</h1><section><small>WALMART · V26 · MILIONI USD</small><p id="origine">Archivio storico incorporato</p><select id="anno" aria-label="Anno Walmart"></select><div id="bil"></div><label class="btn">Apri CSV Walmart V26<input type="file" hidden id="wfile" accept=".csv,text/csv"></label><p role="status" id="esito"></p></section><h1>Flussi di cassa</h1>
 <select id="pick" aria-label="Società e periodo"></select>
 <article aria-live="polite"><small>FREE CASH FLOW · MLN USD</small><br><strong id="fcf"></strong><p id="change"></p><div id="chart"></div></article>
@@ -358,20 +358,20 @@ function levels16(rows){
  return {low:mean-delta,high:mean+delta,support:Math.min(...cl),resistance:Math.max(...cl),ratio:vol&&rows.at(-1).volume!=null?rows.at(-1).volume/vol:null}
 }
 function analysis16(box,row,node,data,ma,rsi,mac,sig,val){
- if(data.length<21){node(box,'p','Servono 21 sedute per i livelli. Giudizio sospeso.');return}
+ if(data.length<21){node(box,'p','Servono 21 sedute per i livelli.');return}
  const last=data.at(-1),{low,high,support,resistance,ratio}=levels16(data);
  row('Bollinger 20 · ±2σ',val(low)+' – '+val(high));
  row('Supporto',val(support));row('Resistenza sulle chiusure',val(resistance));
  node(box,'p','Livelli indicativi sulle 20 chiusure precedenti, esclusa l’ultima.');
  row('Volume / media 20 precedente',ratio===null?'N/D':val(ratio)+'×');
- if(data.aggregate||data.length<200||rsi===null||Date.now()-Date.parse(last.date)>7*86400000){node(box,'p','Giudizio sospeso. Il giudizio richiede dati giornalieri, 200 sedute, RSI valido e dati recenti.');return}
+ if(data.aggregate||data.length<200||rsi===null||Date.now()-Date.parse(last.date)>7*86400000){node(box,'p','Il quadro di dettaglio richiede 200 sedute giornaliere recenti e RSI valido.');return}
  const p=last.close,f=ma[1].at(-1),s=ma[3].at(-1);
  const up=p>f&&f>s,down=p<f&&f<s;
  const bull=up&&mac>sig&&rsi>50,bear=down&&mac<sig&&rsi<50;
  const title=bull?'Rialzista':bear?'Ribassista':'Segnali misti';
  node(box,'h3','Quadro tecnico · '+title);
  node(box,'p',(up?'Chiusura sopra la media 50, a sua volta sopra la 200.':down?'Chiusura sotto la media 50, a sua volta sotto la 200.':'Prezzo e medie 50 e 200 senza un ordine direzionale.')+' MACD '+(mac>sig?'sopra':mac<sig?'sotto':'sul')+' il segnale. RSI '+val(rsi)+(rsi>=70?' in ipercomprato.':rsi<=30?' in ipervenduto.':'.'));
- node(box,'p',(p>resistance?'Superata la resistenza. ':p<support?'Perso il supporto. ':'Chiusura nel range precedente. ')+(ratio===null?'Volume non confrontabile.':ratio>1?'Volume sopra la media.':'Volume nella media o inferiore.')+' Lettura descrittiva, senza segnali operativi.');
+ node(box,'p',(p>resistance?'Superata la resistenza. ':p<support?'Perso il supporto. ':'Chiusura nel range precedente. ')+(ratio===null?'Volume non confrontabile.':ratio>1?'Volume sopra la media.':'Volume nella media o inferiore.')+' Il segnale giornaliero è riportato sopra il grafico.');
 }
 
 async function run15(test,key,probe,go,msg,t,mi,symbol,done){
@@ -674,8 +674,70 @@ function trail23(data,atr,start,mult){
  }
  return {path,hit:null};
 }
+function signal33(rows){
+ const last=rows.at(-1),buy=[],sell=[],missing=[];
+ if(rows.length<200)missing.push('Servono 200 sedute per la MA200. Amplia lo storico a 1 anno o più.');
+ const age=Date.now()-Date.parse(last.date);
+ if(!Number.isFinite(age)||age<0||age>7*86400000)missing.push('Chiusura futura o precedente di oltre 7 giorni. Aggiorna i dati.');
+ const {ma,rsi,mac,sig,ms,rs}=indicators11(rows),p=last.close,a=ma[1].at(-1),b=ma[3].at(-1);
+ const prev=rows.slice(-21,-1),valid=prev.length===20&&prev.every(r=>r.low>0&&r.low<=r.close&&r.high>=r.close&&Number.isFinite(r.volume)&&r.volume>=0)&&Number.isFinite(last.volume)&&last.volume>=0;
+ const {ratio,support}=levels16(rows),ch=channel20(rows),br=breakout19(rows,rows.length-1);
+ if(!valid||!Number.isFinite(ratio))missing.push('Massimi, minimi o volumi insufficienti per confermare la rottura.');
+ if(![rsi,mac,sig,ms.at(-2),rs.at(-2)].every(Number.isFinite))missing.push('RSI o MACD incompleti.');
+ const up=b!=null&&p>a&&a>b,down=b!=null&&p<a&&a<b;
+ const rising=rsi>50&&rsi<70&&rsi>rs.at(-2)&&mac>sig&&mac>ms.at(-2);
+ const falling=rsi<50&&mac<sig;
+ const broken=ch.trend==='rialzista'&&ch.below;
+ const loss=p<support&&ratio>=1.5;
+ const vol=Number.isFinite(ratio)?ratio.toFixed(2).replace('.',',')+'× la media a 20 sedute':'N/D';
+ buy.push(up?'Prezzo sopra MA50 e MA50 sopra MA200.':'Trend rialzista sulle medie 50 e 200 non confermato.',
+ rising?'RSI e MACD crescenti, con MACD sopra il segnale.':'Manca la combinazione di RSI crescente tra 50 e 70 e MACD crescente sopra il segnale.',
+ (br.hit?'Superato il massimo a 20 sedute entro il 3%.':br.label+'.')+' Volume '+vol+'.');
+ sell.push(broken?'Chiusura sotto il canale rialzista confermato.':'Nessuna rottura confermata di un canale rialzista.',
+ down?'Prezzo sotto MA50 e MA50 sotto MA200.':'Medie senza conferma ribassista completa.',
+ falling?'RSI sotto 50 e MACD sotto il segnale.':'RSI e MACD non confermano insieme il ribasso.',
+ loss?'Perso il minimo delle 20 chiusure precedenti con volume almeno 1,5×.':'Manca la perdita del supporto a 20 chiusure con volume almeno 1,5×.');
+ if(rows.length<200){buy[0]='Trend sulle medie a 50 e 200 sedute non valutabile.';sell[1]=buy[0]}
+ const state=missing.length?'OSSERVARE':broken||down&&falling&&loss?'VENDERE':up&&rising&&br.hit?'ACQUISTARE':'OSSERVARE';
+ return {state,buy,sell,missing,why:missing.length?missing.join(' '):broken?'Rotto il limite inferiore del canale rialzista.':state==='ACQUISTARE'?'Trend, momentum e breakout con volumi concordano.':state==='VENDERE'?'Trend ribassista e perdita del supporto confermati da momentum e volumi.':'Nessuna delle due condizioni complete è soddisfatta.'}
+}
+function panel33(parent,node,rows){
+ const x=signal33(rows),box=node(parent,'div','');box.className='decision33';box.dataset.state=x.state;
+ node(box,'small','SEGNALE TECNICO · GIORNALIERO · '+rows.at(-1).date);
+ node(box,'h3',x.state);node(box,'p',x.why);
+ for(const [title,items] of [['Motivi per acquistare',x.buy],['Motivi per vendere',x.sell]]){
+ node(box,'strong',title);const ul=node(box,'ul','');for(const line of items)node(ul,'li',line)
+ }
+ node(box,'p','Regole preliminari sul prezzo. Acquisto solo con tutte le conferme. Vendita per rottura del canale rialzista oppure con trend, momentum e perdita del supporto concordi. Verifica rischio e rendimento prima di entrare. Per il Buy & Hold un ribasso tecnico richiede un riesame dei fondamentali.');
+}
+const answers33=new WeakMap();
+function choose33(v,excluded,blocked){
+ const quality=v.slice(0,4);
+ if(quality.includes('')||quality.length<4)return ['DA VERIFICARE','Completa le verifiche di qualità. I dati mancanti non indicano un titolo speculativo.'];
+ if(quality.every(x=>x==='si')){
+ if(excluded)return ['DA VERIFICARE','La base segnala dati insufficienti. Riconcilia i bilanci prima di confermare la strategia.'];
+ return ['BUY & HOLD',v[4]==='si'?'Qualità e margine di sicurezza confermati nella tua verifica. Riesamina se cambiano i fondamentali o il prezzo diventa eccessivo.':'Qualità confermata nella tua verifica. Osservare finché il prezzo non offre un margine di sicurezza verificato.']
+ }
+ if(blocked)return ['DA VERIFICARE','La classificazione V378 esclude il trading tattico. Verifica la discordanza.'];
+ return v[5]==='si'?['TRADING TATTICO','Qualità insufficiente per il lungo periodo e profilo speculativo confermato. Ingresso solo con segnale rialzista, volumi e rischio/rendimento favorevole. Stop iniziale −10%, poi uscita alla rottura del canale rialzista confermato.']:['OSSERVARE','Qualità insufficiente per il Buy & Hold. Il profilo tattico non è confermato.']
+}
+function profile33(box,node,r,x){
+ const card=node(box,'div','');card.className='decision33';
+ node(card,'small','STRATEGIA · '+r.ticker+' · '+r.market);
+ const title=node(card,'h3',''),why=node(card,'p','');
+ const metrics=['roe_pct','net_margin_pct','debt_capital_pct','interest_coverage','revenue_growth_pct'].map(k=>r.fields[k]).filter(f=>Number.isFinite(f?.value));
+ node(card,'p',metrics.length?'Dal report, da verificare · '+metrics.map(f=>f.label+' '+fmt(f.value)).join(' · '):'Indicatori del report insufficienti.');
+ node(card,'p','Valutazione guidata. Conferma solo ciò che hai verificato nei bilanci. Le risposte restano in questa scheda fino alla chiusura del report.');
+ const v=answers33.get(r)||Array(6).fill('');answers33.set(r,v);
+ function update(){[title.textContent,why.textContent]=choose33(v,x?.buy_hold==='ESCLUSO_DATI',x?.tactical==='NON_AMMESSO_CLASSIFICAZIONE')}
+ ;['Grande impresa con vantaggio competitivo difendibile','Utili consolidati e flussi di cassa liberi positivi','Indebitamento sostenibile','Management affidabile','Prezzo interessante con margine di sicurezza','Profilo speculativo o alto potenziale di momentum'].forEach((label,i)=>{
+ const l=node(card,'label',label),sel=node(l,'select','');
+ for(const [value,name] of [['','Da verificare'],['si','Sì'],['no','No']])node(sel,'option',name).value=value;
+ sel.value=v[i];sel.onchange=()=>{v[i]=sel.value;update()}
+ });update()
+}
 function render16(parent,unused,node,raw,clearFn){
- const ui=node(parent,'div',''),end=raw.at(-1).date,key='v505.period26';
+ const summary=node(parent,'div',''),ui=node(parent,'div',''),end=raw.at(-1).date,key='v505.period26';
  ui.style.cssText='background:#edf5f2;padding:12px;border-radius:14px;min-width:0';
  node(ui,'strong','Periodo del grafico');
  const grid=node(ui,'div','');grid.style.cssText='display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:10px 0';
@@ -698,11 +760,12 @@ function render16(parent,unused,node,raw,clearFn){
  a.value=k==='MAX'?raw[0].date:k==='5G'?(raw.at(-5)||raw[0]).date:k==='YTD'?end.slice(0,4)+'-01-01':d.toISOString().slice(0,10)
  }
  for(const [name,btn] of Object.entries(buttons)){btn.style.background=name===k?'#115c54':'#fff';btn.style.color=name===k?'white':'#16443f';btn.setAttribute('aria-pressed',String(name===k))}
- out.replaceChildren();
+ out.replaceChildren();summary.replaceChildren();
  const lo=a.value,hi=b.value,f=freq.selectedIndex;
  if(!lo||!hi||lo>hi||hi>end){msg.textContent='Verifica le date. Ultima seduta disponibile '+end;return}
  const rows=raw.filter(r=>r.date<=hi),first=rows.findIndex(r=>r.date>=lo);
  if(first<0){msg.textContent='Nessuna seduta nel periodo. Scegli altre date.';return}
+ panel33(summary,node,rows);
  const data=[];let prev;
  for(const r of rows){
  const d=new Date(r.date);d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);
@@ -894,7 +957,7 @@ function integra(){
  node(top,'h2',ultimo.company);
  node(top,'p',ultimo.ticker+' · '+ultimo.market+' · Report del '+ultimo.date);
  node(top,'small','Capital.com / LSEG · '+Object.values(ultimo.fields).filter(f=>f.value!==null).length+' di 15 indicatori letti');
- node(box,'h3','Giudizi preliminari');
+ profile33(box,node,ultimo,x);node(box,'h3','Classificazioni storiche V378');
  const reason=!elenco.length?'Carica la base V378 con le strategie in questa scheda.':!x?(m.length?'Abbinamento ambiguo. Verifica ticker e mercato.':'Titolo assente o mercato non riconosciuto nella base.'):'Classificazione mancante o sconosciuta. Verifica la versione della base V378.';
  function verdict(title,state,why,watch=false){
  const panel=node(box,'div','');panel.className=watch?'verdict watch':'verdict';
@@ -904,7 +967,7 @@ function integra(){
  else verdict('Buy & Hold','SOSPESO',x?.buy_hold==='ESCLUSO_DATI'?'V378 esclude il titolo per insufficienza dei dati.':reason);
  if(x?.tactical==='NON_AMMESSO_CLASSIFICAZIONE')verdict('Trading tattico','NON AMMESSO','La classificazione storica V378 esclude il titolo dalla strategia tattica. Non è un segnale di vendita.');
  else verdict('Trading tattico','SOSPESO',reason);
- node(box,'h3','Giudizio finale · sospeso');
+ node(box,'h3','Decisione complessiva · verifiche mancanti');
  const gaps=['dati contabili validati','valore intrinseco e margine di sicurezza','prezzi e volumi storici','quadro macro aggiornato','posizione in portafoglio verificata'];
  if(history11)gaps[2]='validazione dello storico e dei volumi';
  if(ultimo.fields.price.value===null)gaps.unshift('prezzo di chiusura verificato');
