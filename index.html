@@ -3,13 +3,13 @@
 *{box-sizing:border-box}body{max-width:760px;margin:auto;padding:24px 18px 50px;background:#f4f6f2;color:#123937;font:16px/1.45 system-ui}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:800;letter-spacing:2px;border-bottom:1px solid #d5ded9;padding-bottom:16px}small{font-size:12px;letter-spacing:.5px;font-weight:600}header small{background:#e2ebe4;padding:6px 10px;border-radius:20px}h1{font-size:30px;letter-spacing:-1px;margin:26px 0 12px}h2{font-size:19px}article{padding:22px;border-radius:20px;background:#103e3e;color:white}strong{font-size:36px;letter-spacing:-1px}p,summary{font-size:14px}article p{color:#c8e8db;margin:4px 0 15px}button,input,select,.btn{font:inherit;border:1px solid #becfc7;border-radius:10px;padding:10px;color:inherit;background:white;max-width:100%;min-width:0}button,.btn,summary,select{cursor:pointer}select{width:100%;margin-bottom:14px}button,.btn{font-size:14px;font-weight:600}button{background:#116456;color:white;border:0}section,details{background:white;border-radius:16px;padding:16px;margin-top:14px}section h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{width:100%;margin:4px 0 12px}label{font-size:14px}a{color:#14685d}i{display:block;height:9px;border-radius:9px;background:#60d4ae;margin:5px 0 10px}#chart{font-size:13px;font-variant-numeric:tabular-nums}#msg{color:#993700}code{overflow-wrap:anywhere}summary{font-weight:700}
 .pick{position:relative;display:block;text-align:center;overflow:hidden;margin:12px 0}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#joint{overflow-wrap:anywhere}#joint article{padding:16px;margin:14px 0}#joint h2{margin:6px 0 10px}#joint h3,#pout h3{font-size:16px;margin:20px 0 6px}.metric9{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe9e3;padding:9px 0;font-size:14px}.metric9 b{text-align:right}.note9{background:#fff3d8;color:#704609;padding:12px;border-radius:10px}#pout details{margin:0;padding:10px 0;border-radius:0;border-bottom:1px solid #dfe9e3}#pout summary{font-weight:500}#joint .verdict{margin:12px 0;padding:14px;background:#f2f6f3;border-radius:12px;border-left:4px solid #46716a}#joint .verdict b{display:block;font-size:18px;margin:3px 0}#joint .verdict p{margin:4px 0}#joint .watch{background:#fff5da;border-color:#bf8217}</style>
 <header>V505 <small>ANALISI LOCALE</small></header>
-<section translate="no"><small>V505 · MERCATI 29</small><h2>Analisi tecnica</h2>
+<section translate="no"><small>V505 · MERCATI 30</small><h2>Analisi tecnica</h2>
 <label for="market16">Mercato</label> <select id="market16"><option value="US">USA · USD</option><option value="MI">Milano · EUR</option><option value="L">Londra · GBP / GBX</option><option value="PA">Parigi · EUR</option><option value="DE">Xetra · EUR</option><option value="F">Francoforte · EUR</option><option value="MC">Madrid · EUR</option></select>
-<div id="fr24" hidden><label for="mode24">Ricerca Parigi</label> <select id="mode24"><option value="country">Francia · Paese</option><option value="mic">XPAR · Borsa</option></select><p>Dati di fine giornata · piano minimo indicato da Twelve Data: Grow. Accettiamo solo XPAR in EUR.</p></div><div class="verdict" style="margin:12px 0;padding:12px;background:#edf5f2;border-radius:12px"><label for="lookup27"><b>Cerca per nome, ISIN o ticker</b></label><input id="lookup27" type="search" maxlength="90" placeholder="L’Oréal o FR0000120321" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;font-size:16px"><p id="note27" role="status"></p><div id="hits27"></div><button type="button" id="online27">Cerca online sul mercato scelto</button><p>Elenco locale su tutte le borse. Solo al tocco inviamo la ricerca e il mercato a OpenFIGI. Azioni e ricevute di deposito.</p></div><p><label for="ticker16">Ticker</label><input id="ticker16" value="AAPL" maxlength="29" spellcheck="false" autocomplete="off"></p>
+<div id="fr24" hidden><label for="mode24">Ricerca Parigi</label> <select id="mode24"><option value="country">Francia · Paese</option><option value="mic">XPAR · Borsa</option></select><p>Dati di fine giornata · piano minimo indicato da Twelve Data: Grow. Accettiamo solo XPAR in EUR.</p></div><div class="verdict" style="margin:12px 0;padding:12px;background:#edf5f2;border-radius:12px"><label for="lookup27"><b>Cerca per nome, ISIN o ticker</b></label><input id="lookup27" type="search" maxlength="90" placeholder="L’Oréal o FR0000120321" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;font-size:16px"><p id="note27" role="status"></p><div id="hits27"></div><button type="button" id="online27">Cerca online sul mercato scelto</button><p>Puoi usare anche ticker assenti dall’elenco. Per nome o ISIN prova la ricerca online. Solo al tocco inviamo la ricerca e il mercato a OpenFIGI. Azioni e ricevute di deposito.</p></div><p><label for="ticker16">Ticker libero · suffisso automatico</label><input id="ticker16" placeholder="Simbolo di borsa" maxlength="29" spellcheck="false" autocomplete="off"></p>
 <p>Fino a 5.000 sedute, esclusa oggi. Seleziona la borsa per provare un esempio. Azioni ordinarie e ADR USA (es. TM per Toyota). Verifica il singolo titolo in Mediolanum. Accesso dati secondo il piano. Chiave e ticker inviati a Twelve Data al tocco. La chiave viene rimossa dal campo.</p>
 <div id="eu25" class="verdict" hidden><b>Yahoo Finance · senza chiave · controllo sedute</b><p>Invia solo il simbolo a Yahoo. Dati giornalieri, fino a 30 anni (massimo 10.000 sedute). Servizio non ufficiale, disponibilità variabile.</p>
 <button id="y25">Prova Yahoo Finance</button>
-<details id="manual25"><summary>Importazione manuale</summary><p><a id="link25" target="_blank" rel="noopener noreferrer">Apri dati Yahoo</a> · Copia tutto il testo della pagina e incollalo qui oppure seleziona il file scaricato.</p>
+<details id="manual25"><summary>Importazione manuale</summary><p>Con il ticker vuoto leggo il simbolo dal JSON e verifico il mercato scelto.</p><p><a id="link25" target="_blank" rel="noopener noreferrer">Apri dati Yahoo</a> · Copia tutto il testo della pagina e incollalo qui oppure seleziona il file scaricato.</p>
 <textarea id="paste25" style="width:95%" placeholder="Incolla JSON Yahoo"></textarea><input type="file" id="file25"><button id="load25">Importa e analizza</button></details><p role="status" id="msg25"></p></div>
 <label for="quickKey">Chiave API Twelve Data</label><input id="quickKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Incolla qui la nuova chiave">
 <button id="quickTest">Scarica e analizza</button><p role="status" id="quickMsg"></p><details><summary>Esiti delle prove in questa pagina</summary><ul id="tests17"></ul></details><div id="results16"></div><p>Solo per USA e Milano, apri sotto un report Capital/LSEG con lo stesso ticker e mercato per vedere lo storico nella scheda.</p></section>
@@ -158,8 +158,17 @@ const markets17={
  F:['Francoforte','SAP.F','XFRA','EUR','Europe/Berlin'],
  MC:['Madrid','SAN.MC','XMAD','EUR','Europe/Madrid']
 };
+function resolve30(code,value){
+ if(!Object.hasOwn(markets17,code))return null;
+ const suffix=code==='US'?'':'.'+code;
+ let t=value.trim().toUpperCase();
+ if(suffix&&t.endsWith(suffix))t=t.slice(0,-suffix.length);
+ if(code==='US'&&/^[A-Z0-9]+\.[AB]$/.test(t))t=t.replace('.','-');
+ if(!/^[A-Z0-9][A-Z0-9-]{0,24}$/.test(t)||t.endsWith('-')||t.includes('--'))return null;
+ return {code,t,symbol:t+suffix}
+}
 function market17(m){return markets17[m===true?'MI':m===false?'US':m]}
-$('market16').onchange=()=>{$('fr24').hidden=$('market16').value!=='PA';$('ticker16').value=markets17[$('market16').value][1];$('quickMsg').textContent='';$('results16').replaceChildren();quote16=null};
+$('market16').onchange=()=>{$('fr24').hidden=$('market16').value!=='PA';$('ticker16').value='';$('quickMsg').textContent='';$('results16').replaceChildren();quote16=null};
 function series12(d,t,mi){
  const m=d?.meta,market=market17(mi);
  const adr=mi===false&&['Depositary Receipt','Depositary Receipts','American Depositary Receipt','American Depositary Shares','ADR','ADS','Sponsored ADR'].includes(m?.type);
@@ -201,9 +210,9 @@ function match16(r,q){
 $('quickTest').onclick=async()=>{
  const b=$('quickTest'),key=$('quickKey'),m=$('quickMsg'),input=$('ticker16'),market=$('market16');
  const code=market.value,mi=code==='US'?false:code==='MI'?true:code,raw=input.value.trim().toUpperCase();
- const suffix=code==='US'?'':'.'+code,t=suffix&&raw.endsWith(suffix)?raw.slice(0,-suffix.length):raw;
- if(!/^[A-Z][A-Z0-9-]{0,24}$/.test(t)){m.textContent='Controlla ticker e mercato. Esempio: '+markets17[code][1];return}
- const symbol=t+suffix;
+ const selected=resolve30(code,raw);
+ if(!selected){m.textContent='Controlla ticker e mercato. Esempio: '+markets17[code][1];return}
+ const {symbol,t}=selected;
  $('results16').replaceChildren();quote16=null;
  input.disabled=market.disabled=true;
  try{await run15(false,key,b,b,m,t,mi,symbol,rows=>{
@@ -219,15 +228,14 @@ $('quickTest').onclick=async()=>{
  finally{input.disabled=market.disabled=false;
  const li=document.createElement('li');li.textContent=markets17[code][0]+' · '+symbol+' · '+m.textContent;$('tests17').prepend(li)}
 };
-function target25(){
- const code=$('market16').value, suffix='.'+code,raw=$('ticker16').value.trim().toUpperCase();
- const t=raw.endsWith(suffix)?raw.slice(0,-suffix.length):raw;
- if(!markets17[code]||!/^[A-Z][A-Z0-9-]{0,24}$/.test(t))return null;
- const symbol=code==='US'?t:t+suffix;
+function target25(value=$('ticker16').value){
+ const selected=resolve30($('market16').value,value);
+ if(!selected)return null;
+ const {code,symbol}=selected;
  return {code,symbol,url:'https://query1.finance.yahoo.com/v8/finance/chart/'+symbol+'?period1='+Math.floor(Date.now()/1000-30*365.25*86400)+'&period2='+Math.floor(Date.now()/1000)+'&interval=1d'}
 }
 function reset25(){
- const a=target25();$('eu25').hidden=false;
+ const a=target25();$('ticker16').placeholder='Es. '+markets17[$('market16').value][1];$('eu25').hidden=false;
  $('link25').removeAttribute('href');if(a)$('link25').href=a.url;
  $('paste25').value=$('file25').value=$('msg25').textContent='';
  $('results16').replaceChildren();quote16=null;$('quickMsg').textContent=''
@@ -258,8 +266,9 @@ function parse25(d,code,symbol){
 }
 async function run25(auto){
  const a=target25(),m=$('msg25'),box25=$('results16');
- if(!a){m.textContent='Controlla il simbolo e la borsa.';return}
- const {code,symbol,url}=a,mi=code==='MI'?true:code;
+ if(!a&&(auto||$('ticker16').value.trim())){m.textContent='Inserisci il ticker del mercato scelto.';return}
+ const code=$('market16').value,mi=code==='MI'?true:code==='US'?false:code,url=a?.url;
+ let symbol=a?.symbol||'';
  const controls=['market16','ticker16','quickTest','y25','load25'].map($);
  controls.forEach(n=>n.disabled=true);box25.replaceChildren();quote16=null;$('quickMsg').textContent='';
  m.textContent='Lettura '+symbol+'…';
@@ -269,7 +278,14 @@ async function run25(auto){
  if(auto){const response=await fetch(url,{signal:controller.signal,credentials:'omit'});if(!response.ok)throw Error();txt=await response.text()}
  else{const file=$('file25').files[0];if(file&&file.size>2000000)throw Error();txt=file?await file.text():$('paste25').value}
  if(txt.length>2000000)throw Error();
- const rows=parse25(JSON.parse(txt),code,symbol);
+ const data=JSON.parse(txt);
+ if(!symbol){
+ const id=data?.chart?.result?.[0]?.meta?.symbol;
+ if(typeof id!=='string'||target25(id)?.symbol!==id)throw Error('Simbolo Yahoo assente o incompatibile con '+markets17[code][0]+'.');
+ symbol=id
+ }
+ const rows=parse25(data,code,symbol);
+ if(!a){$('ticker16').value=symbol;$('link25').href=target25().url}
  m.textContent='Yahoo Finance · '+symbol+' · '+rows.report+' · ultima '+rows.at(-1).date;
  quote16={symbol,mi,rows};
  const box=$('results16');box.replaceChildren();
@@ -992,8 +1008,11 @@ function local27(q){const k=norm27(q);return catalog27.filter(([n,i,t])=>k&&(i==
  reset();const q=input.value.trim().replace(/^ISIN[: ]+/i,""),k=norm27(q),is=/^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(k)||/^[A-Z]{2}\d{7,10}[A-Z]?$/.test(k)||/^[A-Z]{2}[A-Z0-9]{9}[A-Z]$/.test(k)&&/\d/.test(k);
  if(!k)return;
  if(is&&!isin27(k)){note.textContent='ISIN non valido. Controlla i 12 caratteri e la cifra finale.';return}
- const found=local27(q);found.forEach(r=>add(...r,'Locale'));
- note.textContent=found.length?'Scegli il titolo e la borsa.':(is?'ISIN formalmente valido. ':'')+'Nessuna corrispondenza locale. Prova la ricerca online sul mercato selezionato.';
+ const found=local27(q);
+ const candidate=!is&&resolve30(market.value,q);
+ found.forEach(r=>add(...r,'Locale'));
+ if(candidate&&!found.some(r=>r[2]===candidate.symbol))add('Usa come ticker','',candidate.symbol,'da verificare');
+ note.textContent=candidate||found.length?'Scegli il titolo e la borsa.':(is?'ISIN formalmente valido. ':'')+'Nessuna corrispondenza locale. Prova la ricerca online sul mercato selezionato.';
  return {q,k,is,found}
  }
  input.oninput=search;input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();search()}};
@@ -1010,8 +1029,9 @@ function local27(q){const k=norm27(q);return catalog27.filter(([n,i,t])=>k&&(i==
  if(!result||result.error)throw Error();
  const seen=new Set(found.map(r=>r[2]));let count=0;
  for(const r of result.data||[]){
- if(!/^[A-Z][A-Z0-9-]{0,24}$/.test(r.ticker||'')||!r.name||!['Common Stock','ADR','Depositary Receipt','GDR','DR'].includes(r.securityType))continue;
- const t=r.ticker+(code==='US'?'':'.'+code);if(seen.has(t))continue;
+ const choice=typeof r.ticker==='string'&&resolve30(code,r.ticker);
+ if(!choice||!r.name||!['Common Stock','ADR','Depositary Receipt','GDR','DR'].includes(r.securityType))continue;
+ const t=choice.symbol;if(seen.has(t))continue;
  seen.add(t);add(r.name+' ('+r.securityType+')',is?k:'',t,'OpenFIGI');if(++count===20)break
  }
  note.textContent=count?'Verifica titolo e borsa prima di selezionare. Simboli da confermare con il fornitore prezzi.':'Nessun altro risultato compatibile su '+m[0]+'.'
