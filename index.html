@@ -1,9 +1,9 @@
-<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/legacy/build/; style-src 'unsafe-inline'; base-uri 'none';form-action 'none'"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="V505"><title>V505 · Copertura e bilanci</title>
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.twelvedata.com/time_series; img-src 'self'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/legacy/build/; style-src 'unsafe-inline'; base-uri 'none';form-action 'none'"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="V505"><title>V505 · Copertura e bilanci</title>
 <style>
 *{box-sizing:border-box}body{max-width:760px;margin:auto;padding:24px 18px 50px;background:#f4f6f2;color:#123937;font:16px/1.45 system-ui}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:800;letter-spacing:2px;border-bottom:1px solid #d5ded9;padding-bottom:16px}small{font-size:12px;letter-spacing:.5px;font-weight:600}header small{background:#e2ebe4;padding:6px 10px;border-radius:20px}h1{font-size:30px;letter-spacing:-1px;margin:26px 0 12px}h2{font-size:19px}article{padding:22px;border-radius:20px;background:#103e3e;color:white}strong{font-size:36px;letter-spacing:-1px}p,summary{font-size:14px}article p{color:#c8e8db;margin:4px 0 15px}button,input,select,.btn{font:inherit;border:1px solid #becfc7;border-radius:10px;padding:10px;color:inherit;background:white;max-width:100%;min-width:0}button,.btn,summary,select{cursor:pointer}select{width:100%;margin-bottom:14px}button,.btn{font-size:14px;font-weight:600}button{background:#116456;color:white;border:0}section,details{background:white;border-radius:16px;padding:16px;margin-top:14px}section h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{width:100%;margin:4px 0 12px}label{font-size:14px}a{color:#14685d}i{display:block;height:9px;border-radius:9px;background:#60d4ae;margin:5px 0 10px}#chart{font-size:13px;font-variant-numeric:tabular-nums}#msg{color:#993700}code{overflow-wrap:anywhere}summary{font-weight:700}
 .pick{position:relative;display:block;text-align:center;overflow:hidden;margin:12px 0}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#joint{overflow-wrap:anywhere}#joint article{padding:16px;margin:14px 0}#joint h2{margin:6px 0 10px}#joint h3,#pout h3{font-size:16px;margin:20px 0 6px}.metric9{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe9e3;padding:9px 0;font-size:14px}.metric9 b{text-align:right}.note9{background:#fff3d8;color:#704609;padding:12px;border-radius:10px}#pout details{margin:0;padding:10px 0;border-radius:0;border-bottom:1px solid #dfe9e3}#pout summary{font-weight:500}#joint .verdict{margin:12px 0;padding:14px;background:#f2f6f3;border-radius:12px;border-left:4px solid #46716a}#joint .verdict b{display:block;font-size:18px;margin:3px 0}#joint .verdict p{margin:4px 0}#joint .watch{background:#fff5da;border-color:#bf8217}</style>
 <header>V505 <small>ANALISI LOCALE</small></header>
-<h1>Analizza PDF Capital.com</h1><section><small>LSEG · STOCK REPORTS PLUS · PDF 11</small><p>Apri un report in inglese con testo selezionabile (max 20 MB). Il lettore PDF.js viene scaricato da jsDelivr. Il documento resta sul dispositivo.</p><label class="btn pick" style="background:#116456;color:white">Apri PDF Capital.com<input type="file" id="pdfin" accept=".pdf,application/pdf"></label><label class="btn pick">Riapri scheda JSON<input type="file" id="reportPick" accept=".json,application/json"></label><p>Apri una scheda salvata in File. L’abbinamento alla base è locale e non cambia i punteggi.</p><p role="status" id="pmsg"></p><label class="btn pick">Carica base V378<input type="file" id="basePick" accept=".json,application/json"></label><p id="baseInfo">Per le strategie seleziona V505_base_V378_strategie.json in questa scheda.</p><div id="joint" aria-live="polite"></div><div id="pout" style="overflow-wrap:anywhere"></div><button hidden id="pex">Esporta scheda JSON</button> <div id="handoff"><h2>Archivia su GitHub</h2><p>Hai già il JSON in File? Passa al caricamento.</p><div hidden id="exportStep"><p>1. Salva la scheda in File. Include solo i dati estratti dal PDF, senza la base V378.</p><button id="saveFile">Salva scheda in File</button><p id="fileStatus" role="status" style="overflow-wrap:anywhere"></p></div><label>Repository privato di cartoniphone-lab (nome ricordato su questo dispositivo)<input id="repoName" autocapitalize="none" autocomplete="off" spellcheck="false" style="box-sizing:border-box;width:100%"></label><p id="dest" style="overflow-wrap:anywhere"></p><button type="button" id="uploadLink">Apri caricamento su GitHub ↗</button><p>Verifica il lucchetto e il ramo dev/v505-audit. Seleziona il JSON e conferma con Commit changes. Se il file esiste già, annulla. L’importazione nel motore avviene separatamente.</p></div><button hidden id="pclear">Cancella risultati</button></section><h1>Copertura del motore</h1><article><small>ARCHIVIO V378 · SELEZIONE PARZIALE</small><div id="tot"></div><div id="zone"></div><p>Righe per area geografica. Dati storici, senza quotazioni in tempo reale.</p></article>
+<h1>Analizza PDF Capital.com</h1><section><small>LSEG · STOCK REPORTS PLUS · PDF 12</small><p>Apri un report in inglese con testo selezionabile (max 20 MB). Il lettore PDF.js viene scaricato da jsDelivr. Il documento resta sul dispositivo.</p><label class="btn pick" style="background:#116456;color:white">Apri PDF Capital.com<input type="file" id="pdfin" accept=".pdf,application/pdf"></label><label class="btn pick">Riapri scheda JSON<input type="file" id="reportPick" accept=".json,application/json"></label><p>Apri una scheda salvata in File. L’abbinamento alla base è locale e non cambia i punteggi.</p><p role="status" id="pmsg"></p><label class="btn pick">Carica base V378<input type="file" id="basePick" accept=".json,application/json"></label><p id="baseInfo">Per le strategie seleziona V505_base_V378_strategie.json in questa scheda.</p><div id="joint" aria-live="polite"></div><div id="pout" style="overflow-wrap:anywhere"></div><button hidden id="pex">Esporta scheda JSON</button> <div id="handoff"><h2>Archivia su GitHub</h2><p>Hai già il JSON in File? Passa al caricamento.</p><div hidden id="exportStep"><p>1. Salva la scheda in File. Include solo i dati estratti dal PDF, senza la base V378.</p><button id="saveFile">Salva scheda in File</button><p id="fileStatus" role="status" style="overflow-wrap:anywhere"></p></div><label>Repository privato di cartoniphone-lab (nome ricordato su questo dispositivo)<input id="repoName" autocapitalize="none" autocomplete="off" spellcheck="false" style="box-sizing:border-box;width:100%"></label><p id="dest" style="overflow-wrap:anywhere"></p><button type="button" id="uploadLink">Apri caricamento su GitHub ↗</button><p>Verifica il lucchetto e il ramo dev/v505-audit. Seleziona il JSON e conferma con Commit changes. Se il file esiste già, annulla. L’importazione nel motore avviene separatamente.</p></div><button hidden id="pclear">Cancella risultati</button></section><h1>Copertura del motore</h1><article><small>ARCHIVIO V378 · SELEZIONE PARZIALE</small><div id="tot"></div><div id="zone"></div><p>Righe per area geografica. Dati storici, senza quotazioni in tempo reale.</p></article>
 <section><details><summary>Consulta un archivio privato sul dispositivo</summary><p>Seleziona snapshot.json V378. La ricerca usa solo le righe dello screening. Il file resta in questa scheda. Chiudila per terminare.</p><label class="btn">Apri JSON<input id="snap" hidden type="file" accept=".json,application/json"></label><p id="avviso" role="status"></p><input hidden id="cerca" placeholder="Cerca ticker" aria-label="Cerca ticker"><div id="ris"></div></details></section><h1>Bilanci V505</h1><section><small>WALMART · V26 · MILIONI USD</small><p id="origine">Archivio storico incorporato</p><select id="anno" aria-label="Anno Walmart"></select><div id="bil"></div><label class="btn">Apri CSV Walmart V26<input type="file" hidden id="wfile" accept=".csv,text/csv"></label><p role="status" id="esito"></p></section><h1>Flussi di cassa</h1>
 <select id="pick" aria-label="Società e periodo"></select>
 <article aria-live="polite"><small>FREE CASH FLOW · MLN USD</small><br><strong id="fcf"></strong><p id="change"></p><div id="chart"></div></article>
@@ -137,9 +137,46 @@ function indicators11(rows){
  const slow=ema(c,26),mac=ema(c,12).map((v,i)=>slow[i]===null?null:v-slow[i]),signal=ema(mac,9);
  return {c,ma:[20,50,100,200].map(sma),rsi,mac:mac.at(-1),sig:signal.at(-1)}
 }
+function series12(d,t,mi){
+ const m=d?.meta;
+ if(!m||m.symbol!==t||m.interval!=='1day'||m.currency!==(mi?'EUR':'USD')||!(mi?['XMIL','MTAA']:['XNYS','XNAS','ARCX','XASE','XNGS','XNMS','XNCM']).includes(m.mic_code)||!Array.isArray(d.values)||d.values.length>500)throw Error();
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:mi?'Europe/Rome':'America/New_York'}).format(new Date());
+ const rows=d.values.filter(v=>v.datetime!==today);
+ if(!rows.length||rows.some(v=>!/^\d{4}-\d\d-\d\d$/.test(v.datetime)||v.datetime>=today||!/^\d+(\.\d+)?$/.test(v.close)||!/^\d+$/.test(v.volume)))throw Error();
+ const data=readDaily('Date,Close,Volume\n'+rows.map(v=>[v.datetime,v.close,v.volume].join(',')).join('\n'),t+'.csv',t);
+ data.source='Twelve Data · '+m.mic_code+' · '+m.currency;return data
+}
+function online12(box,node,symbol){
+ const mi=['MI','IT'].includes(ultimo.market);
+ if(!mi&&ultimo.market!=='US')return;
+ const t=mi?symbol.replace(/\.MI$/,''):symbol;
+ if(!/^[A-Z0-9][A-Z0-9.]{0,28}$/.test(t))return;
+ if(mi){const link=node(box,'a','Grafico TradingView · MIL:'+t+' ↗');link.href='https://www.tradingview.com/symbols/MIL-'+t+'/';link.target='_blank';link.rel='noopener noreferrer'}
+ const panel=node(box,'details','');node(panel,'summary','Scarica prezzi online · Twelve Data');
+ node(panel,'p','Fino a 500 sedute, esclusa oggi. Richiede accesso al mercato '+(mi?'Milano in EUR':'USA in USD')+'. Invia ticker e chiave a Twelve Data solo al tocco. La chiave non viene salvata.');
+ const key=node(panel,'input','');key.type='password';key.autocomplete='off';key.placeholder='Chiave personale Twelve Data';
+ const go=node(panel,'button','Scarica storico');const msg=node(panel,'p','');
+ go.onclick=async()=>{
+ const token=key.value.trim();key.value='';
+ if(!/^[A-Za-z0-9_-]{8,128}$/.test(token)){msg.textContent='Verifica la chiave personale.';return}
+ go.disabled=true;msg.textContent='Scaricamento in corso…';
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+ try{
+ const url='https://api.twelvedata.com/time_series?interval=1day&outputsize=500&symbol='+encodeURIComponent(t)+(mi?'&mic_code=XMIL':'&country=United%20States');
+ const res=await fetch(url,{headers:{Authorization:'apikey '+token},cache:'no-store',credentials:'omit',redirect:'error',signal:controller.signal});
+ const d=await res.json();
+ if(!res.ok||d.status==='error'){msg.textContent='Richiesta rifiutata. Verifica chiave, piano e crediti. Puoi usare il CSV.';return}
+ let data;try{data=series12(d,t,mi)}catch{msg.textContent='Serie incompleta o mercato, ticker o valuta non confermati. Importazione annullata.';return}
+ if(!go.isConnected)return;
+ history11=data;integra()
+ }catch{msg.textContent='Connessione non riuscita o bloccata dal browser. Riprova o usa il CSV.'}
+ finally{clearTimeout(timer);go.disabled=false}
+ }
+}
 function technical11(box,row,node,symbol){
  const p=node(box,'p','');if(!symbol){p.textContent='Mercato non mappato. Storico disabilitato.';return}
- p.textContent='Serie giornaliera · '+symbol+' · dati locali';
+ p.textContent='Serie giornaliera · '+symbol+' · prezzi storici';
+ online12(box,node,symbol);
  const label=node(box,'label','Carica prezzi CSV');label.className='btn pick';
  const input=node(label,'input','');input.type='file';input.accept='.csv,text/csv';
  node(box,'p','File '+symbol+'.csv o colonna Ticker. Intestazione Date,Close,Volume (volume facoltativo). Date AAAA-MM-GG. Usa prezzi omogenei nella valuta della quotazione.');
@@ -154,7 +191,7 @@ function technical11(box,row,node,symbol){
  };
  if(!history11)return;
  const data=history11,last=data.at(-1),{c,ma,rsi,mac,sig}=indicators11(data),val=x=>x===null?'N/D':fmt(x);
- node(box,'p',data.length+' sedute · '+data[0].date+' → '+last.date+' · Fonte CSV non verificata');
+ node(box,'p',data.length+' sedute · '+data[0].date+' → '+last.date+' · '+(data.source||'Fonte CSV non verificata'));
  if(Date.now()-Date.parse(last.date)>7*86400000)node(box,'p','Ultima chiusura più vecchia di 7 giorni.').className='note9';
  row('Chiusura',val(last.close));row('Volume',val(last.volume));
  const cv=node(box,'canvas','Grafico delle chiusure');cv.width=660;cv.height=370;cv.style.width='100%';
