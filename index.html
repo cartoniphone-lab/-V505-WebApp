@@ -135,14 +135,15 @@ function indicators11(rows){
  if(v===null)return null;
  if(++count<=n){sum+=v;if(count===n)e=sum/n}else e+=(v-e)*2/(n+1);
  return e})}
+ const rs=c.map(()=>null);
  let g=0,l=0,rsi=null;
  for(let i=1;i<c.length;i++){
  const d=c[i]-c[i-1],up=Math.max(d,0),down=Math.max(-d,0);
  if(i<=14){g+=up/14;l+=down/14}else{g=(13*g+up)/14;l=(13*l+down)/14}
- if(i>=14)rsi=g+l===0?null:100*g/(g+l)
+ if(i>=14)rs[i]=rsi=g+l===0?null:100*g/(g+l)
  }
  const slow=ema(c,26),mac=ema(c,12).map((v,i)=>slow[i]===null?null:v-slow[i]),signal=ema(mac,9);
- return {c,ma:[20,50,100,200].map(sma),rsi,mac:mac.at(-1),sig:signal.at(-1)}
+ return {c,rs,ms:mac,ss:signal,ma:[20,50,100,200].map(sma),rsi,mac:mac.at(-1),sig:signal.at(-1)}
 }
 const markets17={
  US:['USA','AAPL','XNYS XNAS XNGS XNMS XNCM','USD','America/New_York'],
@@ -421,8 +422,66 @@ function figures21(data){
  items.sort((a,b)=>Number(b.hit!==null)-Number(a.hit!==null)||b.known-a.known||b.pts.length-a.pts.length);
  return {items,note:'Nessuna figura recente con i requisiti previsti.'};
 }
+function divergences22(c,rs,ms){
+ const out=[],n=c.length-1;
+ for(const d of [1,-1]){
+  const piv=[];
+  for(let i=Math.max(2,n-59);i<=n-2;i++){
+   if([-2,-1,1,2].every(j=>d*(c[i+j]-c[i])>0))piv.push(i);
+  }
+  const b=piv.pop(),a=piv.filter(i=>b-i>=5&&b-i<=30).at(-1);
+  if(a===undefined||n-b>10||d*(c[b]-c[a])>=0||c.slice(b+1).some(v=>d*(v-c[b])<0))continue;
+  for(const [name,v] of [['RSI',rs],['MACD',ms]]){
+   if(Number.isFinite(v[a])&&Number.isFinite(v[b])&&d*(v[b]-v[a])>0)
+    out.push({name,a,b,d});
+  }
+ }
+ return out;
+}
+function oscillator22(box,node,data,c,rs,ms,ss,val){
+ const divs=divergences22(c,rs,ms);
+ const header=node(box,'strong','RSI 14 · MACD 12/26/9');
+ header.style.display='block';
+ const chart=node(box,'canvas','RSI e MACD');chart.width=660;chart.height=428;
+ chart.style.cssText='width:100%;touch-action:pan-y';
+ const read=node(box,'p',''),summary=node(box,'div','');
+ read.style.fontVariantNumeric='tabular-nums';
+ const hist=ms.map((v,i)=>ss[i]===null?null:v-ss[i]);
+ const note=node(box,'details','');node(note,'summary','Come leggere gli indicatori');
+ node(note,'p','RSI viola con soglie 30 e 70. MACD blu, segnale arancione. Le barre mostrano la differenza. Le divergenze regolari confrontano le chiusure di due minimi o massimi locali con i valori degli indicatori nelle stesse date. Un minimo più basso con indicatore più alto suggerisce una possibile inversione rialzista. Per quella ribassista vale il contrario. Ricerca sulle ultime 60 sedute, estremi distanti da 5 a 30 sedute, secondo estremo nelle ultime 11 e due chiusure successive per riconoscerlo. Un nuovo estremo oltre il secondo annulla la segnalazione. Sono avvisi sperimentali, senza effetti sul giudizio operativo.');
+ return function paint(start,inspect){
+  chart.onpointerdown=chart.onpointermove=e=>{const rect=chart.getBoundingClientRect();inspect(Math.max(0,Math.min(n-start,Math.round(((e.clientX-rect.left)*660/rect.width-10)/step))))};
+  const ctx=chart.getContext('2d'),n=c.length-1,step=640/Math.max(1,n-start),x=i=>10+(i-start)*step;
+  const vals=[0,...[ms,ss,hist].flatMap(a=>a.slice(start).filter(Number.isFinite))],lo=Math.min(...vals),hi=Math.max(...vals);
+  const yr=v=>172-v*1.35,ym=v=>hi===lo?312:380-140*(v-lo)/(hi-lo);
+  ctx.fillStyle='#f4f6f2';ctx.fillRect(0,0,660,428);ctx.font='22px system-ui';
+  function line(a,b,color,w=2){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()}
+  function label(t,i,j,color='#173d39'){ctx.fillStyle=color;ctx.fillText(t,i,j)}
+  label('RSI 14',10,25,'#7627a8');
+  for(const v of [30,70]){line([10,yr(v)],[650,yr(v)],'#bbc8c7');label(String(v),10,yr(v)-4)}
+  label('MACD',10,216,'#1266af');label('Segnale',135,216,'#aa5100');label('Istogramma',280,216);
+  line([10,ym(0)],[650,ym(0)],'#abbaba');
+  for(let i=start;i<=n;i++)if(hist[i]!==null)line([x(i),ym(0)],[x(i),ym(hist[i])],hist[i]>=0?'#64b89a':'#e28187',Math.min(14,step*.8));
+  for(const [arr,y,color] of [[rs,yr,'#7627a8'],[ms,ym,'#1266af'],[ss,ym,'#aa5100']]){
+   for(let i=start+1;i<=n;i++)if(arr[i-1]!==null&&arr[i]!==null)line([x(i-1),y(arr[i-1])],[x(i),y(arr[i])],color,3);
+  }
+  label(data[start].date,10,416);label(data[n].date,500,416);
+  summary.replaceChildren();
+  if(!divs.length)node(summary,'p',n<32?'Storico breve · divergenze non valutabili per tutti gli indicatori.':'Nessuna divergenza recente rilevata sui dati disponibili.');
+  for(const {a,b,d,name} of divs){
+   const [arr,y]=name==='RSI'?[rs,yr]:[ms,ym],color=d>0?'#00694d':'#ad2535';
+   if(a>=start)line([x(a),y(arr[a])],[x(b),y(arr[b])],color,5);
+   node(summary,'p',name+(d>0?' · Divergenza rialzista':' · Divergenza ribassista')+' · '+data[a].date+' → '+data[b].date+' · Chiusure '+val(c[a])+' → '+val(c[b])+' · '+name+' '+val(arr[a])+' → '+val(arr[b])+' · Rilevabile dal '+data[b+2].date+(a<start?' · Amplia il periodo.':'')).style.color=color;
+  }
+  const bg=ctx.getImageData(0,0,660,428);
+  return i=>{
+   ctx.putImageData(bg,0,0);line([x(i),33],[x(i),385],'#18393966');
+   read.textContent=data[i].date+' · RSI '+val(rs[i])+' · MACD '+val(ms[i])+' · Segnale '+val(ss[i])+' · Istogramma '+val(hist[i]);
+  };
+ };
+}
 function render16(box,row,node,data,clearFn){
- const last=data.at(-1),{c,ma,rsi,mac,sig}=indicators11(data),val=x=>x===null?'N/D':fmt(x);
+ const last=data.at(-1),{c,ma,rsi,mac,sig,rs,ms,ss}=indicators11(data),val=x=>x===null?'N/D':fmt(x);
  node(box,'p',data.length+' sedute · '+data[0].date+' → '+last.date+' · '+(data.source||'Fonte CSV non verificata'));
  if(Date.now()-Date.parse(last.date)>7*86400000)node(box,'p','Ultima chiusura più vecchia di 7 giorni.').className='note9';
  row('Chiusura',val(last.close));row('Volume',val(last.volume));
@@ -447,6 +506,7 @@ function render16(box,row,node,data,clearFn){
  pick.onchange=()=>draw();
  const cv=node(box,'canvas','Grafico delle chiusure');cv.width=660;cv.height=560;cv.setAttribute('aria-label','Breakout, prezzi e volumi giornalieri con media delle 20 sedute precedenti');cv.style.width='100%';
  const detail=node(box,'p','');detail.style.fontVariantNumeric='tabular-nums';
+ const paint22=oscillator22(box,node,data,c,rs,ms,ss,val);
  const colors=['#113c39','#1677b4','#ac5e00','#8c4ab6','#be3443'];
  function draw(){
  const f=fig.items[pick.value],from=Math.max(0,data.length-Number(period.value));
@@ -510,7 +570,9 @@ function render16(box,row,node,data,clearFn){
   ctx.restore();
  }
  const base=ctx.getImageData(0,0,660,560);
+ const select22=paint22(start,inspect);
  function inspect(i){
+ select22(start+i);
  const r=data.at(i-count),b=bars[i];
  ctx.putImageData(base,0,0);ctx.fillStyle='#113c3966';ctx.fillRect(xAt(i)-1,32,2,516);
  detail.textContent=r.date+' · Chiusura '+val(r.close)+' · Vol. '+val(b.v)+' · Media 20 prec. '+val(b.avg)+(b.avg>0&&b.v!=null?' · '+val(b.v/b.avg)+'×':'')+(b.peak?' · Volume anomalo':'')+(events[i].level?' · Max 20 prec. '+val(events[i].level):'')+' · '+events[i].label;
