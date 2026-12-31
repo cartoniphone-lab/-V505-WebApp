@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{max-width:760px;margin:auto;padding:24px 18px 50px;background:#f4f6f2;color:#123937;font:16px/1.45 system-ui}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:800;letter-spacing:2px;border-bottom:1px solid #d5ded9;padding-bottom:16px}small{font-size:12px;letter-spacing:.5px;font-weight:600}header small{background:#e2ebe4;padding:6px 10px;border-radius:20px}h1{font-size:30px;letter-spacing:-1px;margin:26px 0 12px}h2{font-size:19px}article{padding:22px;border-radius:20px;background:#103e3e;color:white}strong{font-size:36px;letter-spacing:-1px}p,summary{font-size:14px}article p{color:#c8e8db;margin:4px 0 15px}button,input,select,.btn{font:inherit;border:1px solid #becfc7;border-radius:10px;padding:10px;color:inherit;background:white;max-width:100%;min-width:0}button,.btn,summary,select{cursor:pointer}select{width:100%;margin-bottom:14px}button,.btn{font-size:14px;font-weight:600}button{background:#116456;color:white;border:0}section,details{background:white;border-radius:16px;padding:16px;margin-top:14px}section h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{width:100%;margin:4px 0 12px}label{font-size:14px}a{color:#14685d}i{display:block;height:9px;border-radius:9px;background:#60d4ae;margin:5px 0 10px}#chart{font-size:13px;font-variant-numeric:tabular-nums}#msg{color:#993700}code{overflow-wrap:anywhere}summary{font-weight:700}
 .pick{position:relative;display:block;text-align:center;overflow:hidden;margin:12px 0}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}</style>
 <header>V505 <small>ANALISI LOCALE</small></header>
-<h1>Analizza PDF Capital.com</h1><section><small>LSEG · STOCK REPORTS PLUS · PDF 7</small><p>Apri un report in inglese con testo selezionabile (max 20 MB). Il lettore PDF.js viene scaricato da jsDelivr. Il documento resta sul dispositivo.</p><label class="btn pick" style="background:#116456;color:white">Apri PDF Capital.com<input type="file" id="pdfin" accept=".pdf,application/pdf"></label><p role="status" id="pmsg"></p><label class="btn pick">Importa archivio JSON<input type="file" id="basePick" accept=".json,application/json"></label><p id="baseInfo">Facoltativo · Seleziona V505_base_V378.json per integrare i dati del PDF. Basta una volta per scheda.</p><div id="joint"></div><div id="pout" style="overflow-wrap:anywhere"></div><button hidden id="pex">Esporta scheda JSON</button> <div id="handoff"><h2>Archivia su GitHub</h2><p>Hai già il JSON in File? Passa al caricamento.</p><div hidden id="exportStep"><p>1. Salva la scheda in File. Include solo i dati estratti dal PDF, senza la base V378.</p><button id="saveFile">Salva scheda in File</button><p id="fileStatus" role="status" style="overflow-wrap:anywhere"></p></div><label>Repository privato di cartoniphone-lab (nome ricordato su questo dispositivo)<input id="repoName" autocapitalize="none" autocomplete="off" spellcheck="false" style="box-sizing:border-box;width:100%"></label><p id="dest" style="overflow-wrap:anywhere"></p><button type="button" id="uploadLink">Apri caricamento su GitHub ↗</button><p>Verifica il lucchetto e il ramo dev/v505-audit. Seleziona il JSON e conferma con Commit changes. Se il file esiste già, annulla. L’importazione nel motore avviene separatamente.</p></div><button hidden id="pclear">Cancella risultati</button></section><h1>Copertura del motore</h1><article><small>ARCHIVIO V378 · SELEZIONE PARZIALE</small><div id="tot"></div><div id="zone"></div><p>Righe per area geografica. Dati storici, senza quotazioni in tempo reale.</p></article>
+<h1>Analizza PDF Capital.com</h1><section><small>LSEG · STOCK REPORTS PLUS · PDF 8</small><p>Apri un report in inglese con testo selezionabile (max 20 MB). Il lettore PDF.js viene scaricato da jsDelivr. Il documento resta sul dispositivo.</p><label class="btn pick" style="background:#116456;color:white">Apri PDF Capital.com<input type="file" id="pdfin" accept=".pdf,application/pdf"></label><label class="btn pick">Riapri scheda JSON<input type="file" id="reportPick" accept=".json,application/json"></label><p>Apri una scheda salvata in File. L’abbinamento alla base è locale e non cambia i punteggi.</p><p role="status" id="pmsg"></p><label class="btn pick">Carica base V378<input type="file" id="basePick" accept=".json,application/json"></label><p id="baseInfo">Facoltativo · Seleziona V505_base_V378.json per integrare i dati del PDF. Basta una volta per scheda.</p><div id="joint"></div><div id="pout" style="overflow-wrap:anywhere"></div><button hidden id="pex">Esporta scheda JSON</button> <div id="handoff"><h2>Archivia su GitHub</h2><p>Hai già il JSON in File? Passa al caricamento.</p><div hidden id="exportStep"><p>1. Salva la scheda in File. Include solo i dati estratti dal PDF, senza la base V378.</p><button id="saveFile">Salva scheda in File</button><p id="fileStatus" role="status" style="overflow-wrap:anywhere"></p></div><label>Repository privato di cartoniphone-lab (nome ricordato su questo dispositivo)<input id="repoName" autocapitalize="none" autocomplete="off" spellcheck="false" style="box-sizing:border-box;width:100%"></label><p id="dest" style="overflow-wrap:anywhere"></p><button type="button" id="uploadLink">Apri caricamento su GitHub ↗</button><p>Verifica il lucchetto e il ramo dev/v505-audit. Seleziona il JSON e conferma con Commit changes. Se il file esiste già, annulla. L’importazione nel motore avviene separatamente.</p></div><button hidden id="pclear">Cancella risultati</button></section><h1>Copertura del motore</h1><article><small>ARCHIVIO V378 · SELEZIONE PARZIALE</small><div id="tot"></div><div id="zone"></div><p>Righe per area geografica. Dati storici, senza quotazioni in tempo reale.</p></article>
 <section><details><summary>Consulta un archivio privato sul dispositivo</summary><p>Seleziona snapshot.json V378. La ricerca usa solo le righe dello screening. Il file resta in questa scheda. Chiudila per terminare.</p><label class="btn">Apri JSON<input id="snap" hidden type="file" accept=".json,application/json"></label><p id="avviso" role="status"></p><input hidden id="cerca" placeholder="Cerca ticker" aria-label="Cerca ticker"><div id="ris"></div></details></section><h1>Bilanci V505</h1><section><small>WALMART · V26 · MILIONI USD</small><p id="origine">Archivio storico incorporato</p><select id="anno" aria-label="Anno Walmart"></select><div id="bil"></div><label class="btn">Apri CSV Walmart V26<input type="file" hidden id="wfile" accept=".csv,text/csv"></label><p role="status" id="esito"></p></section><h1>Flussi di cassa</h1>
 <select id="pick" aria-label="Società e periodo"></select>
 <article aria-live="polite"><small>FREE CASH FLOW · MLN USD</small><br><strong id="fcf"></strong><p id="change"></p><div id="chart"></div></article>
@@ -84,6 +84,8 @@ let row=rows.at(-1);if(!row||Math.abs(row[0][1]-item[1])>1.5)rows.push([item]);e
 return rows.map(r=>r.sort((a,b)=>a[0]-b[0]).map(i=>i[2].trim()).join(' ').replace(/\s+/g,' '))});
 let head=lines[0].join('\n'),id=head.match(/([^\n]*)\(([A-Z0-9.]+)-([A-Z]+)\)/),date=head.match(/Report Date:\s*(\d{4}-[A-Za-z]+-\d+)/);
 if(!id||!date)throw Error('Società o data non riconosciuta. Serve un report LSEG con testo selezionabile.');
+return {company:id[1].trim(),ticker:id[2],market:id[3],date:date[1],fields:reportFields(lines),status:'DA_RICONCILIARE'}}
+function reportFields(lines){
 let fields={};
 function field(k,label,page,re){
 let hits=(lines[page-1]||[]).map(l=>l.match(re)).filter(Boolean);
@@ -96,10 +98,10 @@ field('target_mean','Target medio USD · consenso',3,/Mean \(USD\) ([\d,.]+)(?= 
 for(let [k,label,pattern,pct] of [
 ['debt_capital_pct','Debito / capitale %','Debt-to-Capital',1],['roe_pct','ROE %','Return On Equity',1],['current_ratio','Current ratio','Current Ratio'],['interest_coverage','Copertura interessi','Interest Coverage'],['gross_margin_pct','Margine lordo %','Gross Margin',1],['net_margin_pct','Margine netto %','Net Margin',1],['revenue_growth_pct','Crescita ricavi %','Revenue Growth',1],['dividend_yield_pct','Dividend yield %','Current Div\\. Yield',1],['dividend_payout_pct','Payout %','Dividend Payout',1],['forward_pe','P/E forward','Forward PE'],['trailing_pe','P/E storico','Trailing PE'],['beta_1y','Beta vs S&P 500','Beta vs\\. S&P 500']]){
 field(k,label,k.endsWith('_pe')?6:k==='beta_1y'?8:5,new RegExp('(?:^| )'+pattern+' (-?[0-9,]+(?:\\.[0-9]+)?)'+(pct?'%':'')+'(?= |$)'))}
-return {company:id[1].trim(),ticker:id[2],market:id[3],date:date[1],fields,status:'DA_RICONCILIARE'}}
+return fields}
 let ultimo=null;
 function abbina(r,rows){
- const suffix={IT:'.MI',GB:'.L',FR:'.PA',DE:'.DE',JP:'.T',KR:'.KS',TW:'.TW',HK:'.HK'}[r.market];
+ const suffix={MI:'.MI',IT:'.MI',GB:'.L',FR:'.PA',DE:'.DE',JP:'.T',KR:'.KS',TW:'.TW',HK:'.HK'}[r.market];
  return rows.filter(x=>r.market==='US'?x.region==='USA'&&x.ticker===r.ticker:suffix&&x.ticker===(r.ticker.endsWith(suffix)?r.ticker:r.ticker+suffix))
 }
 function integra(){
@@ -107,15 +109,15 @@ function integra(){
  const m=abbina(ultimo,elenco),x=m.length===1?m[0]:null;
  ultimo.archivio_V378=x;ultimo.fonte_pdf='LSEG Stock Reports Plus';
  ultimo.abbinamento=!elenco.length?'BASE_ASSENTE':x?'TICKER_MERCATO_DA_VERIFICARE':m.length?'AMBIGUO':'NESSUNA_CORRISPONDENZA';
- box.textContent=!elenco.length?'Solo PDF · Carica la base per integrare.':!x?'Solo PDF · Nessuna corrispondenza univoca per ticker e mercato.':
- 'V378 storico · '+x.ticker+' · FCF yield '+(x.fcf_yield===null?'n.d.':fmt(100*x.fcf_yield)+'%')+' · Punteggio fondamentale '+(x.fundamental_score??'n.d.')+' · Qualità '+x.data_quality+'. Verifica emittente e periodo. Punteggio invariato.';
+ box.textContent=!elenco.length?'Solo report · Carica la base per integrare.':!x?'Solo report · Nessuna corrispondenza univoca per ticker e mercato.':
+ 'Abbinamento da verificare · V378 storico · '+x.ticker+' · FCF yield '+(x.fcf_yield===null?'n.d.':fmt(100*x.fcf_yield)+'%')+' · Punteggio fondamentale '+(x.fundamental_score??'n.d.')+' · Qualità '+x.data_quality+'. Verifica emittente e periodo. Punteggio invariato.';
 }
 function pulisci(){$('fileStatus').textContent='';ultimo=null;integra();$('pout').replaceChildren();$('pmsg').textContent='';$('exportStep').hidden=$('pex').hidden=$('pclear').hidden=true}
 $('pclear').onclick=pulisci;
 function modulo(nome,hash){return new Promise((ok,no)=>{
 let s=document.createElement('script');s.type='module';s.crossOrigin='anonymous';s.integrity='sha384-'+hash;s.src='https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/legacy/build/'+nome+'.min.mjs';s.onload=ok;s.onerror=()=>no(Error('Lettore non disponibile. Controlla la rete e riprova.'));document.head.append(s)})}
 $('pdfin').onchange=async e=>{
-let input=e.target,f=input.files[0];if(!f)return;input.value='';input.disabled=true;pulisci();let task,stage="avvio";
+let input=e.target,f=input.files[0];if(!f)return;input.value='';input.disabled=true;$('reportPick').disabled=true;pulisci();let task,stage="avvio";
 try{
 if(!f.size||f.size>20000000)throw Error('File vuoto o superiore a 20 MB.');
 $('pmsg').textContent='Caricamento lettore…';
@@ -142,13 +144,9 @@ pg.cleanup?.()}
 if(!pages.some(p=>p.length))throw Error('Nessun testo trovato nelle prime 8 pagine. Verifica se è una scansione.');
 stage='analisi report';let r=estrai(pages),v=Object.values(r.fields),count=v.filter(i=>i.value!==null).length;
 if(!count)throw Error('Formato non riconosciuto. Nessun indicatore estratto.');
-ultimo={...r,sha256};integra();$('pmsg').textContent=[r.company,r.ticker,r.market,r.date].join(' · ');
-function add(parent,tag,t){let el=document.createElement(tag);el.textContent=t;parent.append(el);return el}
-let box=$('pout');add(box,'h2',count+' di 15 indicatori letti');add(box,'p','Dati da verificare. Tocca una voce per vedere il testo rilevato. Il target medio è il consenso degli analisti, non una stima del valore intrinseco.');
-for(let x of v){let d=add(box,'details','');add(d,'summary',x.label+' · '+(x.value===null?(x.status==='CONFLITTO'?'Conflitto':'N/D'):fmt(x.value)));add(d,'p','Pag. '+x.page+' · '+(x.evidence.join(' / ')||'Nessun valore compatibile'))}
-$('exportStep').hidden=$('pex').hidden=$('pclear').hidden=false
+showReport(r,sha256)
 }catch(err){pulisci();$('pmsg').textContent=/^(Lettore |File vuoto|Società |Formato non|Nessun testo)/.test(err.message)?err.message:err.name==='PasswordException'?'Il PDF richiede una password.':err.name==='InvalidPDFException'?'Formato PDF non valido. Scarica di nuovo il report.':'Errore durante '+stage+' ('+err.name+'). '+String(err.message||'').slice(0,120)}
-finally{input.disabled=false;if(task)await task.destroy().catch(()=>{})}};
+finally{input.disabled=false;$('reportPick').disabled=false;if(task)await task.destroy().catch(()=>{})}};
 $('pex').onclick=()=>{if(!ultimo)return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(ultimo,null,2)],{type:'application/json'}));a.download=ultimo.ticker+'_evidenze.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
 function destination(){
  const name=$('repoName').value.trim(),ok=/^[a-zA-Z0-9_-][a-zA-Z0-9._-]{0,99}$/.test(name)&&name.toLowerCase()!=='-v505-webapp';
@@ -178,5 +176,37 @@ $('saveFile').onclick=async()=>{
  try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}}
  catch(e){if(e.name==='AbortError'){msg.textContent='Condivisione annullata.';return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+};
+function parseCard(d){
+ const {company,ticker,market,date,fields,status,sha256,fonte_pdf}=d;
+ if(![company,ticker,market,date,sha256].every(x=>typeof x==='string')||!company.trim()||company.length>300||!(/^[A-Z0-9.]{1,30}$/).test(ticker)||!(/^[A-Z]{2}$/).test(market)||!(/^\d{4}-[A-Za-z]{3,9}-\d{1,2}$/).test(date)||!(/^[a-f0-9]{64}$/).test(sha256)||status!=='DA_RICONCILIARE'||fonte_pdf!=='LSEG Stock Reports Plus')throw Error();
+ const clean=reportFields([]);
+ for(const [k,f] of Object.entries(clean)){
+ const x=fields[k];
+ if(x.page!==f.page||!Array.isArray(x.evidence)||!x.evidence.every(v=>typeof v==='string')||
+ (x.value===null?!['NON_ACQUISITO','CONFLITTO'].includes(x.status):!Number.isFinite(x.value)||!x.evidence.length||x.status!=='ESTRATTO_NON_VALIDATO'))throw Error();
+ Object.assign(f,{value:x.value,status:x.status,evidence:x.evidence})
+ }
+ if(!Object.values(clean).some(x=>x.value!==null))throw Error();
+ return {company,ticker,market,date,fields:clean,status,sha256}
+}
+function showReport(r,sha256){
+const v=Object.values(r.fields),count=v.filter(i=>i.value!==null).length;
+ultimo={...r,sha256};integra();$('pmsg').textContent=[r.company,r.ticker,r.market,r.date].join(' · ');
+function add(parent,tag,t){let el=document.createElement(tag);el.textContent=t;parent.append(el);return el}
+let box=$('pout');add(box,'h2',count+' di 15 indicatori letti');add(box,'p','Dati da verificare. Tocca una voce per vedere il testo rilevato. Il target medio è il consenso degli analisti, non una stima del valore intrinseco.');
+for(let x of v){let d=add(box,'details','');add(d,'summary',x.label+' · '+(x.value===null?(x.status==='CONFLITTO'?'Conflitto':'N/D'):fmt(x.value)));add(d,'p','Pag. '+x.page+' · '+(x.evidence.join(' / ')||'Nessun valore compatibile'))}
+$('exportStep').hidden=$('pex').hidden=$('pclear').hidden=false
+}
+$('reportPick').onchange=async e=>{
+ const input=e.target,file=input.files[0];if(!file)return;
+ input.value='';input.disabled=$('pdfin').disabled=true;
+ try{
+ if(file.size>2000000)throw Error();
+ const r=parseCard(JSON.parse(await file.text()));
+ pulisci();showReport(r,r.sha256);
+ $('pmsg').textContent+=' · JSON locale · PDF originale non verificato';
+ }catch{$('pmsg').textContent='Scheda non valida. Se è la base V378 usa il pulsante dedicato.'+(ultimo?' Restano visibili i risultati precedenti di '+ultimo.ticker:'')}
+ finally{input.disabled=$('pdfin').disabled=false}
 };
 </script></html>
