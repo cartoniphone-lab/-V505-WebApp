@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{max-width:760px;margin:auto;padding:24px 18px 50px;background:#f4f6f2;color:#123937;font:16px/1.45 system-ui}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:800;letter-spacing:2px;border-bottom:1px solid #d5ded9;padding-bottom:16px}small{font-size:12px;letter-spacing:.5px;font-weight:600}header small{background:#e2ebe4;padding:6px 10px;border-radius:20px}h1{font-size:30px;letter-spacing:-1px;margin:26px 0 12px}h2{font-size:19px}article{padding:22px;border-radius:20px;background:#103e3e;color:white}strong{font-size:36px;letter-spacing:-1px}p,summary{font-size:14px}article p{color:#c8e8db;margin:4px 0 15px}button,input,select,.btn{font:inherit;border:1px solid #becfc7;border-radius:10px;padding:10px;color:inherit;background:white;max-width:100%;min-width:0}button,.btn,summary,select{cursor:pointer}select{width:100%;margin-bottom:14px}button,.btn{font-size:14px;font-weight:600}button{background:#116456;color:white;border:0}section,details{background:white;border-radius:16px;padding:16px;margin-top:14px}section h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{width:100%;margin:4px 0 12px}label{font-size:14px}a{color:#14685d}i{display:block;height:9px;border-radius:9px;background:#60d4ae;margin:5px 0 10px}#chart{font-size:13px;font-variant-numeric:tabular-nums}#msg{color:#993700}code{overflow-wrap:anywhere}summary{font-weight:700}
 </style>
 <header>V505 <small>ANALISI LOCALE</small></header>
-<h1>Analizza PDF Capital.com</h1><section><small>LSEG · STOCK REPORTS PLUS</small><p>Apri un report in inglese con testo selezionabile (max 20 MB). Il lettore PDF.js viene scaricato da jsDelivr. Il documento resta sul dispositivo.</p><label class="btn">Scegli PDF<input hidden type="file" id="pdfin" accept=".pdf,application/pdf"></label><p role="status" id="pmsg"></p><div id="pout" style="overflow-wrap:anywhere"></div><button hidden id="pex">Esporta JSON</button> <button hidden id="pclear">Cancella risultati</button></section><h1>Copertura del motore</h1><article><small>ARCHIVIO V378 · SELEZIONE PARZIALE</small><div id="tot"></div><div id="zone"></div><p>Righe per area geografica. Dati storici, senza quotazioni in tempo reale.</p></article>
+<h1>Analizza PDF Capital.com</h1><section><small>LSEG · STOCK REPORTS PLUS · PDF 2</small><p>Apri un report in inglese con testo selezionabile (max 20 MB). Il lettore PDF.js viene scaricato da jsDelivr. Il documento resta sul dispositivo.</p><label class="btn">Scegli PDF<input hidden type="file" id="pdfin" accept=".pdf,application/pdf"></label><p role="status" id="pmsg"></p><div id="pout" style="overflow-wrap:anywhere"></div><button hidden id="pex">Esporta JSON</button> <button hidden id="pclear">Cancella risultati</button></section><h1>Copertura del motore</h1><article><small>ARCHIVIO V378 · SELEZIONE PARZIALE</small><div id="tot"></div><div id="zone"></div><p>Righe per area geografica. Dati storici, senza quotazioni in tempo reale.</p></article>
 <section><details><summary>Consulta un archivio privato sul dispositivo</summary><p>Seleziona snapshot.json V378. La ricerca usa solo le righe dello screening. Il file resta in questa scheda. Chiudila per terminare.</p><label class="btn">Apri JSON<input id="snap" hidden type="file" accept=".json,application/json"></label><p id="avviso" role="status"></p><input hidden id="cerca" placeholder="Cerca ticker" aria-label="Cerca ticker"><div id="ris"></div></details></section><h1>Bilanci V505</h1><section><small>WALMART · V26 · MILIONI USD</small><p id="origine">Archivio storico incorporato</p><select id="anno" aria-label="Anno Walmart"></select><div id="bil"></div><label class="btn">Apri CSV Walmart V26<input type="file" hidden id="wfile" accept=".csv,text/csv"></label><p role="status" id="esito"></p></section><h1>Flussi di cassa</h1>
 <select id="pick" aria-label="Società e periodo"></select>
 <article aria-live="polite"><small>FREE CASH FLOW · MLN USD</small><br><strong id="fcf"></strong><p id="change"></p><div id="chart"></div></article>
@@ -94,26 +94,31 @@ $('pclear').onclick=pulisci;
 function modulo(nome,hash){return new Promise((ok,no)=>{
 let s=document.createElement('script');s.type='module';s.crossOrigin='anonymous';s.integrity='sha384-'+hash;s.src='https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/legacy/build/'+nome+'.min.mjs';s.onload=ok;s.onerror=()=>no(Error('Lettore non disponibile. Controlla la rete e riprova.'));document.head.append(s)})}
 $('pdfin').onchange=async e=>{
-let input=e.target,f=input.files[0];if(!f)return;input.value='';input.disabled=true;pulisci();let task;
+let input=e.target,f=input.files[0];if(!f)return;input.value='';input.disabled=true;pulisci();let task,stage="avvio";
 try{
 if(!f.size||f.size>20000000)throw Error('File vuoto o superiore a 20 MB.');
 $('pmsg').textContent='Caricamento lettore…';
-await Promise.all([modulo('pdf','6zU5bB1wEqUZzeK01BDZ2dc5AOrAbcMxbx0gu7x6eWz9+hNR0VYhfWaI/AkN+F++'),modulo('pdf.worker','QGrM6l+AboyGtbJadvQyoqHfn1ZWsw9wVXdUeqpGwaUGgXwageydCHusHcD4no2i')]);
+stage='lettore';await modulo('pdf','6zU5bB1wEqUZzeK01BDZ2dc5AOrAbcMxbx0gu7x6eWz9+hNR0VYhfWaI/AkN+F++');
+if(!globalThis.pdfjsLib?.getDocument)throw Error('Lettore PDF non avviato. Prova in Safari.');
+stage='modulo PDF';await modulo('pdf.worker','QGrM6l+AboyGtbJadvQyoqHfn1ZWsw9wVXdUeqpGwaUGgXwageydCHusHcD4no2i');
+if(!globalThis.pdfjsWorker?.WorkerMessageHandler)throw Error('Lettore PDF incompleto. Prova in Safari.');
+stage='accesso al file';
 let bytes=await f.arrayBuffer();
 let sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
-task=globalThis.pdfjsLib.getDocument({data:new Uint8Array(bytes),isEvalSupported:false,useSystemFonts:true,useWasm:false});
+stage='apertura PDF';task=globalThis.pdfjsLib.getDocument({data:new Uint8Array(bytes),isEvalSupported:false,useSystemFonts:true,useWasm:false});
 let doc=await task.promise,pages=[];
 for(let n=1;n<=Math.min(doc.numPages,8);n++){
 $('pmsg').textContent='Lettura pagina '+n;
-let pg=await doc.getPage(n);pages.push((await pg.getTextContent()).items.filter(i=>i.str?.trim()).map(i=>[i.transform[4],i.transform[5],i.str]));pg.cleanup()}
-let r=estrai(pages),v=Object.values(r.fields),count=v.filter(i=>i.value!==null).length;
+stage='pagina '+n;let pg=await doc.getPage(n);pages.push((await pg.getTextContent()).items.filter(i=>i.str?.trim()).map(i=>[i.transform[4],i.transform[5],i.str]));pg.cleanup()}
+if(!pages.some(p=>p.length))throw Error('Nessun testo trovato nelle prime 8 pagine. Verifica se è una scansione.');
+stage='analisi report';let r=estrai(pages),v=Object.values(r.fields),count=v.filter(i=>i.value!==null).length;
 if(!count)throw Error('Formato non riconosciuto. Nessun indicatore estratto.');
 ultimo={...r,sha256};$('pmsg').textContent=[r.company,r.ticker,r.market,r.date].join(' · ');
 function add(parent,tag,t){let el=document.createElement(tag);el.textContent=t;parent.append(el);return el}
 let box=$('pout');add(box,'h2',count+' di 15 indicatori letti');add(box,'p','Dati da verificare. Tocca una voce per vedere il testo rilevato. Il target medio è il consenso degli analisti, non una stima del valore intrinseco.');
 for(let x of v){let d=add(box,'details','');add(d,'summary',x.label+' · '+(x.value===null?(x.status==='CONFLITTO'?'Conflitto':'N/D'):fmt(x.value)));add(d,'p','Pag. '+x.page+' · '+(x.evidence.join(' / ')||'Nessun valore compatibile'))}
 $('pex').hidden=$('pclear').hidden=false
-}catch(err){pulisci();$('pmsg').textContent=/^(Lettore |File vuoto|Società |Formato non)/.test(err.message)?err.message:'PDF non leggibile. Verifica che il file sia integro, senza password e con testo selezionabile.'}
+}catch(err){pulisci();$('pmsg').textContent=/^(Lettore |File vuoto|Società |Formato non|Nessun testo)/.test(err.message)?err.message:err.name==='PasswordException'?'Il PDF richiede una password.':err.name==='InvalidPDFException'?'Formato PDF non valido. Scarica di nuovo il report.':'Errore durante '+stage+' ('+err.name+'). Prova in Safari e segnala questo codice.'}
 finally{input.disabled=false;if(task)await task.destroy().catch(()=>{})}};
 $('pex').onclick=()=>{if(!ultimo)return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(ultimo,null,2)],{type:'application/json'}));a.download=ultimo.ticker+'_evidenze.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
 </script></html>
