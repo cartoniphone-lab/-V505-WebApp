@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{max-width:760px;margin:auto;padding:24px 18px 50px;background:#f4f6f2;color:#123937;font:16px/1.45 system-ui}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:800;letter-spacing:2px;border-bottom:1px solid #d5ded9;padding-bottom:16px}small{font-size:12px;letter-spacing:.5px;font-weight:600}header small{background:#e2ebe4;padding:6px 10px;border-radius:20px}h1{font-size:30px;letter-spacing:-1px;margin:26px 0 12px}h2{font-size:19px}article{padding:22px;border-radius:20px;background:#103e3e;color:white}strong{font-size:36px;letter-spacing:-1px}p,summary{font-size:14px}article p{color:#c8e8db;margin:4px 0 15px}button,input,select,.btn{font:inherit;border:1px solid #becfc7;border-radius:10px;padding:10px;color:inherit;background:white;max-width:100%;min-width:0}button,.btn,summary,select{cursor:pointer}select{width:100%;margin-bottom:14px}button,.btn{font-size:14px;font-weight:600}button{background:#116456;color:white;border:0}section,details{background:white;border-radius:16px;padding:16px;margin-top:14px}section h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{width:100%;margin:4px 0 12px}label{font-size:14px}a{color:#14685d}i{display:block;height:9px;border-radius:9px;background:#60d4ae;margin:5px 0 10px}#chart{font-size:13px;font-variant-numeric:tabular-nums}#msg{color:#993700}code{overflow-wrap:anywhere}summary{font-weight:700}
 .pick{position:relative;display:block;text-align:center;overflow:hidden;margin:12px 0}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#joint{overflow-wrap:anywhere}#joint article{padding:16px;margin:14px 0}#joint h2{margin:6px 0 10px}#joint h3,#pout h3{font-size:16px;margin:20px 0 6px}.metric9{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe9e3;padding:9px 0;font-size:14px}.metric9 b{text-align:right}.note9{background:#fff3d8;color:#704609;padding:12px;border-radius:10px}#pout details{margin:0;padding:10px 0;border-radius:0;border-bottom:1px solid #dfe9e3}#pout summary{font-weight:500}#joint .verdict{margin:12px 0;padding:14px;background:#f2f6f3;border-radius:12px;border-left:4px solid #46716a}#joint .verdict b{display:block;font-size:18px;margin:3px 0}#joint .verdict p{margin:4px 0}#joint .watch{background:#fff5da;border-color:#bf8217}</style>
 <header>V505 <small>ANALISI LOCALE</small></header>
-<h1>Analizza PDF Capital.com</h1><section><small>LSEG · STOCK REPORTS PLUS · PDF 10</small><p>Apri un report in inglese con testo selezionabile (max 20 MB). Il lettore PDF.js viene scaricato da jsDelivr. Il documento resta sul dispositivo.</p><label class="btn pick" style="background:#116456;color:white">Apri PDF Capital.com<input type="file" id="pdfin" accept=".pdf,application/pdf"></label><label class="btn pick">Riapri scheda JSON<input type="file" id="reportPick" accept=".json,application/json"></label><p>Apri una scheda salvata in File. L’abbinamento alla base è locale e non cambia i punteggi.</p><p role="status" id="pmsg"></p><label class="btn pick">Carica base V378<input type="file" id="basePick" accept=".json,application/json"></label><p id="baseInfo">Per le strategie seleziona V505_base_V378_strategie.json in questa scheda.</p><div id="joint" aria-live="polite"></div><div id="pout" style="overflow-wrap:anywhere"></div><button hidden id="pex">Esporta scheda JSON</button> <div id="handoff"><h2>Archivia su GitHub</h2><p>Hai già il JSON in File? Passa al caricamento.</p><div hidden id="exportStep"><p>1. Salva la scheda in File. Include solo i dati estratti dal PDF, senza la base V378.</p><button id="saveFile">Salva scheda in File</button><p id="fileStatus" role="status" style="overflow-wrap:anywhere"></p></div><label>Repository privato di cartoniphone-lab (nome ricordato su questo dispositivo)<input id="repoName" autocapitalize="none" autocomplete="off" spellcheck="false" style="box-sizing:border-box;width:100%"></label><p id="dest" style="overflow-wrap:anywhere"></p><button type="button" id="uploadLink">Apri caricamento su GitHub ↗</button><p>Verifica il lucchetto e il ramo dev/v505-audit. Seleziona il JSON e conferma con Commit changes. Se il file esiste già, annulla. L’importazione nel motore avviene separatamente.</p></div><button hidden id="pclear">Cancella risultati</button></section><h1>Copertura del motore</h1><article><small>ARCHIVIO V378 · SELEZIONE PARZIALE</small><div id="tot"></div><div id="zone"></div><p>Righe per area geografica. Dati storici, senza quotazioni in tempo reale.</p></article>
+<h1>Analizza PDF Capital.com</h1><section><small>LSEG · STOCK REPORTS PLUS · PDF 11</small><p>Apri un report in inglese con testo selezionabile (max 20 MB). Il lettore PDF.js viene scaricato da jsDelivr. Il documento resta sul dispositivo.</p><label class="btn pick" style="background:#116456;color:white">Apri PDF Capital.com<input type="file" id="pdfin" accept=".pdf,application/pdf"></label><label class="btn pick">Riapri scheda JSON<input type="file" id="reportPick" accept=".json,application/json"></label><p>Apri una scheda salvata in File. L’abbinamento alla base è locale e non cambia i punteggi.</p><p role="status" id="pmsg"></p><label class="btn pick">Carica base V378<input type="file" id="basePick" accept=".json,application/json"></label><p id="baseInfo">Per le strategie seleziona V505_base_V378_strategie.json in questa scheda.</p><div id="joint" aria-live="polite"></div><div id="pout" style="overflow-wrap:anywhere"></div><button hidden id="pex">Esporta scheda JSON</button> <div id="handoff"><h2>Archivia su GitHub</h2><p>Hai già il JSON in File? Passa al caricamento.</p><div hidden id="exportStep"><p>1. Salva la scheda in File. Include solo i dati estratti dal PDF, senza la base V378.</p><button id="saveFile">Salva scheda in File</button><p id="fileStatus" role="status" style="overflow-wrap:anywhere"></p></div><label>Repository privato di cartoniphone-lab (nome ricordato su questo dispositivo)<input id="repoName" autocapitalize="none" autocomplete="off" spellcheck="false" style="box-sizing:border-box;width:100%"></label><p id="dest" style="overflow-wrap:anywhere"></p><button type="button" id="uploadLink">Apri caricamento su GitHub ↗</button><p>Verifica il lucchetto e il ramo dev/v505-audit. Seleziona il JSON e conferma con Commit changes. Se il file esiste già, annulla. L’importazione nel motore avviene separatamente.</p></div><button hidden id="pclear">Cancella risultati</button></section><h1>Copertura del motore</h1><article><small>ARCHIVIO V378 · SELEZIONE PARZIALE</small><div id="tot"></div><div id="zone"></div><p>Righe per area geografica. Dati storici, senza quotazioni in tempo reale.</p></article>
 <section><details><summary>Consulta un archivio privato sul dispositivo</summary><p>Seleziona snapshot.json V378. La ricerca usa solo le righe dello screening. Il file resta in questa scheda. Chiudila per terminare.</p><label class="btn">Apri JSON<input id="snap" hidden type="file" accept=".json,application/json"></label><p id="avviso" role="status"></p><input hidden id="cerca" placeholder="Cerca ticker" aria-label="Cerca ticker"><div id="ris"></div></details></section><h1>Bilanci V505</h1><section><small>WALMART · V26 · MILIONI USD</small><p id="origine">Archivio storico incorporato</p><select id="anno" aria-label="Anno Walmart"></select><div id="bil"></div><label class="btn">Apri CSV Walmart V26<input type="file" hidden id="wfile" accept=".csv,text/csv"></label><p role="status" id="esito"></p></section><h1>Flussi di cassa</h1>
 <select id="pick" aria-label="Società e periodo"></select>
 <article aria-live="polite"><small>FREE CASH FLOW · MLN USD</small><br><strong id="fcf"></strong><p id="change"></p><div id="chart"></div></article>
@@ -104,6 +104,75 @@ function abbina(r,rows){
  const suffix={MI:'.MI',IT:'.MI',GB:'.L',FR:'.PA',DE:'.DE',JP:'.T',KR:'.KS',TW:'.TW',HK:'.HK'}[r.market];
  return rows.filter(x=>r.market==='US'?x.region==='USA'&&x.ticker===r.ticker:suffix&&x.ticker===(r.ticker.endsWith(suffix)?r.ticker:r.ticker+suffix))
 }
+let history11=null;
+function readDaily(text,name,symbol){
+ const lines=text.trim().split(/\r?\n/),sep=lines[0].includes(';')?';':',';
+ const split=l=>l.split(sep).map(v=>v.trim().replace(/^"(.*)"$/,'$1'));
+ const h=split(lines.shift()).map(v=>v.toLowerCase()),idx=(...keys)=>h.findIndex(x=>keys.includes(x));
+ const di=idx('date','data','time'),ci=idx('close','chiusura'),vi=idx('volume','volumi'),ti=idx('ticker','symbol');
+ if(!symbol||ti<0&&name.toUpperCase()!==symbol+'.CSV')throw Error('Serve la colonna Ticker oppure il file '+symbol+'.csv');
+ if(di<0||ci<0||new Set(h).size!==h.length||lines.length>10000||!lines.length)throw Error('Servono Date e Close, massimo 10.000 righe.');
+ const dates=new Set(),num=s=>{if(sep===';')s=s.replace(',','.');if(!/^\d+(\.\d+)?$/.test(s)||+s>1e16)throw Error('Valore non valido. Usa numeri senza separatore delle migliaia.');return +s};
+ return lines.map(l=>{
+ const a=split(l),date=a[di];
+ if(a.length!==h.length||ti>=0&&a[ti].toUpperCase()!==symbol)throw Error('Controlla colonne e ticker '+symbol+'.');
+ if(!/^\d{4}-\d\d-\d\d$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||dates.has(date)||Date.parse(date)>Date.now())throw Error('Data non valida, futura o duplicata.');
+ dates.add(date);const close=num(a[ci]);if(!close)throw Error('Chiusura nulla.');
+ return {date,close,volume:vi<0?null:num(a[vi])}
+ }).sort((a,b)=>a.date.localeCompare(b.date))
+}
+function indicators11(rows){
+ const c=rows.map(r=>r.close),mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ const sma=n=>c.map((_,i)=>i<n-1?null:mean(c.slice(i-n+1,i+1)));
+ function ema(a,n){let e=null,count=0,sum=0;return a.map(v=>{
+ if(v===null)return null;
+ if(++count<=n){sum+=v;if(count===n)e=sum/n}else e+=(v-e)*2/(n+1);
+ return e})}
+ let g=0,l=0,rsi=null;
+ for(let i=1;i<c.length;i++){
+ const d=c[i]-c[i-1],up=Math.max(d,0),down=Math.max(-d,0);
+ if(i<=14){g+=up/14;l+=down/14}else{g=(13*g+up)/14;l=(13*l+down)/14}
+ if(i>=14)rsi=g+l===0?null:100*g/(g+l)
+ }
+ const slow=ema(c,26),mac=ema(c,12).map((v,i)=>slow[i]===null?null:v-slow[i]),signal=ema(mac,9);
+ return {c,ma:[20,50,100,200].map(sma),rsi,mac:mac.at(-1),sig:signal.at(-1)}
+}
+function technical11(box,row,node,symbol){
+ const p=node(box,'p','');if(!symbol){p.textContent='Mercato non mappato. Storico disabilitato.';return}
+ p.textContent='Serie giornaliera · '+symbol+' · dati locali';
+ const label=node(box,'label','Carica prezzi CSV');label.className='btn pick';
+ const input=node(label,'input','');input.type='file';input.accept='.csv,text/csv';
+ node(box,'p','File '+symbol+'.csv o colonna Ticker. Intestazione Date,Close,Volume (volume facoltativo). Date AAAA-MM-GG. Usa prezzi omogenei nella valuta della quotazione.');
+ const msg=node(box,'p','');
+ input.onchange=async()=>{
+ const file=input.files[0],current=ultimo;if(!file)return;input.disabled=true;
+ try{if(file.size>3000000)throw Error('Limite 3 MB.');
+ const data=readDaily(await file.text(),file.name,symbol);
+ if(current!==ultimo||!input.isConnected)return;
+ history11=data;integra()
+ }catch(e){msg.textContent=e.message+(history11?' Resta visibile la serie precedente.':'');input.value='';input.disabled=false}
+ };
+ if(!history11)return;
+ const data=history11,last=data.at(-1),{c,ma,rsi,mac,sig}=indicators11(data),val=x=>x===null?'N/D':fmt(x);
+ node(box,'p',data.length+' sedute · '+data[0].date+' → '+last.date+' · Fonte CSV non verificata');
+ if(Date.now()-Date.parse(last.date)>7*86400000)node(box,'p','Ultima chiusura più vecchia di 7 giorni.').className='note9';
+ row('Chiusura',val(last.close));row('Volume',val(last.volume));
+ const cv=node(box,'canvas','Grafico delle chiusure');cv.width=660;cv.height=370;cv.style.width='100%';
+ const ctx=cv.getContext('2d'),series=[c,...ma].map(a=>a.slice(-252)),all=series.flat().filter(x=>x!==null),lo=Math.min(...all),hi=Math.max(...all),colors=['#113c39','#1677b4','#ac5e00','#8c4ab6','#be3443'];
+ ctx.fillStyle='#f4f6f2';ctx.fillRect(0,0,660,370);ctx.font='22px system-ui';ctx.fillStyle='#123937';ctx.fillText(val(hi),10,25);ctx.fillText(val(lo),10,357);
+ series.forEach((a,j)=>{ctx.beginPath();ctx.strokeStyle=colors[j];ctx.lineWidth=j?3:5;
+ a.forEach((v,i)=>{if(v===null)return;const x=10+640*i/Math.max(1,a.length-1),y=hi===lo?180:320-280*(v-lo)/(hi-lo);ctx.lineTo(x,y);ctx.lineTo(x+0.5,y)});ctx.stroke()});
+ node(box,'p','Chiusure in verde scuro · '+data.at(-series[0].length).date+' → '+last.date);
+ ma.forEach((a,i)=>{row('Media '+[20,50,100,200][i],val(a.at(-1)));box.lastChild.style.color=colors[i+1]});
+ row('RSI 14 · Wilder',val(rsi));row('MACD 12/26',val(mac));row('Segnale 9',val(sig));row('Istogramma',val(sig===null?null:mac-sig));
+ node(box,'p','RSI da 15 chiusure con variazioni, MACD da 26, segnale da 34. Per tutte le medie servono 200 sedute. Nessun aggiornamento automatico.');
+ const clear=node(box,'button','Rimuovi storico');clear.onclick=()=>{history11=null;integra()}
+}
+
+function marketSymbol11(r){
+ const suffix={MI:'.MI',IT:'.MI',GB:'.L',FR:'.PA',DE:'.DE',JP:'.T',KR:'.KS',TW:'.TW',HK:'.HK'}[r.market];
+ return suffix?(r.ticker.endsWith(suffix)?r.ticker:r.ticker+suffix):null
+}
 function integra(){
  const box=$('joint');box.replaceChildren();if(!ultimo)return;
  const m=abbina(ultimo,elenco),x=m.length===1?m[0]:null;
@@ -128,6 +197,7 @@ function integra(){
  else verdict('Trading tattico','SOSPESO',reason);
  node(box,'h3','Giudizio finale · sospeso');
  const gaps=['dati contabili validati','valore intrinseco e margine di sicurezza','prezzi e volumi storici','quadro macro aggiornato','posizione in portafoglio verificata'];
+ if(history11)gaps[2]='validazione dello storico e dei volumi';
  if(ultimo.fields.price.value===null)gaps.unshift('prezzo di chiusura verificato');
  node(box,'p','Per una decisione operativa mancano nella scheda: '+gaps.join(', ')+'.').className='note9';
  node(box,'h3','Fondamentali storici · V378');
@@ -141,10 +211,11 @@ function integra(){
  for(const k of ['trailing_pe','forward_pe']){const f=ultimo.fields[k];row(f.label,f.value===null?(f.status==='CONFLITTO'?'Conflitto':'N/D'):fmt(f.value)+'×')}
  row('Valore intrinseco','N/D');row('Margine di sicurezza','N/D');
  node(box,'h3','Analisi tecnica');
- node(box,'p',(x?.technical_review===true?'V378 segnala un approfondimento tecnico. ':'')+'Mancano serie storiche di prezzi e volumi per verificare trend, RSI e MACD.');
+ const symbol=ultimo.market==='US'?ultimo.ticker:marketSymbol11(ultimo);
+ technical11(box,row,node,symbol);
 
 }
-function pulisci(){$('fileStatus').textContent='';ultimo=null;integra();$('pout').replaceChildren();$('pmsg').textContent='';$('exportStep').hidden=$('pex').hidden=$('pclear').hidden=true}
+function pulisci(){history11=null;$('fileStatus').textContent='';ultimo=null;integra();$('pout').replaceChildren();$('pmsg').textContent='';$('exportStep').hidden=$('pex').hidden=$('pclear').hidden=true}
 $('pclear').onclick=pulisci;
 function modulo(nome,hash){return new Promise((ok,no)=>{
 let s=document.createElement('script');s.type='module';s.crossOrigin='anonymous';s.integrity='sha384-'+hash;s.src='https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/legacy/build/'+nome+'.min.mjs';s.onload=ok;s.onerror=()=>no(Error('Lettore non disponibile. Controlla la rete e riprova.'));document.head.append(s)})}
