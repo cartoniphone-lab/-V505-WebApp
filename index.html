@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{max-width:760px;margin:auto;padding:24px 18px 50px;background:#f4f6f2;color:#123937;font:16px/1.45 system-ui}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:800;letter-spacing:2px;border-bottom:1px solid #d5ded9;padding-bottom:16px}small{font-size:12px;letter-spacing:.5px;font-weight:600}header small{background:#e2ebe4;padding:6px 10px;border-radius:20px}h1{font-size:30px;letter-spacing:-1px;margin:26px 0 12px}h2{font-size:19px}article{padding:22px;border-radius:20px;background:#103e3e;color:white}strong{font-size:36px;letter-spacing:-1px}p,summary{font-size:14px}article p{color:#c8e8db;margin:4px 0 15px}button,input,select,.btn{font:inherit;border:1px solid #becfc7;border-radius:10px;padding:10px;color:inherit;background:white;max-width:100%;min-width:0}button,.btn,summary,select{cursor:pointer}select{width:100%;margin-bottom:14px}button,.btn{font-size:14px;font-weight:600}button{background:#116456;color:white;border:0}section,details{background:white;border-radius:16px;padding:16px;margin-top:14px}section h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{width:100%;margin:4px 0 12px}label{font-size:14px}a{color:#14685d}i{display:block;height:9px;border-radius:9px;background:#60d4ae;margin:5px 0 10px}#chart{font-size:13px;font-variant-numeric:tabular-nums}#msg{color:#993700}code{overflow-wrap:anywhere}summary{font-weight:700}
 .pick{position:relative;display:block;text-align:center;overflow:hidden;margin:12px 0}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#joint{overflow-wrap:anywhere}#joint article{padding:16px;margin:14px 0}#joint h2{margin:6px 0 10px}#joint h3,#pout h3{font-size:16px;margin:20px 0 6px}.metric9{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe9e3;padding:9px 0;font-size:14px}.metric9 b{text-align:right}.note9{background:#fff3d8;color:#704609;padding:12px;border-radius:10px}#pout details{margin:0;padding:10px 0;border-radius:0;border-bottom:1px solid #dfe9e3}#pout summary{font-weight:500}#joint .verdict{margin:12px 0;padding:14px;background:#f2f6f3;border-radius:12px;border-left:4px solid #46716a}#joint .verdict b{display:block;font-size:18px;margin:3px 0}#joint .verdict p{margin:4px 0}#joint .watch{background:#fff5da;border-color:#bf8217}</style>
 <header>V505 <small>ANALISI LOCALE</small></header>
-<section translate="no"><small>V505 · MERCATI 20</small><h2>Analisi tecnica</h2>
+<section translate="no"><small>V505 · MERCATI 23</small><h2>Analisi tecnica</h2>
 <label for="market16">Mercato</label> <select id="market16"><option value="US">USA · USD</option><option value="MI">Milano · EUR</option><option value="L">Londra · GBP / GBX</option><option value="PA">Parigi · EUR</option><option value="DE">Xetra · EUR</option></select>
 <p><label for="ticker16">Ticker</label><input id="ticker16" value="AAPL" maxlength="29" spellcheck="false" autocomplete="off"></p>
 <p>Fino a 500 sedute, esclusa oggi. Seleziona la borsa per provare un esempio. Azioni ordinarie e ADR USA (es. TM per Toyota). Verifica il singolo titolo in Mediolanum. Accesso dati secondo il piano. Chiave e ticker inviati a Twelve Data al tocco. La chiave viene rimossa dal campo.</p>
@@ -480,6 +480,62 @@ function oscillator22(box,node,data,c,rs,ms,ss,val){
   };
  };
 }
+function trend23(data){
+ let tr=0,pos=0,neg=0,sum=0,adx=null,plus=null,minus=null;
+ const atr=data.map(()=>null);
+ let k=0;
+ for(let i=0;i<data.length;i++){
+  const r=data[i],p=data[i-1];
+  if(![r.low,r.high,r.close].every(Number.isFinite)||!(r.low>0&&r.low<=r.close&&r.high>=r.close)){
+   k=i+1;tr=pos=neg=sum=0;adx=plus=minus=null;continue;
+  }
+  const j=i-k;
+  if(!j)continue;
+  const up=r.high-p.high,down=p.low-r.low,m=j<=14?1:13/14;
+  tr=m*tr+Math.max(r.high,p.close)-Math.min(r.low,p.close);
+  pos=m*pos+(up>0&&up>down?up:0);
+  neg=m*neg+(down>0&&down>up?down:0);
+  if(j<14)continue;
+  atr[i]=tr/14;
+  plus=tr?100*pos/tr:0;minus=tr?100*neg/tr:0;
+  const dx=pos+neg?100*Math.abs(pos-neg)/(pos+neg):0;
+  if(j<=27){sum+=dx;if(j===27)adx=sum/14}
+  else adx=(13*adx+dx)/14;
+ }
+ const levels=[],last=data.at(-1),v=atr.at(-1);
+ if(v!==null)for(const [key,d,color,label] of [['low',-1,'#007452','Supporto'],['high',1,'#b52e48','Resistenza']]){
+  const hits=[],tol=Math.min(last.close*.01,v*.5);
+  for(let i=Math.max(k,data.length-120)+2;i<data.length-2;i++){
+   const price=data[i][key];
+   if([-2,-1,1,2].every(j=>d*(price-data[i+j][key])>0))hits.push({i,price});
+  }
+  const candidates=[];
+  for(const anchor of hits){
+   const group=[];
+   for(const h of hits)if(Math.abs(h.price-anchor.price)<=tol&&(!group.length||h.i-group.at(-1).i>=5))group.push(h);
+   if(group.length<2)continue;
+   const value=group.reduce((a,h)=>a+h.price,0)/group.length;
+   if(d*(value-last.close)<=0||data.slice(group[0].i+1).some(r=>d*(r.close-value)>tol))continue;
+   candidates.push({value,color,label,count:group.length,first:group[0].i});
+  }
+  candidates.sort((a,b)=>d*(a.value-b.value)||b.count-a.count);
+  if(candidates.length)levels.push(candidates[0]);
+ }
+ return {levels,atr,adx,plus,minus};
+}
+function trail23(data,atr,start,mult){
+ const path=[];
+ let peak=0,stop=0;
+ for(let i=start;i<data.length;i++){
+  if(atr[i]===null)return null;
+  if(path.length&&data[i].close<=stop)return {path,hit:i};
+  peak=Math.max(peak,data[i].close);
+  stop=Math.max(stop,peak-mult*atr[i]);
+  if(stop<=0)return null;
+  path.push([i,stop]);
+ }
+ return {path,hit:null};
+}
 function render16(box,row,node,data,clearFn){
  const last=data.at(-1),{c,ma,rsi,mac,sig,rs,ms,ss}=indicators11(data),val=x=>x===null?'N/D':fmt(x);
  node(box,'p',data.length+' sedute · '+data[0].date+' → '+last.date+' · '+(data.source||'Fonte CSV non verificata'));
@@ -504,16 +560,42 @@ function render16(box,row,node,data,clearFn){
  node(guide,'summary','Criteri di riconoscimento');
  node(guide,'p','Ricerca sulle ultime 91 sedute, indipendente dallo zoom. Estremi locali con due sedute per lato, ultimo estremo entro 15 sedute. Movimento precedente di almeno 3% in valore assoluto tra la ventesima e la prima seduta prima della figura. Doppi massimi e minimi e testa e spalle anche rovesciato, con estremi esterni entro il 2%. Rettangoli e triangoli simmetrici, ascendenti o discendenti sono ipotesi di continuazione. Conferma alla chiusura oltre la linea viola tratteggiata nella direzione indicata. Un rientro annulla la conferma. Cerchi sugli estremi giornalieri, curva sulle chiusure. Bandiere e pennant richiedono un impulso di almeno 8% tra la decima e la prima seduta precedenti, poi un consolidamento entro 20 sedute tra gli estremi e un ritracciamento massimo del 60% dell’impulso fino al primo estremo. I cunei hanno bordi inclinati nello stesso verso e ampiezza ridotta di almeno il 25%. Si cerca una rottura opposta alla pendenza. Volume elevato oltre 1,5 volte la media precedente. Il volume è informativo e non determina la conferma. Soglie sperimentali.');
  pick.onchange=()=>draw();
+ const {levels,atr,adx,plus,minus}=trend23(data),av=atr.at(-1);
+ const tech=node(box,'div','');
+ tech.style.cssText='padding:12px;background:#edf5f2;border-radius:12px;margin:12px 0';
+ node(tech,'strong','Trend e volatilità · '+last.date);
+ node(tech,'p','ADX 14 · '+val(adx)+(adx===null?' (servono 28 sedute valide)':adx<20?' · debole':adx<25?' · intermedio':' · forte')+' · +DI '+val(plus)+' · −DI '+val(minus));
+ node(tech,'p','ATR 14 · '+val(av)+(av===null?' (servono 15 sedute valide)':' · '+val(100*av/last.close)+'% della chiusura'));
+ for(const label of ['Supporto','Resistenza']){
+  const l=levels.find(t=>t.label===label);
+  node(tech,'p',label+' · '+(l?val(l.value)+' · '+l.count+' tocchi':'non confermato')).style.color=l?.color||'#455959';
+ }
+ const levelBtn=node(tech,'button','Nascondi livelli');levelBtn.type='button';levelBtn.hidden=!levels.length;
+ let visible23=true;
+ levelBtn.onclick=()=>{visible23=!visible23;levelBtn.textContent=visible23?'Nascondi livelli':'Mostra livelli';draw()};
+ node(tech,'p','Stop ATR simulato · scegli la seduta di ingresso');
+ const entry=node(tech,'select',''),multiple=node(tech,'select','');
+ entry.setAttribute('aria-label','Ingresso simulato');multiple.setAttribute('aria-label','Multiplo ATR');
+ node(entry,'option','Disattivato').value='off';
+ for(let i=data.length-1;i>=0&&atr[i]!==null;i--)node(entry,'option',data[i].date).value=i;
+ for(const m of [2,2.5,3,4])node(multiple,'option',String(m).replace('.',',')+' × ATR').value=m;
+ multiple.value='3';entry.disabled=av===null;entry.onchange=multiple.onchange=()=>draw();
+ const stopText=node(tech,'p','');stopText.style.color='#924700';
+ const help23=node(tech,'details','');node(help23,'summary','Come leggere livelli e stop');
+ node(help23,'p','ADX e ATR di Wilder. ADX sotto 20 debole, da 25 forte. +DI sopra −DI indica prevalenza rialzista, viceversa ribassista. Livelli più vicini nelle ultime 120 sedute valide consecutive, con due estremi locali distanti almeno 5 sedute. Tolleranza dal punto di riferimento pari al minore tra mezzo ATR e 1% della chiusura. Si escludono livelli superati in chiusura oltre la tolleranza. La linea arancione parte dalla chiusura di ingresso. Stop long calcolato sul massimo delle chiusure da allora meno il multiplo ATR, senza mai abbassarlo. Ogni livello vale dalla seduta successiva. La simulazione termina alla prima chiusura pari o inferiore allo stop precedente. Nessun ordine o modifica alle regole di uscita.');
  const cv=node(box,'canvas','Grafico delle chiusure');cv.width=660;cv.height=560;cv.setAttribute('aria-label','Breakout, prezzi e volumi giornalieri con media delle 20 sedute precedenti');cv.style.width='100%';
  const detail=node(box,'p','');detail.style.fontVariantNumeric='tabular-nums';
  const paint22=oscillator22(box,node,data,c,rs,ms,ss,val);
  const colors=['#113c39','#1677b4','#ac5e00','#8c4ab6','#be3443'];
  function draw(){
  const f=fig.items[pick.value],from=Math.max(0,data.length-Number(period.value));
+ const active=entry.value!=='off',trail=active?trail23(data,atr,Number(entry.value),Number(multiple.value)):null;
+ const path23=trail?trail.path.filter(q=>q[0]>=from):[],shown23=visible23?levels:[];
+ stopText.textContent=!active?'Simulazione disattivata':!trail?'Stop non calcolabile':trail.hit===null?'Stop per la prossima seduta · '+val(trail.path.at(-1)[1]):'Stop raggiunto il '+data[trail.hit].date+' · soglia '+val(trail.path.at(-1)[1])+' · simulazione terminata';
  const points=f?f.pts.map(q=>[q.i,q.v]):[],extra=points.concat(f?.lines.flat()||[]).map(q=>q[1]);
  volReport.textContent=f?figureVolume(data,f):'';
  report.textContent=!fig.items.length?fig.note:!f?'Figure nascoste':(f.cont?'Continuazione':'Inversione')+(f.side>0?' rialzista':' ribassista')+' · '+(f.hit===null?'In formazione':'Confermata · rottura '+data[f.hit].date+' · rilevabile dal '+data[f.known].date)+' · Livello odierno '+val(f.level)+(f.pts[0].i<from?' · Amplia il periodo per vedere tutta la figura.':'');
- const ctx=cv.getContext('2d'),series=[c,...ma].map(a=>a.slice(-Number(period.value))),all=extra.concat(series.flat()).filter(x=>x!==null),lo=Math.min(...all,...(show?[ch.l,ch.floor]:[])),hi=Math.max(...all,...(show?[ch.h,ch.top]:[]));
+ const ctx=cv.getContext('2d'),series=[c,...ma].map(a=>a.slice(-Number(period.value))),all=extra.concat(series.flat(),shown23.map(l=>l.value),path23.map(q=>q[1])).filter(x=>x!==null),lo=Math.min(...all,...(show?[ch.l,ch.floor]:[])),hi=Math.max(...all,...(show?[ch.h,ch.top]:[]));
  ctx.fillStyle='#f4f6f2';ctx.fillRect(0,0,660,560);ctx.font='22px system-ui';ctx.fillStyle='#123937';ctx.fillText(val(hi),10,25);ctx.fillText(val(lo),10,357);
  series.forEach((a,j)=>{ctx.beginPath();ctx.strokeStyle=colors[j];ctx.lineWidth=j?3:5;
  a.forEach((v,i)=>{if(v===null)return;const x=10+640*i/Math.max(1,a.length-1),y=hi===lo?180:320-280*(v-lo)/(hi-lo);ctx.lineTo(x,y);ctx.lineTo(x+0.5,y)});ctx.stroke()});
@@ -548,6 +630,18 @@ function render16(box,row,node,data,clearFn){
  }
  if(ch.below){ctx.fillStyle='#b42239';ctx.beginPath();ctx.moveTo(x(60),y(last.close)-4);ctx.lineTo(x(60)-9,y(last.close)-20);ctx.lineTo(x(60)+9,y(last.close)-20);ctx.closePath();ctx.fill()}
  ctx.restore();
+ }
+ if(hi>lo){
+  const y23=v=>320-280*(v-lo)/(hi-lo);
+  ctx.save();ctx.lineWidth=3;ctx.setLineDash([5,6]);
+  for(const l of shown23){
+   ctx.strokeStyle=l.color;ctx.beginPath();ctx.moveTo(xAt(Math.max(0,l.first-start)),y23(l.value));ctx.lineTo(650,y23(l.value));ctx.stroke();
+  }
+  ctx.setLineDash([]);ctx.strokeStyle='#d06000';ctx.beginPath();
+  for(const [i,v] of path23){ctx.lineTo(xAt(i-start),y23(v));if(i<data.length-1)ctx.lineTo(xAt(i-start+1),y23(v))}
+  ctx.stroke();
+  if(path23.length){const [i,v]=path23.at(-1);ctx.beginPath();ctx.arc(xAt(i-start),y23(v),5,0,Math.PI*2);ctx.stroke()}
+  ctx.restore();
  }
  const events=bars.map((_,i)=>breakout19(data,start+i));
  const latest=events.at(-1),hits=events.map((b,i)=>b.hit?i:-1).filter(i=>i>=0);
