@@ -7,7 +7,7 @@
 <label for="market16">Mercato</label> <select id="market16"><option value="US">USA · USD</option><option value="MI">Milano · EUR</option><option value="L">Londra · GBP / GBX</option><option value="PA">Parigi · EUR</option><option value="DE">Xetra · EUR</option></select>
 <div id="fr24" hidden><label for="mode24">Ricerca Parigi</label> <select id="mode24"><option value="country">Francia · Paese</option><option value="mic">XPAR · Borsa</option></select><p>Dati di fine giornata · piano minimo indicato da Twelve Data: Grow. Accettiamo solo XPAR in EUR.</p></div><div class="verdict" style="margin:12px 0;padding:12px;background:#edf5f2;border-radius:12px"><label for="lookup27"><b>Cerca per nome, ISIN o ticker</b></label><input id="lookup27" type="search" maxlength="90" placeholder="L’Oréal o FR0000120321" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;font-size:16px"><p id="note27" role="status"></p><div id="hits27"></div><button type="button" id="online27">Cerca online sul mercato scelto</button><p>Elenco locale su tutte le borse. Solo al tocco inviamo la ricerca e il mercato a OpenFIGI. Azioni e ricevute di deposito.</p></div><p><label for="ticker16">Ticker</label><input id="ticker16" value="AAPL" maxlength="29" spellcheck="false" autocomplete="off"></p>
 <p>Fino a 5.000 sedute, esclusa oggi. Seleziona la borsa per provare un esempio. Azioni ordinarie e ADR USA (es. TM per Toyota). Verifica il singolo titolo in Mediolanum. Accesso dati secondo il piano. Chiave e ticker inviati a Twelve Data al tocco. La chiave viene rimossa dal campo.</p>
-<div id="eu25" class="verdict" hidden><b>Yahoo Finance · senza chiave</b><p>Invia solo il simbolo a Yahoo. Dati giornalieri, fino a 30 anni (massimo 10.000 sedute). Servizio non ufficiale, disponibilità variabile.</p>
+<div id="eu25" class="verdict" hidden><b>Yahoo Finance · senza chiave · controllo sedute</b><p>Invia solo il simbolo a Yahoo. Dati giornalieri, fino a 30 anni (massimo 10.000 sedute). Servizio non ufficiale, disponibilità variabile.</p>
 <button id="y25">Prova Yahoo Finance</button>
 <details id="manual25"><summary>Importazione manuale</summary><p><a id="link25" target="_blank" rel="noopener noreferrer">Apri dati Yahoo</a> · Copia tutto il testo della pagina e incollalo qui oppure seleziona il file scaricato.</p>
 <textarea id="paste25" style="width:95%" placeholder="Incolla JSON Yahoo"></textarea><input type="file" id="file25"><button id="load25">Importa e analizza</button></details><p role="status" id="msg25"></p></div>
@@ -220,32 +220,39 @@ $('quickTest').onclick=async()=>{
 function target25(){
  const code=$('market16').value, suffix='.'+code,raw=$('ticker16').value.trim().toUpperCase();
  const t=raw.endsWith(suffix)?raw.slice(0,-suffix.length):raw;
- if(code==='US'||!markets17[code]||!/^[A-Z][A-Z0-9-]{0,24}$/.test(t))return null;
- const symbol=t+suffix;
+ if(!markets17[code]||!/^[A-Z][A-Z0-9-]{0,24}$/.test(t))return null;
+ const symbol=code==='US'?t:t+suffix;
  return {code,symbol,url:'https://query1.finance.yahoo.com/v8/finance/chart/'+symbol+'?period1='+Math.floor(Date.now()/1000-30*365.25*86400)+'&period2='+Math.floor(Date.now()/1000)+'&interval=1d'}
 }
 function reset25(){
- const a=target25();$('eu25').hidden=$('market16').value==='US';
+ const a=target25();$('eu25').hidden=false;
  $('link25').removeAttribute('href');if(a)$('link25').href=a.url;
  $('paste25').value=$('file25').value=$('msg25').textContent='';
  $('results16').replaceChildren();quote16=null;$('quickMsg').textContent=''
 }
 $('market16').addEventListener('change',reset25);$('ticker16').addEventListener('input',reset25);reset25();
 function parse25(d,code,symbol){
- const r=d.chart.result[0],meta=r.meta,market=markets17[code],q=r.indicators.quote[0];
- if(meta.symbol!==symbol||meta.instrumentType!=='EQUITY'||meta.dataGranularity!=='1d'||meta.exchangeTimezoneName!==market[4]||!market[3].split(' ').includes(meta.currency)||!Array.isArray(r.timestamp)||r.timestamp.length>10000)throw Error();
+ const r=d?.chart?.result?.[0],meta=r?.meta,market=markets17[code],q=r?.indicators?.quote?.[0];
+ if(!meta||!q)throw Error('Formato Yahoo non riconosciuto.');
+ if(meta.symbol!==symbol)throw Error('Il file contiene '+String(meta.symbol).slice(0,30)+'. Atteso '+symbol+'.');
+ if(meta.exchangeTimezoneName!==market[4]||!market[3].split(' ').includes(meta.currency))throw Error('Verifica mercato e valuta per '+symbol+'.');
+ if(meta.symbol!==symbol||meta.instrumentType!=='EQUITY'||meta.dataGranularity!=='1d'||meta.exchangeTimezoneName!==market[4]||!market[3].split(' ').includes(meta.currency)||!Array.isArray(r.timestamp)||r.timestamp.length>10000)throw Error('Servono dati azionari giornalieri, massimo 10.000 sedute.');
+ if(!['close','high','low','volume'].every(k=>Array.isArray(q[k])&&q[k].length===r.timestamp.length))throw Error('Serie di prezzi e volumi incomplete o disallineate.');
  const date=new Intl.DateTimeFormat('sv-SE',{timeZone:market[4]}),today=date.format(Date.now());
- const lines=[];
+ const lines=[],excluded=[];let current=0;
  r.timestamp.forEach((v,i)=>{
  if(!Number.isInteger(v))throw Error();
- const day=date.format(v*1000);if(day===today)return;
+ const day=date.format(v*1000);if(day===today){current++;return}
  const c=q.close[i],h=q.high[i],l=q.low[i],vol=q.volume[i];
- if(day>today||![c,h,l].every(n=>Number.isFinite(n)&&n>0)||l>c||h<c||!Number.isSafeInteger(vol)||vol<0)throw Error();
+ if(day>today)throw Error('Data futura nella serie.');
+ if(![c,h,l].every(n=>Number.isFinite(n)&&n>0)||l>c||h<c||!Number.isSafeInteger(vol)||vol<0){excluded.push(day);return}
  lines.push([day,c,vol,h,l].join(','))
  });
+ const report=lines.length+' sedute valide · '+excluded.length+' scartate'+(excluded.length?' ('+excluded.slice(0,5).join(', ')+(excluded.length>5?'…':'')+')':'')+(current?' · seduta odierna esclusa':'');
+ if(lines.length<20)throw Error(report+'. Servono almeno 20 sedute valide.');
  const rows=readDaily(['Date,Close,Volume,High,Low',...lines].join('\n'),symbol+'.csv',symbol);
  if(rows.length<20)throw Error();
- rows.unit=meta.currency;rows.source='Yahoo Finance · '+symbol+' · '+rows.unit;return rows
+ rows.report=report;rows.unit=meta.currency;rows.source='Yahoo Finance · '+symbol+' · '+rows.unit;return rows
 }
 async function run25(auto){
  const a=target25(),m=$('msg25'),box25=$('results16');
@@ -261,7 +268,7 @@ async function run25(auto){
  else{const file=$('file25').files[0];if(file&&file.size>2000000)throw Error();txt=file?await file.text():$('paste25').value}
  if(txt.length>2000000)throw Error();
  const rows=parse25(JSON.parse(txt),code,symbol);
- m.textContent='Yahoo Finance · '+symbol+' · '+rows.length+' sedute · ultima '+rows.at(-1).date;
+ m.textContent='Yahoo Finance · '+symbol+' · '+rows.report+' · ultima '+rows.at(-1).date;
  quote16={symbol,mi,rows};
  const box=$('results16');box.replaceChildren();
  function node(p,t,v){const n=document.createElement(t);n.textContent=v;p.append(n);return n}
@@ -269,7 +276,7 @@ async function run25(auto){
  node(box,'h2',symbol+' · '+markets17[code][0]+' · '+rows.unit);
  render16(box,row,node,rows,()=>{quote16=null;box.replaceChildren();m.textContent=''});
  if(match16(ultimo,quote16)){history11=rows;integra()}
- }catch(e){quote16=null;box25.replaceChildren();$('manual25').open=true;m.textContent=auto?'Download diretto non riuscito per '+symbol+'. Prova “Apri dati Yahoo” e importa il risultato.':'Controlla il JSON di '+symbol+', la valuta e le sedute complete (almeno 20).'}
+ }catch(e){quote16=null;box25.replaceChildren();$('manual25').open=true;m.textContent=e instanceof SyntaxError?'JSON non leggibile. Scarica di nuovo i dati.':e.constructor===Error&&e.message?e.message:auto?'Download diretto non riuscito per '+symbol+'. Prova “Apri dati Yahoo” e importa il risultato.':'Controlla il JSON di '+symbol+', la valuta e le sedute complete (almeno 20).'}
  finally{clearTimeout(timer);controls.forEach(n=>n.disabled=false)}
 }
 $('y25').onclick=()=>run25(true);$('load25').onclick=()=>run25(false);
