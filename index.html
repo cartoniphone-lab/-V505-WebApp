@@ -1,9 +1,10 @@
-<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none';form-action 'none'"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="V505"><title>V505 · Flussi di cassa</title>
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none';form-action 'none'"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="V505"><title>V505 · Copertura e bilanci</title>
 <style>
 *{box-sizing:border-box}body{max-width:760px;margin:auto;padding:24px 18px 50px;background:#f4f6f2;color:#123937;font:16px/1.45 system-ui}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:800;letter-spacing:2px;border-bottom:1px solid #d5ded9;padding-bottom:16px}small{font-size:12px;letter-spacing:.5px;font-weight:600}header small{background:#e2ebe4;padding:6px 10px;border-radius:20px}h1{font-size:30px;letter-spacing:-1px;margin:26px 0 12px}h2{font-size:19px}article{padding:22px;border-radius:20px;background:#103e3e;color:white}strong{font-size:36px;letter-spacing:-1px}p,summary{font-size:14px}article p{color:#c8e8db;margin:4px 0 15px}button,input,select,.btn{font:inherit;border:1px solid #becfc7;border-radius:10px;padding:10px;color:inherit;background:white;max-width:100%;min-width:0}button,.btn,summary,select{cursor:pointer}select{width:100%;margin-bottom:14px}button,.btn{font-size:14px;font-weight:600}button{background:#116456;color:white;border:0}section,details{background:white;border-radius:16px;padding:16px;margin-top:14px}section h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{width:100%;margin:4px 0 12px}label{font-size:14px}a{color:#14685d}i{display:block;height:9px;border-radius:9px;background:#60d4ae;margin:5px 0 10px}#chart{font-size:13px;font-variant-numeric:tabular-nums}#msg{color:#993700}code{overflow-wrap:anywhere}summary{font-weight:700}
 </style>
 <header>V505 <small>ANALISI LOCALE</small></header>
-<h1>Bilanci V505</h1><section><small>WALMART · V26 · MILIONI USD</small><p id="origine">Archivio storico incorporato</p><select id="anno" aria-label="Anno Walmart"></select><div id="bil"></div><label class="btn">Apri CSV Walmart V26<input type="file" hidden id="wfile" accept=".csv,text/csv"></label><p role="status" id="esito"></p></section><h1>Flussi di cassa</h1>
+<h1>Copertura del motore</h1><article><small>ARCHIVIO V378 · SELEZIONE PARZIALE</small><div id="tot"></div><div id="zone"></div><p>Righe per area geografica. Dati storici, senza quotazioni in tempo reale.</p></article>
+<section><details><summary>Consulta un archivio privato sul dispositivo</summary><p>Seleziona snapshot.json V378. La ricerca usa solo le righe dello screening. Il file resta in questa scheda. Chiudila per terminare.</p><label class="btn">Apri JSON<input id="snap" hidden type="file" accept=".json,application/json"></label><p id="avviso" role="status"></p><input hidden id="cerca" placeholder="Cerca ticker" aria-label="Cerca ticker"><div id="ris"></div></details></section><h1>Bilanci V505</h1><section><small>WALMART · V26 · MILIONI USD</small><p id="origine">Archivio storico incorporato</p><select id="anno" aria-label="Anno Walmart"></select><div id="bil"></div><label class="btn">Apri CSV Walmart V26<input type="file" hidden id="wfile" accept=".csv,text/csv"></label><p role="status" id="esito"></p></section><h1>Flussi di cassa</h1>
 <select id="pick" aria-label="Società e periodo"></select>
 <article aria-live="polite"><small>FREE CASH FLOW · MLN USD</small><br><strong id="fcf"></strong><p id="change"></p><div id="chart"></div></article>
 <p id="source"></p>
@@ -14,7 +15,7 @@
 <section><h2>Analizza altri bilanci</h2><p>Apri un CSV sul dispositivo. I dati restano nella scheda e si cancellano alla chiusura. Importa solo dati annuali omogenei in milioni di USD.</p>
 <div class="line"><label class="btn">Apri CSV<input hidden type="file" id="file" accept=".csv,text/csv"></label><button id="download">Scarica esempio</button></div>
 <p id="status" role="status"></p><details><summary>Formato del CSV</summary><code>ticker,anno,cfo,capex<br>MSFT,2025,136162,64551</code><p>Un record per anno e ticker. Decimali con punto, nessun campo vuoto. L'importazione sostituisce la tabella in memoria.</p></details></section>
-<p>V505 · Prova web 02 · Dati storici o inseriti manualmente. Nessuna quotazione in tempo reale, connessione al motore privato o esecuzione di ordini.</p>
+<p>V505 · Prova web 03 · Dati storici o inseriti manualmente. Nessuna quotazione in tempo reale, connessione al motore privato o esecuzione di ordini.</p>
 <script>
 const $=id=>document.getElementById(id),raw='ticker,anno,cfo,capex\nMSFT,2025,136162,64551\nMSFT,2024,118548,44477\nMSFT,2023,87582,28107',fmt=n=>n.toLocaleString('it-IT',{maximumFractionDigits:4}),num=s=>{if(!/^-?\d+(\.\d+)?$/.test(s.trim())||Math.abs(+s)>1e12)throw Error();return +s};
 let data,official;
@@ -51,4 +52,19 @@ $('bil').append(ok?'Quadratura corretta · ':'Da verificare · ',link,document.c
 $('anno').onchange()}
 bilanci(storico);
 $('wfile').onchange=async e=>{try{let f=e.target.files[0];if(!f||f.size>150000)throw Error();bilanci(await f.text());$('origine').textContent='CSV locale · Fonte non verificata';$('esito').textContent='Importazione completata'}catch{$('esito').textContent='CSV incompatibile. Restano visibili i dati precedenti.'}e.target.value=''};
+const aree={"USA":58,"EUROPA":218,"ASIA":215};
+$('tot').append(Object.assign(document.createElement('strong'),{textContent:String(Object.values(aree).reduce((a,b)=>a+b))}),' righe');
+for(const [zona,n] of Object.entries(aree)){
+let p=document.createElement('p'),bar=document.createElement('i');p.textContent=zona+' · '+n;bar.style.width=100*n/Math.max(...Object.values(aree),1)+'%';$('zone').append(p,bar)}
+function leggi(d){
+if(d.version!=='V378'||d.orders_enabled!==false||!Array.isArray(d.rows)||!d.rows.length||d.rows.length>20000)throw Error();
+return d.rows.map(({ticker,region,data_quality,fcf_yield})=>{
+if(typeof ticker!=='string'||!ticker.trim()||ticker.length>32||!Object.hasOwn(aree,region)||typeof data_quality!=='string'||data_quality.length>60||!(fcf_yield===null||Number.isFinite(fcf_yield*100)&&typeof fcf_yield==='number'))throw Error();
+return {ticker,region,data_quality,fcf_yield}})}
+let elenco=[];
+$('cerca').oninput=()=>{let q=$('cerca').value.trim().toUpperCase(),v=elenco.filter(x=>x.ticker.toUpperCase().includes(q));
+$('ris').replaceChildren();$('avviso').textContent=v.length+' risultati storici · Visibili fino a 20';
+for(let x of v.slice(0,20)){let p=document.createElement('p');p.textContent=[x.ticker,x.region,x.data_quality,'FCF yield '+(x.fcf_yield===null?'n.d.':fmt(100*x.fcf_yield)+'%')].join(' · ');$('ris').append(p)}};
+$('snap').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';e.target.disabled=true;elenco=[];$('ris').replaceChildren();$('cerca').hidden=true;$('cerca').value='';
+try{if(f.size>8000000)throw Error();elenco=leggi(JSON.parse(await f.text()));$('cerca').hidden=false;$('cerca').oninput()}catch{$('avviso').textContent='Archivio incompatibile o superiore a 8 MB.'}finally{e.target.disabled=false}};
 </script></html>
