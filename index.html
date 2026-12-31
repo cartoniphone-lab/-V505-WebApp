@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{max-width:760px;margin:auto;padding:24px 18px 50px;background:#f4f6f2;color:#123937;font:16px/1.45 system-ui}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:800;letter-spacing:2px;border-bottom:1px solid #d5ded9;padding-bottom:16px}small{font-size:12px;letter-spacing:.5px;font-weight:600}header small{background:#e2ebe4;padding:6px 10px;border-radius:20px}h1{font-size:30px;letter-spacing:-1px;margin:26px 0 12px}h2{font-size:19px}article{padding:22px;border-radius:20px;background:#103e3e;color:white}strong{font-size:36px;letter-spacing:-1px}p,summary{font-size:14px}article p{color:#c8e8db;margin:4px 0 15px}button,input,select,.btn{font:inherit;border:1px solid #becfc7;border-radius:10px;padding:10px;color:inherit;background:white;max-width:100%;min-width:0}button,.btn,summary,select{cursor:pointer}select{width:100%;margin-bottom:14px}button,.btn{font-size:14px;font-weight:600}button{background:#116456;color:white;border:0}section,details{background:white;border-radius:16px;padding:16px;margin-top:14px}section h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{width:100%;margin:4px 0 12px}label{font-size:14px}a{color:#14685d}i{display:block;height:9px;border-radius:9px;background:#60d4ae;margin:5px 0 10px}#chart{font-size:13px;font-variant-numeric:tabular-nums}#msg{color:#993700}code{overflow-wrap:anywhere}summary{font-weight:700}
 .pick{position:relative;display:block;text-align:center;overflow:hidden;margin:12px 0}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#joint{overflow-wrap:anywhere}#joint article{padding:16px;margin:14px 0}#joint h2{margin:6px 0 10px}#joint h3,#pout h3{font-size:16px;margin:20px 0 6px}.metric9{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe9e3;padding:9px 0;font-size:14px}.metric9 b{text-align:right}.note9{background:#fff3d8;color:#704609;padding:12px;border-radius:10px}#pout details{margin:0;padding:10px 0;border-radius:0;border-bottom:1px solid #dfe9e3}#pout summary{font-weight:500}#joint .verdict{margin:12px 0;padding:14px;background:#f2f6f3;border-radius:12px;border-left:4px solid #46716a}#joint .verdict b{display:block;font-size:18px;margin:3px 0}#joint .verdict p{margin:4px 0}#joint .watch{background:#fff5da;border-color:#bf8217}.decision33{margin:14px 0;padding:14px;border-radius:14px;background:#edf5f2;border-left:4px solid #296358;overflow-wrap:anywhere}.decision33[data-state="VENDERE"]{background:#fff0eb;border-color:#a53120}.decision33[data-state="OSSERVARE"]{background:#fff6e2;border-color:#a27019}.decision33 h3{margin:7px 0;font-size:21px}.decision33 p,.decision33 li{font-size:15px;line-height:1.42}.decision33 ul{padding-left:19px;margin:6px 0 14px}.decision33 label{display:block;margin:12px 0}.decision33 select{width:100%;margin-top:5px}</style>
 <header>V505 <small>ANALISI LOCALE</small></header>
-<section translate="no"><small>V505 · MERCATI 33</small><h2>Analisi titoli</h2><p>Segnale tecnico giornaliero · Acquistare, vendere o osservare</p><a href="#fond33">Vai all’analisi fondamentale ↓</a>
+<section translate="no"><small>V505 · MERCATI 34</small><h2>Analisi titoli</h2><p>Segnale tecnico giornaliero · Acquistare, vendere o osservare</p><a href="#fond33">Vai all’analisi fondamentale ↓</a>
 <label for="market16">Mercato</label> <select id="market16"><option value="US">USA · USD</option><option value="MI">Milano · EUR</option><option value="L">Londra · GBP / GBX</option><option value="PA">Parigi · EUR</option><option value="DE">Xetra · EUR</option><option value="F">Francoforte · EUR</option><option value="MC">Madrid · EUR</option></select>
 <div class="verdict" style="margin:12px 0;padding:12px;background:#edf5f2;border-radius:12px"><label for="lookup27"><b>Cerca per nome, ISIN o ticker</b></label><input id="lookup27" type="search" maxlength="90" placeholder="L’Oréal o FR0000120321" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;font-size:16px"><p id="note27" role="status"></p><div id="hits27"></div><button type="button" id="online27">Cerca online sul mercato scelto</button><p>Puoi usare anche ticker assenti dall’elenco. Per nome o ISIN prova la ricerca online. Solo al tocco inviamo la ricerca e il mercato a OpenFIGI. Azioni e ricevute di deposito.</p></div><p><label for="ticker16">Ticker libero · suffisso automatico</label><input id="ticker16" placeholder="Simbolo di borsa" maxlength="29" spellcheck="false" autocomplete="off"></p>
 <p>Fino a 5.000 sedute, esclusa oggi. Seleziona la borsa per provare un esempio. Azioni ordinarie e ADR USA (es. TM per Toyota). Verifica il singolo titolo in Mediolanum. Accesso dati secondo il piano. Chiave e ticker inviati a Twelve Data al tocco. La chiave viene rimossa dal campo.</p>
@@ -674,12 +674,91 @@ function trail23(data,atr,start,mult){
  }
  return {path,hit:null};
 }
+function wilder34(rows){
+ let atr=0,pos=0,neg=0,adx=0,plus=0,minus=0,obv=0;
+ for(let i=1;i<rows.length;i++){
+ const a=rows[i-1],b=rows[i],u=b.high-a.high,d=a.low-b.low;
+ const tr=Math.max(b.high-b.low,Math.abs(b.high-a.close),Math.abs(b.low-a.close));
+ const avg=(x,v)=>i<=14?x+v/14:(13*x+v)/14;
+ atr=avg(atr,tr);pos=avg(pos,u>d&&u>0?u:0);neg=avg(neg,d>u&&d>0?d:0);
+ if(i>=rows.length-20)obv+=Math.sign(b.close-a.close)*b.volume;
+ if(i<14)continue;
+ plus=atr?100*pos/atr:0;minus=atr?100*neg/atr:0;
+ const dx=plus+minus?100*Math.abs(plus-minus)/(plus+minus):0;
+ adx=i<=27?adx+dx/14:(13*adx+dx)/14
+ }
+ return {adx,atr,plus,minus,obv}
+}
+function weighted34(rows,ind,ch,br,loss){
+ const sample=rows.slice(-250);
+ if(rows.length<200||sample.some(r=>!(r.low>0&&r.high>=r.close&&r.close>=r.low&&Number.isFinite(r.volume)&&r.volume>=0)))return null;
+ const {ma,c,rs,ms,rsi,mac,sig}=ind;
+ if(![rsi,mac,sig,rs.at(-2),ms.at(-2)].every(Number.isFinite))return null;
+ const {adx,atr,plus,minus,obv}=wilder34(sample);
+ const {low,high,ratio}=levels16(rows);
+ if(!Number.isFinite(ratio)||!atr)return null;
+ const p=c.at(-1),[m20,m50,m100,m200]=ma.map(v=>v.at(-1)),sign=Math.sign;
+ const f=v=>v.toLocaleString('it-IT',{maximumFractionDigits:2});
+ let cross=0;
+ for(let i=1;i<=20&&ma[3].at(-i-1)!=null;i++){
+ const now=ma[1].at(-i)-ma[3].at(-i),before=ma[1].at(-i-1)-ma[3].at(-i-1);
+ if(now*before<=0&&now!==0){cross=sign(now);break}
+ }
+ const weeks=new Map();
+ for(const r of sample){
+ const dt=new Date(r.date);dt.setUTCDate(dt.getUTCDate()-(dt.getUTCDay()+6)%7);
+ weeks.set(+dt,r.close)
+ }
+ const wc=[...weeks.values()].slice(0,-1);
+ if(wc.length<20)return null;
+ const mean=n=>wc.slice(-n).reduce((a,b)=>a+b,0)/n;
+ const weekly=wc.at(-1)>mean(10)&&mean(10)>mean(20)?1:wc.at(-1)<mean(10)&&mean(10)<mean(20)?-1:0;
+ const divs=divergences22(c,rs,ms),figs=figures21(sample).items.filter(t=>t.hit!==null&&t.known>=sample.length-10);
+ const vote=a=>sign(a.reduce((s,n)=>s+n,0));
+ const prev=sample.slice(-61,-1),ceiling=Math.max(...prev.map(r=>r.high)),floor=Math.min(...prev.map(r=>r.low));
+ const target=p>ceiling?ceiling+(ceiling-floor):ceiling,rr=Math.max(0,target-p)/(.10*p);
+ const pull= [m50,m200].map(m=>rows.at(-1).low<=m&&p>m&&c.at(-2)>m?1:rows.at(-1).high>=m&&p<m&&c.at(-2)<m?-1:0);
+ const groups=[];
+ function group(name,parts){
+ const weight=parts.reduce((s,[w])=>s+w,0),points=parts.reduce((s,[w,d])=>s+w*(1+d)/2,0);
+ groups.push({name,parts,weight,points})
+ }
+ group('Trend e medie',[
+ [8,sign(p-m50)/2+sign(m50-m200)/2,'Prezzo, MA50 e MA200'],
+ [4,(sign(p-m20)+sign(m20-m100))/2,'Prezzo, MA20 e MA100'],
+ [3,cross,'Golden / Death cross · ultime 20 sedute disponibili'],
+ [4,adx>=25?sign(plus-minus):0,'ADX14 '+f(adx)+' · +DI '+f(plus)+' / −DI '+f(minus)],
+ [6,weekly,'Ultima settimana precedente · chiusura e medie 10/20']]);
+ group('Momentum',[
+ [7,(sign(rsi-50)+sign(rsi-rs.at(-2)))/2,'RSI14 '+f(rsi)+' e variazione'],
+ [8,(sign(mac-sig)+sign(mac-ms.at(-2)))/2,'MACD rispetto al segnale e variazione'],
+ [5,vote(divs.map(t=>t.d)),'Divergenze RSI / MACD · '+divs.length]]);
+ group('Volumi e accumulazione',[
+ [10,ratio>=1.5?sign(p-c.at(-2)):ratio>1?sign(p-c.at(-2))*.5:0,'Volume '+f(ratio)+'× su 20 sedute e direzione del prezzo'],
+ [10,sign(obv),'Variazione OBV a 20 sedute · '+f(obv)]]);
+ group('Canali e livelli',[
+ [7,ch.below?-1:ch.above?1:ch.trend==='rialzista'?1:ch.trend==='ribassista'?-1:0,'Canale '+(ch.trend||'non confermato')],
+ [5,br.hit?1:loss?-1:0,'Rottura con volume · 20 sedute'],
+ [3,vote(pull),'Pullback su MA50 / MA200']]);
+ group('Figure grafiche',[ [10,vote(figs.map(t=>t.side)),'Conferme recenti · '+(figs.map(t=>t.name).join(', ')||'nessuna')] ]);
+ group('Volatilità e rischio',[
+ [3,atr/p>.05?-1:0,'ATR14 '+f(atr)+' · penalità oltre il 5% del prezzo'],
+ [3,p>high?1:p<low?-1:0,'Bollinger 20 · uscita dalle bande'],
+ [4,rr>=2?1:rr<1?-1:0,'Rendimento/rischio teorico long '+f(rr)+' · obiettivo '+f(target)+' · stop '+f(.9*p)]]);
+ return {groups,weekly,rr,score:groups.reduce((s,g)=>s+g.points,0)}
+}
+function decision34(w,broken,blocked,bull,bear){
+ if(broken)return 'VENDERE';
+ if(blocked||!w)return 'OSSERVARE';
+ if(bear&&w.score<=30)return 'VENDERE';
+ return bull&&w.score>=70&&w.weekly===1&&w.rr>=2?'ACQUISTARE':'OSSERVARE'
+}
 function signal33(rows){
  const last=rows.at(-1),buy=[],sell=[],missing=[];
  if(rows.length<200)missing.push('Servono 200 sedute per la MA200. Amplia lo storico a 1 anno o più.');
  const age=Date.now()-Date.parse(last.date);
  if(!Number.isFinite(age)||age<0||age>7*86400000)missing.push('Chiusura futura o precedente di oltre 7 giorni. Aggiorna i dati.');
- const {ma,rsi,mac,sig,ms,rs}=indicators11(rows),p=last.close,a=ma[1].at(-1),b=ma[3].at(-1);
+ const ind=indicators11(rows),{ma,rsi,mac,sig,ms,rs}=ind,p=last.close,a=ma[1].at(-1),b=ma[3].at(-1);
  const prev=rows.slice(-21,-1),valid=prev.length===20&&prev.every(r=>r.low>0&&r.low<=r.close&&r.high>=r.close&&Number.isFinite(r.volume)&&r.volume>=0)&&Number.isFinite(last.volume)&&last.volume>=0;
  const {ratio,support}=levels16(rows),ch=channel20(rows),br=breakout19(rows,rows.length-1);
  if(!valid||!Number.isFinite(ratio))missing.push('Massimi, minimi o volumi insufficienti per confermare la rottura.');
@@ -698,17 +777,35 @@ function signal33(rows){
  falling?'RSI sotto 50 e MACD sotto il segnale.':'RSI e MACD non confermano insieme il ribasso.',
  loss?'Perso il minimo delle 20 chiusure precedenti con volume almeno 1,5×.':'Manca la perdita del supporto a 20 chiusure con volume almeno 1,5×.');
  if(rows.length<200){buy[0]='Trend sulle medie a 50 e 200 sedute non valutabile.';sell[1]=buy[0]}
- const state=missing.length?'OSSERVARE':broken||down&&falling&&loss?'VENDERE':up&&rising&&br.hit?'ACQUISTARE':'OSSERVARE';
- return {state,buy,sell,missing,why:missing.length?missing.join(' '):broken?'Rotto il limite inferiore del canale rialzista.':state==='ACQUISTARE'?'Trend, momentum e breakout con volumi concordano.':state==='VENDERE'?'Trend ribassista e perdita del supporto confermati da momentum e volumi.':'Nessuna delle due condizioni complete è soddisfatta.'}
+ const w=weighted34(rows,ind,ch,br,loss);
+ if(!w&&!missing.length)missing.push('Storico incompleto per gli indicatori ponderati. Verifica prezzi e volumi.');
+ const exit=broken&&age>=0&&age<=7*86400000;
+ const state=decision34(w,exit,missing.length,up&&rising&&br.hit,down&&falling&&loss);
+ if(w){
+ buy.push('Punteggio ≥ 70 '+(w.score>=70?'raggiunto':'non raggiunto')+' · conferma settimanale '+(w.weekly===1?'presente':'assente')+' · rendimento/rischio teorico ≥ 2 '+(w.rr>=2?'sì':'no')+'.');
+ sell.push('Soglia ribassista ≤ 30 '+(w.score<=30?'raggiunta':'non raggiunta')+'. Il canale rialzista ha priorità.');
+ }
+ return {state,buy,sell,missing,w,why:exit?'Rotto il limite inferiore del canale rialzista. Uscita tattica prioritaria. '+missing.join(' '):missing.length?missing.join(' '):state==='ACQUISTARE'?'Punteggio, trend, momentum, volumi, conferma settimanale e rischio concordano.':state==='VENDERE'?'Punteggio ribassista e perdita del supporto confermata.':'Le condizioni per acquistare o vendere non sono tutte soddisfatte.'}
 }
 function panel33(parent,node,rows){
  const x=signal33(rows),box=node(parent,'div','');box.className='decision33';box.dataset.state=x.state;
  node(box,'small','SEGNALE TECNICO · GIORNALIERO · '+rows.at(-1).date);
  node(box,'h3',x.state);node(box,'p',x.why);
+ const fmt34=v=>v.toLocaleString('it-IT',{maximumFractionDigits:3});
+ node(box,'strong','Punteggio tecnico · '+(x.w?fmt34(x.w.score)+'/100':'N/D'));
+ node(box,'p','50 = neutro. Pesi sperimentali, senza backtest. Il punteggio non è una probabilità.');
+ if(x.w){
+ for(const g of x.w.groups){
+ const det=node(box,'details','');det.style.margin='9px 0';
+ node(det,'summary',g.name+' · '+fmt34(g.points)+'/'+g.weight);
+ for(const [weight,d,label] of g.parts)node(det,'p',label+' · '+fmt34(weight*(1+d)/2)+' su '+weight)
+ }
+ node(box,'p','Tocca una voce per i dettagli. Un segnale neutro vale metà del peso. Settimana in corso esclusa. Obiettivo ipotetico al massimo delle 60 sedute precedenti, più l’ampiezza del range se superato. Stop iniziale −10% dalla chiusura, costi esclusi.');
+ }
  for(const [title,items] of [['Motivi per acquistare',x.buy],['Motivi per vendere',x.sell]]){
  node(box,'strong',title);const ul=node(box,'ul','');for(const line of items)node(ul,'li',line)
  }
- node(box,'p','Regole preliminari sul prezzo. Acquisto solo con tutte le conferme. Vendita per rottura del canale rialzista oppure con trend, momentum e perdita del supporto concordi. Verifica rischio e rendimento prima di entrare. Per il Buy & Hold un ribasso tecnico richiede un riesame dei fondamentali.');
+ node(box,'p','Regole preliminari sul prezzo. Acquisto solo con tutte le conferme. Vendita per rottura del canale rialzista oppure con punteggio ≤ 30, trend, momentum e perdita del supporto concordi. Verifica rischio e rendimento prima di entrare. Per il Buy & Hold un ribasso tecnico richiede un riesame dei fondamentali.');
 }
 const answers33=new WeakMap();
 function choose33(v,excluded,blocked){
