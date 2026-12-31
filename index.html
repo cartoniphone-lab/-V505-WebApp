@@ -3,11 +3,11 @@
 *{box-sizing:border-box}body{max-width:760px;margin:auto;padding:24px 18px 50px;background:#f4f6f2;color:#123937;font:16px/1.45 system-ui}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:800;letter-spacing:2px;border-bottom:1px solid #d5ded9;padding-bottom:16px}small{font-size:12px;letter-spacing:.5px;font-weight:600}header small{background:#e2ebe4;padding:6px 10px;border-radius:20px}h1{font-size:30px;letter-spacing:-1px;margin:26px 0 12px}h2{font-size:19px}article{padding:22px;border-radius:20px;background:#103e3e;color:white}strong{font-size:36px;letter-spacing:-1px}p,summary{font-size:14px}article p{color:#c8e8db;margin:4px 0 15px}button,input,select,.btn{font:inherit;border:1px solid #becfc7;border-radius:10px;padding:10px;color:inherit;background:white;max-width:100%;min-width:0}button,.btn,summary,select{cursor:pointer}select{width:100%;margin-bottom:14px}button,.btn{font-size:14px;font-weight:600}button{background:#116456;color:white;border:0}section,details{background:white;border-radius:16px;padding:16px;margin-top:14px}section h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{width:100%;margin:4px 0 12px}label{font-size:14px}a{color:#14685d}i{display:block;height:9px;border-radius:9px;background:#60d4ae;margin:5px 0 10px}#chart{font-size:13px;font-variant-numeric:tabular-nums}#msg{color:#993700}code{overflow-wrap:anywhere}summary{font-weight:700}
 .pick{position:relative;display:block;text-align:center;overflow:hidden;margin:12px 0}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#joint{overflow-wrap:anywhere}#joint article{padding:16px;margin:14px 0}#joint h2{margin:6px 0 10px}#joint h3,#pout h3{font-size:16px;margin:20px 0 6px}.metric9{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe9e3;padding:9px 0;font-size:14px}.metric9 b{text-align:right}.note9{background:#fff3d8;color:#704609;padding:12px;border-radius:10px}#pout details{margin:0;padding:10px 0;border-radius:0;border-bottom:1px solid #dfe9e3}#pout summary{font-weight:500}#joint .verdict{margin:12px 0;padding:14px;background:#f2f6f3;border-radius:12px;border-left:4px solid #46716a}#joint .verdict b{display:block;font-size:18px;margin:3px 0}#joint .verdict p{margin:4px 0}#joint .watch{background:#fff5da;border-color:#bf8217}</style>
 <header>V505 <small>ANALISI LOCALE</small></header>
-<section translate="no"><small>V505 · MERCATI 25</small><h2>Analisi tecnica</h2>
+<section translate="no"><small>V505 · MERCATI 26</small><h2>Analisi tecnica</h2>
 <label for="market16">Mercato</label> <select id="market16"><option value="US">USA · USD</option><option value="MI">Milano · EUR</option><option value="L">Londra · GBP / GBX</option><option value="PA">Parigi · EUR</option><option value="DE">Xetra · EUR</option></select>
 <div id="fr24" hidden><label for="mode24">Ricerca Parigi</label> <select id="mode24"><option value="country">Francia · Paese</option><option value="mic">XPAR · Borsa</option></select><p>Dati di fine giornata · piano minimo indicato da Twelve Data: Grow. Accettiamo solo XPAR in EUR.</p></div><p><label for="ticker16">Ticker</label><input id="ticker16" value="AAPL" maxlength="29" spellcheck="false" autocomplete="off"></p>
-<p>Fino a 500 sedute, esclusa oggi. Seleziona la borsa per provare un esempio. Azioni ordinarie e ADR USA (es. TM per Toyota). Verifica il singolo titolo in Mediolanum. Accesso dati secondo il piano. Chiave e ticker inviati a Twelve Data al tocco. La chiave viene rimossa dal campo.</p>
-<div id="eu25" class="verdict" hidden><b>Yahoo Finance · senza chiave</b><p>Invia solo il simbolo a Yahoo. Dati giornalieri, fino a 500 sedute concluse. Servizio non ufficiale, disponibilità variabile.</p>
+<p>Fino a 5.000 sedute, esclusa oggi. Seleziona la borsa per provare un esempio. Azioni ordinarie e ADR USA (es. TM per Toyota). Verifica il singolo titolo in Mediolanum. Accesso dati secondo il piano. Chiave e ticker inviati a Twelve Data al tocco. La chiave viene rimossa dal campo.</p>
+<div id="eu25" class="verdict" hidden><b>Yahoo Finance · senza chiave</b><p>Invia solo il simbolo a Yahoo. Dati giornalieri, fino a 30 anni (massimo 10.000 sedute). Servizio non ufficiale, disponibilità variabile.</p>
 <button id="y25">Prova Yahoo Finance</button>
 <details id="manual25"><summary>Importazione manuale</summary><p><a id="link25" target="_blank" rel="noopener noreferrer">Apri dati Yahoo</a> · Copia tutto il testo della pagina e incollalo qui oppure seleziona il file scaricato.</p>
 <textarea id="paste25" style="width:95%" placeholder="Incolla JSON Yahoo"></textarea><input type="file" id="file25"><button id="load25">Importa e analizza</button></details><p role="status" id="msg25"></p></div>
@@ -162,7 +162,7 @@ function series12(d,t,mi){
  const m=d?.meta,market=market17(mi);
  const adr=mi===false&&['Depositary Receipt','Depositary Receipts','American Depositary Receipt','American Depositary Shares','ADR','ADS','Sponsored ADR'].includes(m?.type);
  if(mi===false&&t==='TM'&&m?.mic_code!=='XNYS')throw Error();
- if(!m||m.symbol!==t||m.interval!=='1day'||(!adr&&m.type!=='Common Stock')||!market[3].split(' ').includes(m.currency)||!market[2].split(' ').includes(m.mic_code)||!Array.isArray(d.values)||d.values.length>500)throw Error();
+ if(!m||m.symbol!==t||m.interval!=='1day'||(!adr&&m.type!=='Common Stock')||!market[3].split(' ').includes(m.currency)||!market[2].split(' ').includes(m.mic_code)||!Array.isArray(d.values)||d.values.length>5000)throw Error();
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:market[4]}).format(new Date());
  const rows=d.values.filter(v=>v.datetime!==today);
  if(!rows.length||rows.some(v=>!/^\d{4}-\d\d-\d\d$/.test(v.datetime)||v.datetime>=today||!/^\d+(\.\d+)?$/.test(v.close)||!/^\d+$/.test(v.volume)))throw Error();
@@ -181,7 +181,7 @@ function online12(box,node,symbol){
  if(!/^[A-Z0-9][A-Z0-9.]{0,28}$/.test(t))return;
  if(mi){const link=node(box,'a','Grafico TradingView · MIL:'+t+' ↗');link.href='https://www.tradingview.com/symbols/MIL-'+t+'/';link.target='_blank';link.rel='noopener noreferrer'}
  const panel=node(box,'div','');panel.className='verdict';node(panel,'b','Scarica prezzi online · Twelve Data');
- node(panel,'p','Fino a 500 sedute, esclusa oggi. Richiede accesso al mercato '+(mi?'Milano in EUR':'USA in USD')+'. Invia ticker e chiave a Twelve Data solo al tocco. La chiave non viene salvata.');
+ node(panel,'p','Fino a 5.000 sedute, esclusa oggi. Richiede accesso al mercato '+(mi?'Milano in EUR':'USA in USD')+'. Invia ticker e chiave a Twelve Data solo al tocco. La chiave non viene salvata.');
  const lbl=node(panel,'label','Chiave API Twelve Data');lbl.htmlFor='tdKey13';
  const key=node(panel,'input','');key.id='tdKey13';key.type='password';key.autocomplete='off';key.placeholder='Incolla qui la chiave';key.autocapitalize='none';key.spellcheck=false;
  const jump=node(box,'button','Vai alla chiave API · Twelve Data');jump.onclick=()=>{lbl.scrollIntoView({block:'center'});key.focus({preventScroll:true})};box.insertBefore(jump,box.children[1]);
@@ -222,7 +222,7 @@ function target25(){
  const t=raw.endsWith(suffix)?raw.slice(0,-suffix.length):raw;
  if(code==='US'||!markets17[code]||!/^[A-Z][A-Z0-9-]{0,24}$/.test(t))return null;
  const symbol=t+suffix;
- return {code,symbol,url:'https://query1.finance.yahoo.com/v8/finance/chart/'+symbol+'?range=2y&interval=1d'}
+ return {code,symbol,url:'https://query1.finance.yahoo.com/v8/finance/chart/'+symbol+'?period1='+Math.floor(Date.now()/1000-30*365.25*86400)+'&period2='+Math.floor(Date.now()/1000)+'&interval=1d'}
 }
 function reset25(){
  const a=target25();$('eu25').hidden=$('market16').value==='US';
@@ -233,7 +233,7 @@ function reset25(){
 $('market16').addEventListener('change',reset25);$('ticker16').addEventListener('input',reset25);reset25();
 function parse25(d,code,symbol){
  const r=d.chart.result[0],meta=r.meta,market=markets17[code],q=r.indicators.quote[0];
- if(meta.symbol!==symbol||meta.instrumentType!=='EQUITY'||meta.dataGranularity!=='1d'||meta.exchangeTimezoneName!==market[4]||!market[3].split(' ').includes(meta.currency)||!Array.isArray(r.timestamp)||r.timestamp.length>800)throw Error();
+ if(meta.symbol!==symbol||meta.instrumentType!=='EQUITY'||meta.dataGranularity!=='1d'||meta.exchangeTimezoneName!==market[4]||!market[3].split(' ').includes(meta.currency)||!Array.isArray(r.timestamp)||r.timestamp.length>10000)throw Error();
  const date=new Intl.DateTimeFormat('sv-SE',{timeZone:market[4]}),today=date.format(Date.now());
  const lines=[];
  r.timestamp.forEach((v,i)=>{
@@ -243,7 +243,7 @@ function parse25(d,code,symbol){
  if(day>today||![c,h,l].every(n=>Number.isFinite(n)&&n>0)||l>c||h<c||!Number.isSafeInteger(vol)||vol<0)throw Error();
  lines.push([day,c,vol,h,l].join(','))
  });
- const rows=readDaily(['Date,Close,Volume,High,Low',...lines].join('\n'),symbol+'.csv',symbol).slice(-500);
+ const rows=readDaily(['Date,Close,Volume,High,Low',...lines].join('\n'),symbol+'.csv',symbol);
  if(rows.length<20)throw Error();
  rows.unit=meta.currency;rows.source='Yahoo Finance · '+symbol+' · '+rows.unit;return rows
 }
@@ -290,7 +290,7 @@ function analysis16(box,row,node,data,ma,rsi,mac,sig,val){
  row('Supporto',val(support));row('Resistenza sulle chiusure',val(resistance));
  node(box,'p','Livelli indicativi sulle 20 chiusure precedenti, esclusa l’ultima.');
  row('Volume / media 20 precedente',ratio===null?'N/D':val(ratio)+'×');
- if(data.length<200||rsi===null||Date.now()-Date.parse(last.date)>7*86400000){node(box,'p','Giudizio sospeso. Servono 200 sedute, RSI valido e dati recenti.');return}
+ if(data.aggregate||data.length<200||rsi===null||Date.now()-Date.parse(last.date)>7*86400000){node(box,'p','Giudizio sospeso. Il giudizio richiede dati giornalieri, 200 sedute, RSI valido e dati recenti.');return}
  const p=last.close,f=ma[1].at(-1),s=ma[3].at(-1);
  const up=p>f&&f>s,down=p<f&&f<s;
  const bull=up&&mac>sig&&rsi>50,bear=down&&mac<sig&&rsi<50;
@@ -307,7 +307,7 @@ async function run15(test,key,probe,go,msg,t,mi,symbol,done){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
  try{
  const france=!test&&mi==='PA'&&$('mode24').value==='country';
- const url=test?'https://api.twelvedata.com/time_series?symbol=AAPL&interval=1day&outputsize=500':'https://api.twelvedata.com/time_series?interval=1day&outputsize=500&symbol='+encodeURIComponent(t)+(france?'&country=France':mi?'&mic_code='+market17(mi)[2].split(' ')[0]:'&country=United%20States');
+ const url=test?'https://api.twelvedata.com/time_series?symbol=AAPL&interval=1day&outputsize=500':'https://api.twelvedata.com/time_series?interval=1day&outputsize=5000&symbol='+encodeURIComponent(t)+(france?'&country=France':mi?'&mic_code='+market17(mi)[2].split(' ')[0]:'&country=United%20States');
  const res=await fetch(url,{headers:{Authorization:'apikey '+token},cache:'no-store',credentials:'omit',redirect:'error',signal:controller.signal});
  const d=await res.json().catch(e=>{if(controller.signal.aborted)throw e;return null});
  const prefix=test?'Test AAPL · ':symbol+' · ';
@@ -600,15 +600,65 @@ function trail23(data,atr,start,mult){
  }
  return {path,hit:null};
 }
-function render16(box,row,node,data,clearFn){
+function render16(parent,unused,node,raw,clearFn){
+ const ui=node(parent,'div',''),end=raw.at(-1).date,key='v505.period26';
+ ui.style.cssText='background:#edf5f2;padding:12px;border-radius:14px;min-width:0';
+ node(ui,'strong','Periodo del grafico');
+ const grid=node(ui,'div','');grid.style.cssText='display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:10px 0';
+ const buttons={},freq=node(ui,'select','');freq.setAttribute('aria-label','Frequenza');freq.style.width='100%';
+ for(const f of ['Giornaliera','Settimanale','Mensile'])node(freq,'option',f);
+ const dates=node(ui,'div','');dates.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px';
+ const [a,b]=['Dal','Al'].map(t=>{const l=node(dates,'label',t);l.style.minWidth='0';const x=node(l,'input','');x.type='date';x.max=end;x.style.cssText='display:block;width:100%;min-width:0;box-sizing:border-box;font-size:14px;padding:6px 2px';return x});
+ const apply=node(ui,'button','Applica periodo'),msg=node(ui,'p',''),out=node(parent,'div','');
+ apply.type='button';msg.role='status';
+ function row(k,v){const line=node(out,'div','');line.className='metric9';node(line,'span',k);node(line,'b',v)}
+ const ranges={'5G':0,'1M':1,'3M':3,'6M':6,YTD:0,'1A':12,'2A':24,'5A':60,'10A':120,MAX:0};
+ let mode='1A';
+ for(const k of Object.keys(ranges)){
+ const btn=buttons[k]=node(grid,'button',k);btn.type='button';btn.style.cssText='padding:10px 0;margin:0;font-size:14px;width:100%';btn.onclick=()=>refresh(k)
+ }
+ function refresh(k){
+ mode=k;
+ if(k){
+ b.value=end;const d=new Date(end),day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-ranges[k]);d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()));
+ a.value=k==='MAX'?raw[0].date:k==='5G'?(raw.at(-5)||raw[0]).date:k==='YTD'?end.slice(0,4)+'-01-01':d.toISOString().slice(0,10)
+ }
+ for(const [name,btn] of Object.entries(buttons)){btn.style.background=name===k?'#115c54':'#fff';btn.style.color=name===k?'white':'#16443f';btn.setAttribute('aria-pressed',String(name===k))}
+ out.replaceChildren();
+ const lo=a.value,hi=b.value,f=freq.selectedIndex;
+ if(!lo||!hi||lo>hi||hi>end){msg.textContent='Verifica le date. Ultima seduta disponibile '+end;return}
+ const rows=raw.filter(r=>r.date<=hi),first=rows.findIndex(r=>r.date>=lo);
+ if(first<0){msg.textContent='Nessuna seduta nel periodo. Scegli altre date.';return}
+ const data=[];let prev;
+ for(const r of rows){
+ const d=new Date(r.date);d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);
+ const id=f===2?r.date.slice(0,7):f===1?d.toISOString().slice(0,10):r.date;
+ const p=data.at(-1);
+ if(id===prev&&r===rows[first])data.pop(); if(id!==prev||r===rows[first])data.push({...r});
+ else{p.date=r.date;p.close=r.close;for(const col of ['volume','low','high'])p[col]=p[col]==null||r[col]==null?null:col==='volume'?p[col]+r[col]:col==='low'?Math.min(p[col],r[col]):Math.max(p[col],r[col])}
+ prev=id
+ }
+ data.source=raw.source;data.unit=raw.unit;
+ const count=data.filter(r=>r.date>=lo).length,from=rows[first],last=rows.at(-1);
+ msg.textContent=from.date+' → '+last.date+' · '+(rows.length-first)+((rows.length-first)===1?' seduta · ':' sedute · ')+count+(count===1?' barra · ':' barre · ')+(last===from?'Variazione N/D':fmt((last.close/from.close-1)*100)+'% tra chiusure')+(lo<raw[0].date||k==='5G'&&raw.length<5?' · Storico limitato dal '+raw[0].date:'')+(data.length-count<199?' · MA200 incompleta a inizio grafico.':'')+(f?' · Barre ai bordi anche parziali. Indicatori in '+(f===1?'settimane':'mesi')+'.':'');
+ try{localStorage.setItem(key,JSON.stringify([k,lo,hi,f]))}catch{}
+ plot26(out,row,node,data,clearFn,{value:count},f)
+ if(f){const walker=document.createTreeWalker(out,4);while(walker.nextNode()){const t=walker.currentNode;t.nodeValue=t.nodeValue.replaceAll('sedute','barre').replaceAll('seduta','barra').replaceAll('giornalieri','aggregati')}}
+ }
+ a.oninput=b.oninput=()=>{mode=''};apply.onclick=()=>refresh('');freq.onchange=()=>refresh(mode);
+ try{const [k,l,h,f]=JSON.parse(localStorage.getItem(key));if([0,1,2].includes(f))freq.selectedIndex=f;if(Object.hasOwn(ranges,k))mode=k;else if(k===''&&l<=h&&h<=end&&h>=raw[0].date){a.value=l;b.value=h;mode=''}}catch{}
+ refresh(mode)
+}
+function plot26(box,row,node,data,clearFn,period,freq26){
+ data.aggregate=!!freq26;
  const last=data.at(-1),{c,ma,rsi,mac,sig,rs,ms,ss}=indicators11(data),val=x=>x===null?'N/D':fmt(x);
- node(box,'p',data.length+' sedute · '+data[0].date+' → '+last.date+' · '+(data.source||'Fonte CSV non verificata'));
+ node(box,'p','Storico per il calcolo · '+data.length+' barre · '+data[0].date+' → '+last.date+' · '+(data.source||'CSV'));
  if(Date.now()-Date.parse(last.date)>7*86400000)node(box,'p','Ultima chiusura più vecchia di 7 giorni.').className='note9';
  row('Chiusura',val(last.close));row('Volume',val(last.volume));
  const status=node(box,'p','');
  status.style.cssText='padding:10px;border-radius:10px;background:#edf3fa;color:#16477d;font-weight:600';
- const period=node(box,'select','');period.setAttribute('aria-label','Sedute visibili');
- for(const n of [21,63,126,252,500]){const opt=node(period,'option',n+' sedute');opt.value=n}period.value='252';
+
+
  const ch=channel20(data),toggle=node(box,'button','Nascondi canale'),info=node(box,'p','');
  let show=!ch.note;
  toggle.hidden=!show;toggle.type='button';toggle.setAttribute('aria-pressed',String(show));
@@ -641,7 +691,7 @@ function render16(box,row,node,data,clearFn){
  const entry=node(tech,'select',''),multiple=node(tech,'select','');
  entry.setAttribute('aria-label','Ingresso simulato');multiple.setAttribute('aria-label','Multiplo ATR');
  node(entry,'option','Disattivato').value='off';
- for(let i=data.length-1;i>=0&&atr[i]!==null;i--)node(entry,'option',data[i].date).value=i;
+ for(let i=data.length-1;i>=data.length-period.value&&atr[i]!==null;i--)node(entry,'option',data[i].date).value=i;
  for(const m of [2,2.5,3,4])node(multiple,'option',String(m).replace('.',',')+' × ATR').value=m;
  multiple.value='3';entry.disabled=av===null;entry.onchange=multiple.onchange=()=>draw();
  const stopText=node(tech,'p','');stopText.style.color='#924700';
