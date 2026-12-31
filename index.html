@@ -3,9 +3,9 @@
 *{box-sizing:border-box}body{max-width:760px;margin:auto;padding:24px 18px 50px;background:#f4f6f2;color:#123937;font:16px/1.45 system-ui}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:800;letter-spacing:2px;border-bottom:1px solid #d5ded9;padding-bottom:16px}small{font-size:12px;letter-spacing:.5px;font-weight:600}header small{background:#e2ebe4;padding:6px 10px;border-radius:20px}h1{font-size:30px;letter-spacing:-1px;margin:26px 0 12px}h2{font-size:19px}article{padding:22px;border-radius:20px;background:#103e3e;color:white}strong{font-size:36px;letter-spacing:-1px}p,summary{font-size:14px}article p{color:#c8e8db;margin:4px 0 15px}button,input,select,.btn{font:inherit;border:1px solid #becfc7;border-radius:10px;padding:10px;color:inherit;background:white;max-width:100%;min-width:0}button,.btn,summary,select{cursor:pointer}select{width:100%;margin-bottom:14px}button,.btn{font-size:14px;font-weight:600}button{background:#116456;color:white;border:0}section,details{background:white;border-radius:16px;padding:16px;margin-top:14px}section h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{width:100%;margin:4px 0 12px}label{font-size:14px}a{color:#14685d}i{display:block;height:9px;border-radius:9px;background:#60d4ae;margin:5px 0 10px}#chart{font-size:13px;font-variant-numeric:tabular-nums}#msg{color:#993700}code{overflow-wrap:anywhere}summary{font-weight:700}
 .pick{position:relative;display:block;text-align:center;overflow:hidden;margin:12px 0}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#joint{overflow-wrap:anywhere}#joint article{padding:16px;margin:14px 0}#joint h2{margin:6px 0 10px}#joint h3,#pout h3{font-size:16px;margin:20px 0 6px}.metric9{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe9e3;padding:9px 0;font-size:14px}.metric9 b{text-align:right}.note9{background:#fff3d8;color:#704609;padding:12px;border-radius:10px}#pout details{margin:0;padding:10px 0;border-radius:0;border-bottom:1px solid #dfe9e3}#pout summary{font-weight:500}#joint .verdict{margin:12px 0;padding:14px;background:#f2f6f3;border-radius:12px;border-left:4px solid #46716a}#joint .verdict b{display:block;font-size:18px;margin:3px 0}#joint .verdict p{margin:4px 0}#joint .watch{background:#fff5da;border-color:#bf8217}</style>
 <header>V505 <small>ANALISI LOCALE</small></header>
-<section translate="no"><small>V505 · MERCATI 23</small><h2>Analisi tecnica</h2>
+<section translate="no"><small>V505 · MERCATI 24</small><h2>Analisi tecnica</h2>
 <label for="market16">Mercato</label> <select id="market16"><option value="US">USA · USD</option><option value="MI">Milano · EUR</option><option value="L">Londra · GBP / GBX</option><option value="PA">Parigi · EUR</option><option value="DE">Xetra · EUR</option></select>
-<p><label for="ticker16">Ticker</label><input id="ticker16" value="AAPL" maxlength="29" spellcheck="false" autocomplete="off"></p>
+<div id="fr24" hidden><label for="mode24">Ricerca Parigi</label> <select id="mode24"><option value="country">Francia · Paese</option><option value="mic">XPAR · Borsa</option></select><p>Dati di fine giornata · piano minimo indicato da Twelve Data: Grow. Accettiamo solo XPAR in EUR.</p></div><p><label for="ticker16">Ticker</label><input id="ticker16" value="AAPL" maxlength="29" spellcheck="false" autocomplete="off"></p>
 <p>Fino a 500 sedute, esclusa oggi. Seleziona la borsa per provare un esempio. Azioni ordinarie e ADR USA (es. TM per Toyota). Verifica il singolo titolo in Mediolanum. Accesso dati secondo il piano. Chiave e ticker inviati a Twelve Data al tocco. La chiave viene rimossa dal campo.</p>
 <label for="quickKey">Chiave API Twelve Data</label><input id="quickKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Incolla qui la nuova chiave">
 <button id="quickTest">Scarica e analizza</button><p role="status" id="quickMsg"></p><details><summary>Esiti delle prove in questa pagina</summary><ul id="tests17"></ul></details><div id="results16"></div><p>Solo per USA e Milano, apri sotto un report Capital/LSEG con lo stesso ticker e mercato per vedere lo storico nella scheda.</p></section>
@@ -149,11 +149,11 @@ const markets17={
  US:['USA','AAPL','XNYS XNAS XNGS XNMS XNCM','USD','America/New_York'],
  MI:['Milano','RACE.MI','XMIL MTAA','EUR','Europe/Rome'],
  L:['Londra','HSBA.L','XLON','GBP GBX GBp','Europe/London'],
- PA:['Parigi','MC.PA','XPAR','EUR','Europe/Paris'],
+ PA:['Parigi','OR.PA','XPAR','EUR','Europe/Paris'],
  DE:['Xetra','SAP.DE','XETR','EUR','Europe/Berlin']
 };
 function market17(m){return markets17[m===true?'MI':m===false?'US':m]}
-$('market16').onchange=()=>{$('ticker16').value=markets17[$('market16').value][1];$('quickMsg').textContent='';$('results16').replaceChildren();quote16=null};
+$('market16').onchange=()=>{$('fr24').hidden=$('market16').value!=='PA';$('ticker16').value=markets17[$('market16').value][1];$('quickMsg').textContent='';$('results16').replaceChildren();quote16=null};
 function series12(d,t,mi){
  const m=d?.meta,market=market17(mi);
  const adr=mi===false&&['Depositary Receipt','Depositary Receipts','American Depositary Receipt','American Depositary Shares','ADR','ADS','Sponsored ADR'].includes(m?.type);
@@ -243,11 +243,12 @@ async function run15(test,key,probe,go,msg,t,mi,symbol,done){
  probe.disabled=go.disabled=true;msg.textContent='Scaricamento in corso…';
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
  try{
- const url=test?'https://api.twelvedata.com/time_series?symbol=AAPL&interval=1day&outputsize=500':'https://api.twelvedata.com/time_series?interval=1day&outputsize=500&symbol='+encodeURIComponent(t)+(mi?'&mic_code='+market17(mi)[2].split(' ')[0]:'&country=United%20States');
+ const france=!test&&mi==='PA'&&$('mode24').value==='country';
+ const url=test?'https://api.twelvedata.com/time_series?symbol=AAPL&interval=1day&outputsize=500':'https://api.twelvedata.com/time_series?interval=1day&outputsize=500&symbol='+encodeURIComponent(t)+(france?'&country=France':mi?'&mic_code='+market17(mi)[2].split(' ')[0]:'&country=United%20States');
  const res=await fetch(url,{headers:{Authorization:'apikey '+token},cache:'no-store',credentials:'omit',redirect:'error',signal:controller.signal});
  const d=await res.json().catch(e=>{if(controller.signal.aborted)throw e;return null});
  const prefix=test?'Test AAPL · ':symbol+' · ';
- if(!res.ok||!d||d.status==='error'||Number(d.code)>=400){msg.textContent=prefix+explain14(res.status,d);return}
+ if(!res.ok||!d||d.status==='error'||Number(d.code)>=400){msg.textContent=prefix+explain14(res.status,d);if(mi==='PA'&&(res.status===404||Number(d?.code)===404))msg.textContent+=' Ricerca '+(france?'Francia':'XPAR')+' senza risultati. Verifica accesso a Euronext Paris e simbolo nel catalogo Twelve Data.';return}
  if(test){
  try{
  const rows=series12(d,'AAPL',false),last=rows.at(-1);
