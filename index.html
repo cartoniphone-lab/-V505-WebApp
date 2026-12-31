@@ -1,16 +1,22 @@
-<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.openfigi.com/v3/ https://api.twelvedata.com/time_series https://query1.finance.yahoo.com/v8/finance/chart/; img-src 'self'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/legacy/build/; style-src 'unsafe-inline'; base-uri 'none';form-action 'none'"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="V505"><title>V505 · Copertura e bilanci</title>
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://proxy.cors.dev/ https://api.openfigi.com/v3/ https://api.twelvedata.com/time_series https://query1.finance.yahoo.com/v8/finance/chart/; img-src 'self'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/legacy/build/; style-src 'unsafe-inline'; base-uri 'none';form-action 'none'"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="V505"><title>V505 · Copertura e bilanci</title>
 <style>
 *{box-sizing:border-box}body{max-width:760px;margin:auto;padding:24px 18px 50px;background:#f4f6f2;color:#123937;font:16px/1.45 system-ui}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:800;letter-spacing:2px;border-bottom:1px solid #d5ded9;padding-bottom:16px}small{font-size:12px;letter-spacing:.5px;font-weight:600}header small{background:#e2ebe4;padding:6px 10px;border-radius:20px}h1{font-size:30px;letter-spacing:-1px;margin:26px 0 12px}h2{font-size:19px}article{padding:22px;border-radius:20px;background:#103e3e;color:white}strong{font-size:36px;letter-spacing:-1px}p,summary{font-size:14px}article p{color:#c8e8db;margin:4px 0 15px}button,input,select,.btn{font:inherit;border:1px solid #becfc7;border-radius:10px;padding:10px;color:inherit;background:white;max-width:100%;min-width:0}button,.btn,summary,select{cursor:pointer}select{width:100%;margin-bottom:14px}button,.btn{font-size:14px;font-weight:600}button{background:#116456;color:white;border:0}section,details{background:white;border-radius:16px;padding:16px;margin-top:14px}section h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{width:100%;margin:4px 0 12px}label{font-size:14px}a{color:#14685d}i{display:block;height:9px;border-radius:9px;background:#60d4ae;margin:5px 0 10px}#chart{font-size:13px;font-variant-numeric:tabular-nums}#msg{color:#993700}code{overflow-wrap:anywhere}summary{font-weight:700}
 .pick{position:relative;display:block;text-align:center;overflow:hidden;margin:12px 0}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#joint{overflow-wrap:anywhere}#joint article{padding:16px;margin:14px 0}#joint h2{margin:6px 0 10px}#joint h3,#pout h3{font-size:16px;margin:20px 0 6px}.metric9{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe9e3;padding:9px 0;font-size:14px}.metric9 b{text-align:right}.note9{background:#fff3d8;color:#704609;padding:12px;border-radius:10px}#pout details{margin:0;padding:10px 0;border-radius:0;border-bottom:1px solid #dfe9e3}#pout summary{font-weight:500}#joint .verdict{margin:12px 0;padding:14px;background:#f2f6f3;border-radius:12px;border-left:4px solid #46716a}#joint .verdict b{display:block;font-size:18px;margin:3px 0}#joint .verdict p{margin:4px 0}#joint .watch{background:#fff5da;border-color:#bf8217}</style>
 <header>V505 <small>ANALISI LOCALE</small></header>
-<section translate="no"><small>V505 · MERCATI 30</small><h2>Analisi tecnica</h2>
+<section translate="no"><small>V505 · MERCATI 31</small><h2>Analisi tecnica</h2>
 <label for="market16">Mercato</label> <select id="market16"><option value="US">USA · USD</option><option value="MI">Milano · EUR</option><option value="L">Londra · GBP / GBX</option><option value="PA">Parigi · EUR</option><option value="DE">Xetra · EUR</option><option value="F">Francoforte · EUR</option><option value="MC">Madrid · EUR</option></select>
 <div id="fr24" hidden><label for="mode24">Ricerca Parigi</label> <select id="mode24"><option value="country">Francia · Paese</option><option value="mic">XPAR · Borsa</option></select><p>Dati di fine giornata · piano minimo indicato da Twelve Data: Grow. Accettiamo solo XPAR in EUR.</p></div><div class="verdict" style="margin:12px 0;padding:12px;background:#edf5f2;border-radius:12px"><label for="lookup27"><b>Cerca per nome, ISIN o ticker</b></label><input id="lookup27" type="search" maxlength="90" placeholder="L’Oréal o FR0000120321" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;font-size:16px"><p id="note27" role="status"></p><div id="hits27"></div><button type="button" id="online27">Cerca online sul mercato scelto</button><p>Puoi usare anche ticker assenti dall’elenco. Per nome o ISIN prova la ricerca online. Solo al tocco inviamo la ricerca e il mercato a OpenFIGI. Azioni e ricevute di deposito.</p></div><p><label for="ticker16">Ticker libero · suffisso automatico</label><input id="ticker16" placeholder="Simbolo di borsa" maxlength="29" spellcheck="false" autocomplete="off"></p>
 <p>Fino a 5.000 sedute, esclusa oggi. Seleziona la borsa per provare un esempio. Azioni ordinarie e ADR USA (es. TM per Toyota). Verifica il singolo titolo in Mediolanum. Accesso dati secondo il piano. Chiave e ticker inviati a Twelve Data al tocco. La chiave viene rimossa dal campo.</p>
-<div id="eu25" class="verdict" hidden><b>Yahoo Finance · senza chiave · controllo sedute</b><p>Invia solo il simbolo a Yahoo. Dati giornalieri, fino a 30 anni (massimo 10.000 sedute). Servizio non ufficiale, disponibilità variabile.</p>
-<button id="y25">Prova Yahoo Finance</button>
-<details id="manual25"><summary>Importazione manuale</summary><p>Con il ticker vuoto leggo il simbolo dal JSON e verifico il mercato scelto.</p><p><a id="link25" target="_blank" rel="noopener noreferrer">Apri dati Yahoo</a> · Copia tutto il testo della pagina e incollalo qui oppure seleziona il file scaricato.</p>
-<textarea id="paste25" style="width:95%" placeholder="Incolla JSON Yahoo"></textarea><input type="file" id="file25"><button id="load25">Importa e analizza</button></details><p role="status" id="msg25"></p></div>
+<div id="eu25" class="verdict" hidden><b>Yahoo Finance · dati giornalieri</b>
+<p><label for="range31">Periodo da scaricare</label><select id="range31"><option value="3">3 mesi</option><option value="6">6 mesi</option><option value="12">1 anno</option><option value="24" selected>2 anni</option><option value="60">5 anni</option><option value="120">10 anni</option><option value="240">20 anni</option><option value="360">30 anni</option><option value="custom">Date personalizzate</option></select></p>
+<div id="dates31" hidden><label>Dal <input type="date" id="from31" style="min-width:0;max-width:100%"></label><label>Al <input type="date" id="to31" style="min-width:0;max-width:100%"></label></div>
+<p id="info31"></p>
+<button id="y25">Scarica e analizza da Yahoo</button>
+<p>Se il browser blocca Yahoo, puoi usare cors.dev. Questo servizio esterno vede ticker, periodo e indirizzo IP. Non inviamo chiavi, file o portafoglio. Le quotazioni transitano dal servizio e non sono verificate alla fonte.</p>
+<button id="relay31">Scarica tramite cors.dev e analizza</button>
+<p id="msg25" role="status" aria-live="polite"></p>
+<details id="manual25"><summary>Importazione manuale</summary><p>Per i file uso tutto lo storico disponibile. Con il ticker vuoto leggo il simbolo dal JSON e verifico il mercato scelto.</p><p><a id="link25" target="_blank" rel="noopener noreferrer">Apri dati Yahoo</a> · Copia tutto il testo della pagina e incollalo qui oppure seleziona il file scaricato.</p>
+<textarea id="paste25" style="width:95%" placeholder="Incolla JSON Yahoo"></textarea><input type="file" id="file25"><button id="load25">Importa e analizza</button></details></div>
 <label for="quickKey">Chiave API Twelve Data</label><input id="quickKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Incolla qui la nuova chiave">
 <button id="quickTest">Scarica e analizza</button><p role="status" id="quickMsg"></p><details><summary>Esiti delle prove in questa pagina</summary><ul id="tests17"></ul></details><div id="results16"></div><p>Solo per USA e Milano, apri sotto un report Capital/LSEG con lo stesso ticker e mercato per vedere lo storico nella scheda.</p></section>
 <h1>Analizza PDF Capital.com</h1><section><small>LSEG · STOCK REPORTS PLUS · PDF 14</small><p>Apri un report in inglese con testo selezionabile (max 20 MB). Il lettore PDF.js viene scaricato da jsDelivr. Il documento resta sul dispositivo.</p><label class="btn pick" style="background:#116456;color:white">Apri PDF Capital.com<input type="file" id="pdfin" accept=".pdf,application/pdf"></label><label class="btn pick">Riapri scheda JSON<input type="file" id="reportPick" accept=".json,application/json"></label><p>Apri una scheda salvata in File. L’abbinamento alla base è locale e non cambia i punteggi.</p><p role="status" id="pmsg"></p><label class="btn pick">Carica base V378<input type="file" id="basePick" accept=".json,application/json"></label><p id="baseInfo">Per le strategie seleziona V505_base_V378_strategie.json in questa scheda.</p><div id="joint" aria-live="polite"></div><div id="pout" style="overflow-wrap:anywhere"></div><button hidden id="pex">Esporta scheda JSON</button> <div id="handoff"><h2>Archivia su GitHub</h2><p>Hai già il JSON in File? Passa al caricamento.</p><div hidden id="exportStep"><p>1. Salva la scheda in File. Include solo i dati estratti dal PDF, senza la base V378.</p><button id="saveFile">Salva scheda in File</button><p id="fileStatus" role="status" style="overflow-wrap:anywhere"></p></div><label>Repository privato di cartoniphone-lab (nome ricordato su questo dispositivo)<input id="repoName" autocapitalize="none" autocomplete="off" spellcheck="false" style="box-sizing:border-box;width:100%"></label><p id="dest" style="overflow-wrap:anywhere"></p><button type="button" id="uploadLink">Apri caricamento su GitHub ↗</button><p>Verifica il lucchetto e il ramo dev/v505-audit. Seleziona il JSON e conferma con Commit changes. Se il file esiste già, annulla. L’importazione nel motore avviene separatamente.</p></div><button hidden id="pclear">Cancella risultati</button></section><h1>Copertura del motore</h1><article><small>ARCHIVIO V378 · SELEZIONE PARZIALE</small><div id="tot"></div><div id="zone"></div><p>Righe per area geografica. Dati storici, senza quotazioni in tempo reale.</p></article>
@@ -228,20 +234,40 @@ $('quickTest').onclick=async()=>{
  finally{input.disabled=market.disabled=false;
  const li=document.createElement('li');li.textContent=markets17[code][0]+' · '+symbol+' · '+m.textContent;$('tests17').prepend(li)}
 };
+function shift31(day,months){
+ const d=new Date(day+'T00:00:00Z'),n=d.getUTCDate();
+ d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-months);
+ const end=new Date(d);end.setUTCMonth(end.getUTCMonth()+1,0);
+ d.setUTCDate(Math.min(n,end.getUTCDate()));return d.toISOString().slice(0,10)
+}
+function period31(){
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:markets17[$('market16').value][4]}).format(Date.now());
+ const last=new Date(Date.parse(today)-86400000).toISOString().slice(0,10);
+ const choice=$('range31').value,custom=choice==='custom';
+ const start=custom?$('from31').value:shift31(today,+choice),end=custom?$('to31').value:last;
+ if(!start||!end||start>end||end>last||start<shift31(today,360))return null;
+ return {start,end,p1:Date.parse(start)/1000,p2:Date.parse(end)/1000+86400}
+}
 function target25(value=$('ticker16').value){
  const selected=resolve30($('market16').value,value);
  if(!selected)return null;
  const {code,symbol}=selected;
- return {code,symbol,url:'https://query1.finance.yahoo.com/v8/finance/chart/'+symbol+'?period1='+Math.floor(Date.now()/1000-30*365.25*86400)+'&period2='+Math.floor(Date.now()/1000)+'&interval=1d'}
+ const p=period31();if(!p)return null;
+ return {code,symbol,url:'https://query1.finance.yahoo.com/v8/finance/chart/'+symbol+'?period1='+p.p1+'&period2='+p.p2+'&interval=1d'}
 }
 function reset25(){
- const a=target25();$('ticker16').placeholder='Es. '+markets17[$('market16').value][1];$('eu25').hidden=false;
+ const p=period31(),a=target25();
+ $('dates31').hidden=$('range31').value!=='custom';
+ if($('dates31').hidden&&p){$('from31').value=p.start;$('to31').value=p.end}
+ $('info31').textContent=p?(a?a.symbol+' · ':'')+p.start+' → '+p.end+' · minimo 20 sedute. Oggi escluso.':'Controlla le date. Scegli un intervallo negli ultimi 30 anni fino a ieri.';
+ $('ticker16').placeholder='Es. '+markets17[$('market16').value][1];$('eu25').hidden=false;
  $('link25').removeAttribute('href');if(a)$('link25').href=a.url;
  $('paste25').value=$('file25').value=$('msg25').textContent='';
  $('results16').replaceChildren();quote16=null;$('quickMsg').textContent=''
 }
+for(const id of ['range31','from31','to31'])$(id).addEventListener('change',reset25);
 $('market16').addEventListener('change',reset25);$('ticker16').addEventListener('input',reset25);reset25();
-function parse25(d,code,symbol){
+function parse25(d,code,symbol,period=null){
  const r=d?.chart?.result?.[0],meta=r?.meta,market=markets17[code],q=r?.indicators?.quote?.[0];
  if(!meta||!q)throw Error('Formato Yahoo non riconosciuto.');
  if(meta.symbol!==symbol)throw Error('Il file contiene '+String(meta.symbol).slice(0,30)+'. Atteso '+symbol+'.');
@@ -253,6 +279,7 @@ function parse25(d,code,symbol){
  r.timestamp.forEach((v,i)=>{
  if(!Number.isInteger(v))throw Error();
  const day=date.format(v*1000);if(day===today){current++;return}
+ if(period&&(day<period.start||day>period.end))return;
  const c=q.close[i],h=q.high[i],l=q.low[i],vol=q.volume[i];
  if(day>today)throw Error('Data futura nella serie.');
  if(![c,h,l].every(n=>Number.isFinite(n)&&n>0)||l>c||h<c||!Number.isSafeInteger(vol)||vol<0){excluded.push(day);return}
@@ -264,18 +291,24 @@ function parse25(d,code,symbol){
  if(rows.length<20)throw Error();
  rows.report=report;rows.unit=meta.currency;rows.source='Yahoo Finance · '+symbol+' · '+rows.unit;return rows
 }
-async function run25(auto){
+async function run25(auto,relay=false){
+ const period=period31();
+ if(auto&&!period){$('msg25').textContent='Controlla le date prima di scaricare.';return}
  const a=target25(),m=$('msg25'),box25=$('results16');
  if(!a&&(auto||$('ticker16').value.trim())){m.textContent='Inserisci il ticker del mercato scelto.';return}
  const code=$('market16').value,mi=code==='MI'?true:code==='US'?false:code,url=a?.url;
  let symbol=a?.symbol||'';
- const controls=['market16','ticker16','quickTest','y25','load25'].map($);
+ const controls=['market16','ticker16','quickTest','y25','load25','relay31','range31','from31','to31'].map($);
  controls.forEach(n=>n.disabled=true);box25.replaceChildren();quote16=null;$('quickMsg').textContent='';
  m.textContent='Lettura '+symbol+'…';
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
  try{
  let txt;
- if(auto){const response=await fetch(url,{signal:controller.signal,credentials:'omit'});if(!response.ok)throw Error();txt=await response.text()}
+ if(auto){
+ const response=await fetch(relay?'https://proxy.cors.dev/'+url:url,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+ if(!response.ok)throw Error('Servizio indisponibile (HTTP '+response.status+').'+(relay?' Riprova più tardi.':' Puoi provare cors.dev.'));
+ txt=await response.text()
+ }
  else{const file=$('file25').files[0];if(file&&file.size>2000000)throw Error();txt=file?await file.text():$('paste25').value}
  if(txt.length>2000000)throw Error();
  const data=JSON.parse(txt);
@@ -284,9 +317,11 @@ async function run25(auto){
  if(typeof id!=='string'||target25(id)?.symbol!==id)throw Error('Simbolo Yahoo assente o incompatibile con '+markets17[code][0]+'.');
  symbol=id
  }
- const rows=parse25(data,code,symbol);
+ const rows=parse25(data,code,symbol,auto?period:null);
+ if(auto)rows.download31=true;
+ if(relay)rows.source+=' via cors.dev';
  if(!a){$('ticker16').value=symbol;$('link25').href=target25().url}
- m.textContent='Yahoo Finance · '+symbol+' · '+rows.report+' · ultima '+rows.at(-1).date;
+ m.textContent=rows.source+' · '+rows.report+' · dal '+rows[0].date+' al '+rows.at(-1).date;
  quote16={symbol,mi,rows};
  const box=$('results16');box.replaceChildren();
  function node(p,t,v){const n=document.createElement(t);n.textContent=v;p.append(n);return n}
@@ -294,10 +329,10 @@ async function run25(auto){
  node(box,'h2',symbol+' · '+markets17[code][0]+' · '+rows.unit);
  render16(box,row,node,rows,()=>{quote16=null;box.replaceChildren();m.textContent=''});
  if(match16(ultimo,quote16)){history11=rows;integra()}
- }catch(e){quote16=null;box25.replaceChildren();$('manual25').open=true;m.textContent=e instanceof SyntaxError?'JSON non leggibile. Scarica di nuovo i dati.':e.constructor===Error&&e.message?e.message:auto?'Download diretto non riuscito per '+symbol+'. Prova “Apri dati Yahoo” e importa il risultato.':'Controlla il JSON di '+symbol+', la valuta e le sedute complete (almeno 20).'}
+ }catch(e){quote16=null;box25.replaceChildren();$('manual25').open=!auto;m.textContent=e instanceof SyntaxError?'JSON non leggibile. Scarica di nuovo i dati.':e.constructor===Error&&e.message?e.message:auto?(relay?'Servizio cors.dev non raggiungibile. Riprova più tardi.':'Download diretto non riuscito. Prova il pulsante cors.dev.'):'Controlla il JSON di '+symbol+', la valuta e le sedute complete (almeno 20).'}
  finally{clearTimeout(timer);controls.forEach(n=>n.disabled=false)}
 }
-$('y25').onclick=()=>run25(true);$('load25').onclick=()=>run25(false);
+$('relay31').onclick=()=>run25(true,true);$('y25').onclick=()=>run25(true);$('load25').onclick=()=>run25(false);
 $('paste25').oninput=()=>$('file25').value='';
 $('file25').onchange=()=>$('paste25').value='';
 $('quickTest').addEventListener('click',()=>$('msg25').textContent='');
@@ -672,6 +707,7 @@ function render16(parent,unused,node,raw,clearFn){
  }
  a.oninput=b.oninput=()=>{mode=''};apply.onclick=()=>refresh('');freq.onchange=()=>refresh(mode);
  try{const [k,l,h,f]=JSON.parse(localStorage.getItem(key));if([0,1,2].includes(f))freq.selectedIndex=f;if(Object.hasOwn(ranges,k))mode=k;else if(k===''&&l<=h&&h<=end&&h>=raw[0].date){a.value=l;b.value=h;mode=''}}catch{}
+ if(raw.download31){mode="MAX";freq.selectedIndex=0}
  refresh(mode)
 }
 function plot26(box,row,node,data,clearFn,period,freq26){
