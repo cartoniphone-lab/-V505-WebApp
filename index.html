@@ -1274,6 +1274,7 @@ $('reportPick').onchange=async e=>{
 };
 
 const catalog27=[
+ ['Unipol Assicurazioni S.p.A.','IT0004810054','UNI.MI'],
  ['Saipem S.p.A.','IT0005495657','SPM.MI'],
  ['Banca Mediolanum','IT0004776628','BMED.MI'],
 ['Banco Santander','ES0113900J37','SAN.MC'],['L’Oréal','FR0000120321','OR.PA'],['Apple','US0378331005','AAPL'],['Microsoft','US5949181045','MSFT'],['Amazon','US0231351067','AMZN'],['NVIDIA','US67066G1040','NVDA'],['Tesla','US88160R1014','TSLA'],['Alphabet A Google','US02079K3059','GOOGL'],['Alphabet C Google','US02079K1079','GOOG'],['Coca-Cola','US1912161007','KO'],['Procter & Gamble','US7427181091','PG'],['Realty Income','US7561091049','O'],['Exxon Mobil','US30231G1022','XOM'],['Toyota Motor ADR','US8923313071','TM'],['Shell ADR','US7802593050','SHEL'],['Shell','GB00BP6MXD84','SHEL.L'],['Ferrari','NL0011585146','RACE.MI'],['Ferrari','NL0011585146','RACE'],['Eni','IT0003132476','ENI.MI'],['Enel','IT0003128367','ENEL.MI'],['Intesa Sanpaolo','IT0000072618','ISP.MI'],['UniCredit','IT0005239360','UCG.MI'],['Leonardo','IT0003856405','LDO.MI'],['SAP','DE0007164600','SAP.DE'],['SAP','DE0007164600','SAP.F'],['Siemens','DE0007236101','SIE.DE'],['HSBC Holdings','GB0005405286','HSBA.L'],['LVMH','FR0000121014','MC.PA'],['TotalEnergies','FR0000120271','TTE.PA']
@@ -1344,7 +1345,7 @@ function local27(q){
  const res=await fetch('https://api.openfigi.com/v3/'+(is?'mapping':'search'),{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctrl.signal});
  if(id!==seq)return;
  if(res.status===429){note.textContent='Limite di ricerca raggiunto. Riprova tra un minuto.';return}
- if(!res.ok)throw Error();
+ if(!res.ok){note.textContent='OpenFIGI ha risposto con errore HTTP '+res.status+'. I risultati locali restano disponibili.';return}
  const json=await res.json();if(id!==seq)return;
  const groups=is?json:[json],seen=new Set(found.map(r=>r[2]));
  let count=0,partial=false;if(!found.length)list.replaceChildren();
@@ -1358,7 +1359,7 @@ function local27(q){
  seen.add(t);add(r.name+' ('+r.securityType+')',is?k:'',t,'OpenFIGI');count++
  }}
  note.textContent=(count?'Scegli la quotazione. Prezzi da verificare.':found.length?'Scegli un risultato locale.':'Nessuna nuova corrispondenza.')+(partial?' Risultati parziali.':'')+(!scoped?' Puoi restringere la ricerca a una borsa.':'')
- }catch{if(id===seq)note.textContent='Ricerca online non disponibile. Usa i risultati locali o inserisci il ticker.'}
+ }catch(err){if(id===seq)note.textContent=(ctrl.signal.aborted?'OpenFIGI non ha risposto entro 10 secondi.':err.name==='SyntaxError'?'Risposta OpenFIGI non leggibile.':'Connessione a OpenFIGI non riuscita dal browser.')+(found.length?' Scegli un risultato locale.':' Prova il ticker libero.')}
  finally{clearTimeout(timer);online.disabled=single.disabled=false}
  }
  online.onclick=()=>lookup(false);single.onclick=()=>lookup(true)
