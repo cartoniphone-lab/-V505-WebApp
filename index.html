@@ -1542,7 +1542,7 @@ const inputs=['Patrimonio totale (€)','Budget difensivo obiettivo (€)',...na
  f.oninput=()=>{out.replaceChildren();if(i>=5)status.textContent='Valori macro manuali · verifica date e fonte.'};return f
 });
 const pie=el('pieView');
-const cats=['Azioni ed ETF · Buy & Hold','Azioni ed ETF · Trading tattico','ETF monetari','ETF obbligazionari','Oro ETC','Obbligazioni singole','Liquidità libera','Altre attività','Azionario da classificare','Da classificare'];
+const cats=['Azioni ed ETF · Buy & Hold','Azioni ed ETF · Trading tattico','ETF monetari','ETF obbligazionari','Oro ETC','Obbligazioni singole','Liquidità libera','Altre attività','Azionario · strategia da definire','Da classificare'];
 const colors=['#145444','#46a68a','#557ca5','#8c76ad','#ce972e','#b96142','#83b6ca','#596269','#287368','#d6dadd'];
 function extra(i){
  const label=add(el(i<2?'pieEquity':'pieOther'),'label',cats[i]+' (€)');
@@ -1551,11 +1551,14 @@ function extra(i){
 }
 const portfolio=[inputs[0],extra(0),extra(1),...inputs.slice(2,5),extra(5),extra(6),extra(7),extra(8)];
 const euros=c=>(c/100).toLocaleString('it-IT',{style:'currency',currency:'EUR'});
-function drawAllocation(){
+function drawAllocation(equity){
  const [sum,...values]=portfolio.map(f=>{const v=f.value.trim();return !v?null:/^\d+([.,]\d{1,2})?$/.test(v)?Math.round(Number(v.replace(',','.'))*100):NaN});
- renderRing(pie,sum,values,false)
+ const split=Array.isArray(equity)&&equity.length===3&&equity.every(x=>Number.isSafeInteger(x)&&x>=0)&&equity.reduce((a,b)=>a+b,0)===values[0]+values[1]+values[8];
+ if(split)[values[0],values[1],values[8]]=equity;
+ renderRing(pie,sum,values,false,split)
 }
-function renderRing(pie,sum,values,invested){
+function renderRing(pie,sum,values,invested,split=false){
+ const labels=split?{0:'Azioni singole',1:'ETF azionari',8:'Azionario · tipo da definire'}:{};
  pie.replaceChildren();
  if(!sum||![sum,...values].every(v=>v===null||Number.isSafeInteger(v))){pie.textContent='Inserisci il patrimonio totale e valori positivi o zero, senza separatori delle migliaia (es. 1250,50).';return}
  const rest=sum-values.reduce((a,b)=>a+(b??0),0);
@@ -1576,7 +1579,7 @@ function renderRing(pie,sum,values,invested){
  if((invested||i>=8)&&!v)return;
  const row=add(pie,'div','');row.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #dfe8e4;font-size:14px';
  add(row,'span','').style.cssText='width:12px;height:12px;border-radius:50%;background:'+colors[i];
- add(row,'span',invested?['Azioni singole','ETF azionari','Monetario','','Oro ETC','Altri strumenti','Liquidità'][i]:cats[i]).style.flex='1 1 115px';
+ add(row,'span',invested?['Azioni singole','ETF azionari','Monetario','','Oro ETC','Altri strumenti','Liquidità'][i]:(labels[i]||cats[i])).style.flex='1 1 115px';
  add(row,'b',v===null?'Da inserire':pct(v)+' · '+euros(v)).style.marginLeft='auto'
  });
  if(rest)add(pie,'p','Ripartizione parziale. Il residuo da classificare non viene attribuito alle azioni.');
@@ -1627,12 +1630,16 @@ el('loadPrivateVFE').onclick=async function(){
  try{
  const r=await fetch('https://vfe-portfolio.carton-iphone.workers.dev/portfolio',{headers:{Authorization:'Bearer '+key},cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal});
  if(!r.ok)throw Error(r.status===401?'Chiave VFE non valida.':'Controlla la configurazione del Worker e i permessi Notion.');
- const {amounts:a,date,error,pending}=await r.json();
+ const {amounts:a,date,error,pending,equity}=await r.json();
  if(error)throw Error(error==='pending'?'Righe da verificare in Notion: '+Number(pending):error==='total'?'Somma diversa dal totale del broker.':'Verifica data comune, totale e liquidità.');
  if(!Array.isArray(a)||a.length!==portfolio.length||!a.every(v=>Number.isSafeInteger(v)&&v>=0)||!a[0]||a[0]!==a.slice(1).reduce((x,y)=>x+y,0)||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date)))throw Error('Dati non validi.');
  portfolio.forEach((f,i)=>f.value=(a[i]/100).toFixed(2).replace('.',','));
- out.replaceChildren();drawAllocation();
+ out.replaceChildren();drawAllocation(equity);
  sourceVFE.textContent='Notion · valori al '+date+(Date.now()-Date.parse(date)>7*86400000?' · dati storici, aggiornare prima di operare.':' · totale riconciliato.');
+ if(Array.isArray(equity)&&equity.length===3&&equity.every(x=>Number.isSafeInteger(x)&&x>=0)&&equity.reduce((x,y)=>x+y,0)===a[1]+a[2]+a[9]){
+ add(sourceVFE,'p','ETF azionari '+euros(equity[1])+' · Azioni singole '+euros(equity[0])+(equity[2]?' · Tipo da definire '+euros(equity[2]):''));
+ add(sourceVFE,'small','Il grafico distingue gli strumenti. I campi azionari qui sotto li raggruppano per strategia.');
+ }
  }catch(e){sourceVFE.textContent=(e instanceof TypeError||ctrl.signal.aborted?'Worker privato non raggiungibile.':e.message)+' Importazione sospesa. Valori precedenti invariati.'}
  finally{clearTimeout(timer);this.disabled=false;portfolio.forEach(f=>f.disabled=false)}
 };
