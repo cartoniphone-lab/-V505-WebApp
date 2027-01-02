@@ -91,13 +91,13 @@ html{scroll-padding-bottom:100px}
 <p>Incolla il codice VFE1 nel riquadro. Il grafico appare automaticamente. La spunta salva i dati in questo browser. Se il riepilogo include il patrimonio totale, la differenza viene attribuita alla liquidità. Il calcolo resta su questo dispositivo e non modifica il patrimonio usato per le simulazioni.</p>
 <textarea id="invText" rows="3" spellcheck="false" autocapitalize="off" aria-label="Riepilogo VFE1" placeholder="Incolla qui il riepilogo VFE1" style="box-sizing:border-box;width:100%;font-size:16px;border:1px solid #79988d;border-radius:10px;padding:10px"></textarea>
 <label><input id="invSave" type="checkbox" style="width:auto;min-height:0"> Ricorda su questo dispositivo</label>
-<button type="button" id="invLoad">Mostra investimenti</button> <button type="button" id="invClear">Rimuovi riepilogo</button>
+<button type="button" id="toHomeVFE">Mostra stima nella Home</button><button type="button" id="invLoad">Mostra investimenti</button> <button type="button" id="invClear">Rimuovi riepilogo</button>
 <p id="invMsg" role="status"></p><div id="invView"></div>
 <details><summary>Formato del riepilogo</summary><p>VFE1 data AAAA-MM-GG e totale investito in centesimi. Aggiungi facoltativamente P/ seguito dal patrimonio in centesimi prima delle posizioni. Poi una voce per posizione separata da spazi, nel formato classe/codice/quantità/centesimi. A azioni, E ETF azionari, M monetario, O oro, X altri strumenti. Esempio A/ABC/2/5000.</p></details></details><hr><h3>Patrimonio completo</h3>
 <details><summary>Importa da Notion</summary>
 <p>Solo dopo aver configurato il Worker privato vfe-portfolio. Inserisci esclusivamente la chiave VFE dedicata, mai il token Notion. Il caricamento sostituisce i valori manuali solo se il totale coincide.</p>
 <label>Chiave VFE <input type="password" id="privateKeyVFE" autocomplete="off" style="width:100%;box-sizing:border-box;font-size:16px"></label>
-<button type="button" id="loadPrivateVFE">Aggiorna portafoglio</button></details>
+<button type="button" id="loadPrivateVFE">Aggiorna portafoglio</button><button type="button" id="loadHistoryVFE">Ultima stima giornaliera</button><p id="historyStatus" role="status">La stima aggiorna solo la Home. Il registro del broker resta separato.</p></details>
 <p id="sourceVFE" role="status">Valori manuali</p><p>Inserisci i valori di mercato in euro, una sola volta per posizione. Includi gli ETF azionari nella strategia corrispondente. Usa 0 per le categorie assenti. I dati restano nella scheda aperta.</p>
 <div id="pieTotal"></div><div id="pieEquity"></div><div id="macroFields"></div><div id="pieOther"></div>
 <div id="pieView" aria-live="polite"></div></details></section>
@@ -1780,6 +1780,7 @@ function extra(i){
 const portfolio=[inputs[0],extra(0),extra(1),...inputs.slice(2,5),extra(5),extra(6),extra(7),extra(8)];
 const euros=c=>(c/100).toLocaleString('it-IT',{style:'currency',currency:'EUR'});
 function homeWealth(sum,v){
+ document.getElementById('wtitle').textContent='Il tuo patrimonio';
  const amount=document.getElementById('wamount'),legend=document.getElementById('wlegend'),ring=document.getElementById('wring');
  const valid=Number.isSafeInteger(sum)&&sum>0&&v.every(x=>x===null||Number.isSafeInteger(x)&&x>=0)&&v.reduce((a,b)=>a+(b||0),0)<=sum;
  amount.textContent=valid?euros(sum):'Apri Portafogli ›';
@@ -1834,7 +1835,11 @@ function renderRing(pie,sum,values,invested,split=false){
 }
 {
 const box=el('invText'),save=el('invSave'),view=el('invView'),msg=el('invMsg'),key='vfe.invested.1';
-function showInvested(commit=true){
+function showInvested(commit=true,preview=false){
+ if(preview===true){
+ const data=readEstimate(box.value);
+ displayEstimate(data,'Riepilogo VFE1');return
+ }
  view.replaceChildren();
  if(!box.value.trim()){msg.textContent="Il riquadro è vuoto. Incolla il codice VFE1 ricevuto in chat oppure usa Importa da Notion più sotto.";return}
  const [version,date,total,...rows]=box.value.trim().split(/\s+/);
@@ -1860,6 +1865,44 @@ function showInvested(commit=true){
  for(const [,type,code,q,c] of list.sort((a,b)=>b[4]-a[4]))add(panel,'p',code+' × '+q+' · '+euros(+c));
  try{if(save.checked){localStorage.setItem(key,box.value);msg.textContent+=' Salvato in questo browser.'}else if(commit) localStorage.removeItem(key)}catch{msg.textContent+=' Archivio locale non disponibile.'}
 }
+function readEstimate(code,meta){
+ const [tag,date,invested,p,...rows]=String(code).trim().split(/\s+/);
+ const bad=()=>{throw Error('Stima non disponibile o incoerente. Home invariata.')};
+ if(tag!=='VFE1'||!/^\d{4}-\d\d-\d\d$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||Date.parse(date)>Date.now()+7200000||!/^\d{1,14}$/.test(invested)||!/^P\/\d{1,14}$/.test(p)||!rows.length||rows.length>500)bad();
+ const sum=Number(p.slice(2)),v=Array(9).fill(0),seen=new Set();
+ if(!sum||sum<+invested)bad();
+ for(const row of rows){
+ const m=/^([AEMOX])\/([A-Z0-9._-]{1,24})\/(\d{1,10}(?:[.,]\d{1,8})?)\/(\d{1,14})$/i.exec(row);
+ if(!m||!Number(m[3].replace(',','.'))||seen.has(m[2].toUpperCase()))bad();
+ seen.add(m[2].toUpperCase());v['AEM-OX'.indexOf(m[1].toUpperCase())]+=Number(m[4])
+ }
+ if(v.reduce((a,b)=>a+b,0)!==+invested)bad();
+ v[6]=sum-Number(invested);
+ if(meta&&(meta.date!==date||!meta.status||/sospes/i.test(meta.status)||[meta.total,meta.invested,meta.cash].some((x,i)=>!Number.isFinite(x)||Math.round(x*100)!==[sum,+invested,v[6]][i])))bad();
+ return {sum,v,date}
+}
+function displayEstimate({sum,v,date},status){
+ homeWealth(sum,v);
+ el('wtitle').textContent=status+' · '+date.split('-').reverse().join('/')+(Date.now()-Date.parse(date)>7*86400000?' · storico':'');
+ el('wlegend').querySelectorAll('div span:first-child').forEach(n=>{if(n.textContent==='Obbligazioni')n.textContent='Altri strumenti'});
+ location.hash='menu'
+}
+el('toHomeVFE').onclick=()=>{try{showInvested(false,true)}catch(e){msg.textContent=e.message}};
+el('loadHistoryVFE').onclick=async function(){
+ const field=el('privateKeyVFE'),key=field.value.trim(),status=el('historyStatus');field.value='';
+ if(key.length<24||/^(ntn_|secret_)/i.test(key)){status.textContent='Inserisci la chiave VFE dedicata.';return}
+ this.disabled=true;el('loadPrivateVFE').disabled=true;status.textContent='Verifica storico…';
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
+ try{
+ const r=await fetch('https://vfe-portfolio.carton-iphone.workers.dev/portfolio?view=history',{headers:{Authorization:'Bearer '+key},cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal});
+ if(!r.ok)throw Error(r.status===401?'Chiave VFE non valida.':'Storico non raggiungibile. Verifica accesso Notion.');
+ const m=await r.json();
+ if(!m.history)throw Error('Storico non disponibile sul servizio privato. Usa il codice VFE1.');
+ const data=readEstimate(m.code,m);
+ displayEstimate(data,m.status);
+ status.textContent=m.date+' · '+m.status+' · '+(m.coverage||'Copertura non indicata')
+ }catch(e){status.textContent=e.message}finally{clearTimeout(timer);this.disabled=false;el('loadPrivateVFE').disabled=false}
+};
 el('invLoad').onclick=showInvested;
 box.oninput=()=>{if(box.value.trim())showInvested(false);else{view.replaceChildren();msg.textContent='Incolla il riepilogo VFE1 per vedere il grafico.'}};
 save.onchange=()=>{if(save.checked){showInvested();return}if(!save.checked)try{localStorage.removeItem(key)}catch{msg.textContent='Archivio locale non disponibile.'}};
@@ -1872,7 +1915,7 @@ portfolio.forEach(f=>f.addEventListener('input',()=>{vfeTactical.record(null);so
 el('loadPrivateVFE').onclick=async function(){
  const key=keyVFE.value.trim();keyVFE.value='';
  if(key.length<24||/^(ntn_|secret_)/i.test(key)){sourceVFE.textContent='Usa solo la chiave VFE dedicata di almeno 24 caratteri.';return}
- this.disabled=true;portfolio.forEach(f=>f.disabled=true);
+ this.disabled=true;el('loadHistoryVFE').disabled=true;portfolio.forEach(f=>f.disabled=true);
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
  vfeTactical.record(null);sourceVFE.textContent='Verifica del registro Notion…';
  try{
@@ -1889,7 +1932,7 @@ el('loadPrivateVFE').onclick=async function(){
  add(sourceVFE,'small','Il grafico distingue gli strumenti. I campi azionari qui sotto li raggruppano per strategia.');
  }
  }catch(e){sourceVFE.textContent=(e instanceof TypeError||ctrl.signal.aborted?'Worker privato non raggiungibile.':e.message)+' Importazione sospesa. Valori precedenti invariati.'}
- finally{clearTimeout(timer);this.disabled=false;portfolio.forEach(f=>f.disabled=false)}
+ finally{clearTimeout(timer);this.disabled=false;el('loadHistoryVFE').disabled=false;portfolio.forEach(f=>f.disabled=false)}
 };
 function defensiveWeights(inf,old,rate){
  const hot=inf>2.5||inf-old>=.5-1e-9,cool=!hot&&inf<=2&&old-inf>=.5-1e-9,bonus=rate-inf>=1-1e-9;
