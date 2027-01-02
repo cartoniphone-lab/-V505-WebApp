@@ -153,7 +153,7 @@ html{scroll-padding-bottom:100px}
 <div class="line"><label class="btn">Apri CSV<input hidden type="file" id="file" accept=".csv,text/csv"></label><button id="download">Scarica esempio</button></div>
 <p id="status" role="status"></p><details><summary>Formato del CSV</summary><code>ticker,anno,cfo,capex<br>MSFT,2025,136162,64551</code><p>Un record per anno e ticker. Decimali con punto, nessun campo vuoto. L'importazione sostituisce la tabella in memoria.</p></details></section>
 </div><div data-vpage="info"><div class="vfeSection" translate="no"><img src="./vfe-oro-180.png" width="40" height="40" alt="VFE"><span class="vfeName">Value Financial Engine</span><small>PROVA WEB 04</small></div><p>Dati storici o inseriti manualmente. Nessuna quotazione in tempo reale, connessione al motore privato o esecuzione di ordini.</p>
-</div><div data-vpage="watchlist"><section><h2>Watchlist globale</h2><p>Collaudo: nuovi titoli con punteggio tecnico manuale ≥ 85/100; screening ≥ 85/100. Le analisi valide aggiornano anche i titoli già registrati. Nessun ordine.</p><label>Chiave VFE<input id="watchKey" type="password" autocomplete="off" spellcheck="false" placeholder="Chiave VFE dedicata, non token Notion"></label><button id="watchConnect" type="button">Collega Notion</button> <button id="watchRefresh" type="button" disabled>Aggiorna elenco</button> <button id="watchDisconnect" type="button" disabled>Disconnetti</button><p id="watchStatus" role="status">Collega Notion per leggere la Watchlist e attivare il salvataggio delle ricerche nella sessione.</p><p><a href="#connessioni">Gestisci connessione e chiave cifrata</a></p><label>Filtro mercato<select id="watchMarket"><option value="">Tutti</option></select></label><label>Stato<select id="watchState"><option value="OSSERVARE">In osservazione</option><option value="">Tutti</option><option value="ARCHIVIATO">Archiviati</option></select></label><label>Ordina per<select id="watchSort"><option value="score">Punteggio</option><option value="technical">Tecnico</option><option value="fundamental">Fondamentale</option><option value="macro">Macro</option><option value="overall">Complessivo sperimentale</option><option value="date">Seduta</option></select></label><div id="watchRows"></div><p><a href="https://app.notion.com/p/4487f4e8f8d181e08e64f10c5aeeca11" target="_blank" rel="noopener noreferrer">Apri registro Notion</a></p></section></div><div data-vpage="connessioni"><section id="connVFE"><style>
+</div><div data-vpage="watchlist"><section><h2>Watchlist globale</h2><p>Notion è il registro di riferimento per tutti i mercati. In osservazione: punteggio di ammissione ≥ 85/100 e stato OSSERVARE. Le analisi valide aggiornano anche i titoli già registrati. Nessun ordine.</p><label>Chiave VFE<input id="watchKey" type="password" autocomplete="off" spellcheck="false" placeholder="Chiave VFE dedicata, non token Notion"></label><button id="watchConnect" type="button">Collega Notion</button> <button id="watchRefresh" type="button" disabled>Aggiorna elenco</button> <button id="watchDisconnect" type="button" disabled>Disconnetti</button><p id="watchStatus" role="status">Collega Notion per leggere la Watchlist e attivare il salvataggio delle ricerche nella sessione.</p><p><a href="#connessioni">Gestisci connessione e chiave cifrata</a></p><label>Filtro mercato<select id="watchMarket"><option value="">Tutti</option></select></label><label>Stato<select id="watchState"><option value="OSSERVARE">In osservazione · ≥ 85/100</option><option value="">Tutti</option><option value="ARCHIVIATO">Archiviati</option></select></label><label>Ordina per<select id="watchSort"><option value="score">Punteggio</option><option value="technical">Tecnico</option><option value="fundamental">Fondamentale</option><option value="macro">Macro</option><option value="overall">Complessivo sperimentale</option><option value="date">Seduta</option></select></label><div id="watchRows"></div><p><a href="https://app.notion.com/p/4487f4e8f8d181e08e64f10c5aeeca11" target="_blank" rel="noopener noreferrer">Apri registro Notion</a></p></section></div><div data-vpage="connessioni"><section id="connVFE"><style>
 #connVFE{background:#fffdf6;border:1px solid #c9b17d;color:#073d31}
 #connVFE h2{margin-bottom:8px}#connVFE h3{margin:18px 0 6px;font-size:16px}
 #connVFE input{font-size:16px}#connVFE button{margin:4px 0;width:100%}
@@ -2057,27 +2057,28 @@ id('euRun').onclick=async function(){
 'use strict';
 const $=id=>document.getElementById(id),put=(p,t,v)=>{const a=document.createElement(t);a.textContent=v;p.append(a);return a};
 const endpoint='https://vfe-portfolio.carton-iphone.workers.dev/portfolio?view=watchlist',threshold=85;
-let key='',rows=[],epoch=0,busy=false,vaultBusy=false;
+let key='',rows=[],epoch=0,busy=false,vaultBusy=false,refreshing=false,readSeq=0,lastSync=0;
 const vaultName='vfe.watchlist.connection.v1',encoder=new TextEncoder(),decoder=new TextDecoder();
 const validKey=k=>typeof k==='string'&&k.length>=24&&k.length<=512&&!/^(ntn_|secret_)/i.test(k);
 window.vfeSharedKey=()=>key;
 const fmt=v=>typeof v==='number'&&Number.isFinite(v)?v.toLocaleString('it-IT',{maximumFractionDigits:2}):'N/D';
 const codes={US:'USA',MI:'Milano',L:'Londra',PA:'Parigi',DE:'Xetra',F:'Francoforte',MC:'Madrid'};
 const markets={USA:'US',Milano:'MI',Londra:'L',Parigi:'PA',Xetra:'DE',Francoforte:'F',Madrid:'MC'};
+const admitted=r=>r.state==='OSSERVARE'&&Number.isFinite(r.score)&&r.score>=threshold&&r.score<=100;
 function render(){
  const picker=$('watchMarket'),old=picker.value;
  picker.replaceChildren();put(picker,'option','Tutti').value='';
  for(const market of [...new Set(rows.map(r=>r.market).filter(Boolean))].sort())put(picker,'option',market).value=market;
  if([...picker.options].some(o=>o.value===old))picker.value=old;
  const state=$('watchState').value,field=$('watchSort').value;
- const result=rows.filter(r=>(!picker.value||r.market===picker.value)&&(!state||r.state===state));
+ const result=rows.filter(r=>(!picker.value||r.market===picker.value)&&(!state||r.state===state)&&(state!=='OSSERVARE'||admitted(r)));
  result.sort((a,b)=>field==='date'?String(b.date||'').localeCompare(String(a.date||'')):(Number.isFinite(b[field])?b[field]:-1)-(Number.isFinite(a[field])?a[field]:-1));
  const target=$('watchRows');target.replaceChildren();
  if(!result.length){put(target,'p','Nessun titolo corrisponde ai filtri.');return}
  for(const r of result){
  const d=put(target,'div','');d.style.cssText='border-top:1px solid #d6c6a5;padding:12px 0';
  put(d,'h3',String(r.ticker||'N/D')+' · '+String(r.market||'N/D'));
- put(d,'p',fmt(r.score)+'/100 · '+(r.source||'Fonte N/D')+(r.test?' · COLLAUDO':'')+' · '+(r.state||'Stato N/D'));
+ put(d,'p',fmt(r.score)+'/100 · '+(r.source||'Fonte N/D')+(r.test?' · COLLAUDO':'')+' · '+(r.state||'Stato N/D')+(r.state==='OSSERVARE'&&!admitted(r)?' · Punteggio non ammissibile':''));
  put(d,'p','Tecnico '+fmt(r.technical)+' · Fondamentale '+fmt(r.fundamental)+' · Macro '+fmt(r.macro)+' · Complessivo '+fmt(r.overall));
  put(d,'p',[r.country,r.sector,r.strategy,r.date,Number.isFinite(r.price)?fmt(r.price)+' '+(r.currency||''):''].filter(Boolean).join(' · '));
  if(r.note)put(d,'p',String(r.note).slice(0,800));
@@ -2088,7 +2089,7 @@ function render(){
  $('ticker16').value=r.ticker;$('ticker16').dispatchEvent(new Event('input'));
  location.hash='titoli';
  };
- }
+ }else if(!market){put(d,'small','Titolo presente in Notion · analisi locale non ancora disponibile per questo mercato.');}
  }
 }
 async function request(method,data,k){
@@ -2119,7 +2120,7 @@ function connected(v){
  updateVault();
 }
 function lock(){
- epoch++;key='';rows=[];render();connected(false);
+ epoch++;key='';rows=[];lastSync=0;render();connected(false);
  $('watchStatus').textContent='Disconnesso. La chiave cifrata eventualmente salvata resta bloccata.';
 }
 function setNote(message){$('connNote').textContent=message}
@@ -2150,9 +2151,9 @@ async function withVault(fn){
  finally{vaultBusy=false;updateVault()}
 }
 async function load(k,token){
- const m=await request('GET',null,k);if(token!==epoch)return false;
- if(!Array.isArray(m.rows))throw Error('Risposta Watchlist non valida.');
- rows=m.rows;render();$('watchStatus').textContent='Notion collegato · '+rows.length+' righe · salvataggio manuale attivo nella sessione.';if(key)connected(true);return true;
+ const seq=++readSeq,m=await request('GET',null,k);if(token!==epoch||seq!==readSeq)return false;
+ if(!Array.isArray(m.rows)||m.rows.some(r=>!r||typeof r!=='object'))throw Error('Risposta Watchlist non valida.');
+ rows=m.rows;lastSync=Date.now();render();$('watchStatus').textContent='Notion sincronizzato · '+rows.filter(admitted).length+' in osservazione / '+rows.length+' totali · '+new Date(lastSync).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+' · aggiornamento automatico a pagina aperta.';if(key)connected(true);return true;
 }
 async function connect(k){
  if(!validKey(k)){$('watchStatus').textContent='Inserisci la chiave VFE, non il token Notion.';setNote('Inserisci la chiave VFE dedicata.');return false}
@@ -2182,7 +2183,15 @@ $('connUnlock').onclick=()=>withVault(async()=>{
 $('connLock').onclick=()=>{lock();setNote('Collegamento bloccato. Sblocca con la passphrase o inserisci la chiave VFE.')};
 $('connForget').onclick=()=>{lock();try{localStorage.removeItem(vaultName);setNote('Chiave salvata rimossa.')}catch{setNote('Impossibile rimuovere la chiave dalla memoria locale.')}updateVault()};
 updateVault();
-$('watchRefresh').onclick=async()=>{if(!key)return;const token=epoch;try{await load(key,token)}catch(e){if(token===epoch)$('watchStatus').textContent=e.message}};
+async function refreshWatch(){
+ if(!key||busy||vaultBusy||refreshing)return;
+ refreshing=true;const token=epoch,seq=readSeq+1;
+ try{await load(key,token)}catch(e){if(token===epoch&&seq===readSeq)$('watchStatus').textContent='Aggiornamento non riuscito: '+e.message+(lastSync?' · visibili i dati dell’ultima sincronizzazione.':'')}
+ finally{refreshing=false}
+}
+function refreshVisible(){if(location.hash==='#watchlist'&&!document.hidden)void refreshWatch()}
+$('watchRefresh').onclick=refreshWatch;
+window.addEventListener('hashchange',refreshVisible);window.addEventListener('focus',refreshVisible);document.addEventListener('visibilitychange',refreshVisible);setInterval(refreshVisible,60000);
 $('watchDisconnect').onclick=()=>{lock();setNote('Collegamento bloccato. Puoi sbloccare o rimuovere la chiave cifrata in Connessioni.')};
 ['watchMarket','watchState','watchSort'].forEach(id=>$(id).onchange=render);
 window.vfeWatchCapture=async function(payload){
