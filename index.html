@@ -110,12 +110,20 @@ html{scroll-padding-bottom:100px}
 #euVFE input{width:100%;font-size:16px;padding:10px}
 #euVFE a{display:block;color:#115641;padding:6px 0;overflow-wrap:anywhere}
 #euVFE button{background:#063d31;color:#fff4d2;width:100%;margin-top:8px}
-</style><h2>Scenari macro e mercati</h2><p>Europa · 7 paesi, settori e alternative alle azioni</p>
+</style><h2>Scenari macro e mercati</h2><p>Europa, Stati Uniti e Asia · scenari macro, settori e alternative alle azioni</p>
 <div id="euPublic" style="border:1px solid #d6c6a5;padding:12px;border-radius:12px;margin:12px 0;background:#fff">
 <strong>PIL reale · 3° trimestre 2026</strong><p style="font-size:13px;margin:4px 0 10px">Variazione sul trimestre precedente · dati storici pubblici</p>
 <div style="display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid #ece6d8"><span>Italia</span><b style="color:#075a42">+0,1%</b></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid #ece6d8"><span>Germania</span><b style="color:#075a42">+0,1%</b></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid #ece6d8"><span>Francia</span><b style="color:#933b27">−0,2%</b></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid #ece6d8"><span>Spagna</span><b style="color:#075a42">+0,6%</b></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid #ece6d8"><span>Paesi Bassi</span><b style="color:#075a42">+0,6%</b></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid #ece6d8"><span>Regno Unito</span><b style="color:#075a42">+0,6%</b></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid #ece6d8"><span>Svizzera</span><b style="color:#933b27">−0,1%</b></div>
 <small>Solo PIL · tassi e giudizi operativi non verificati.</small><div style="display:flex;gap:14px"><a target="_blank" rel="noopener noreferrer" href="https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-07122026-ap">Eurostat</a><a target="_blank" rel="noopener noreferrer" href="https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/quarterlynationalaccounts/JulytoSeptember2026">ONS · UK</a></div></div>
-<label>Chiave VFE<input type="password" id="euKey" autocomplete="off" placeholder="Usa solo la chiave VFE"></label><button type="button" id="euRun">Carica ultimo screening</button><p role="status" id="euState">Rapporto privato da Notion · nessun ordine</p><div id="euReport"></div></section><section><details><summary style="font-size:1.08rem;font-weight:700">Quote difensive in euro</summary>
+<label>Chiave VFE<input type="password" id="euKey" autocomplete="off" placeholder="Usa solo la chiave VFE"></label><button type="button" id="euRun">Carica ultimo screening</button><p role="status" id="euState">Rapporto privato da Notion · nessun ordine</p><div id="euReport"></div></section>
+<section id="macroDefReview"><h2>Regime Macro e Difesa</h2>
+<p>Simulazione REVIEW · nessun segnale operativo o ordine. I mercati osservati non cambiano quelli negoziabili.</p>
+<details open><summary>Valutazione manuale documentata</summary>
+<label>Data di valutazione<input id="mdDate" type="date"></label>
+<label>Fonti e riferimenti (per tutti gli indicatori)<textarea id="mdSources" rows="3" placeholder="Fonte, periodo osservato e motivazione per ogni indicatore"></textarea></label>
+<div id="mdFactors"></div>
+<button type="button" id="mdRun">Calcola regime sperimentale</button>
+<div id="mdResult" role="status" aria-live="polite"></div></details></section><section><details><summary style="font-size:1.08rem;font-weight:700">Quote difensive in euro</summary>
 <p>Scenario sperimentale, senza backtest. Il budget difensivo è parte del patrimonio totale. Escludi da questo budget la riserva per le spese e le somme destinate ad azioni e trading.</p>
 <p>Usa patrimonio e posizioni della sezione Allocazione attuale.</p><div id="macroBudget"></div>
 <button type="button" id="macroLoad">Aggiorna dati BCE</button>
@@ -2028,7 +2036,7 @@ el('macroLoad').onclick=async function(){
 (()=>{
 const id=x=>document.getElementById(x),out=id('euReport'),state=id('euState');
 const put=(p,t,v)=>{const a=document.createElement(t);a.textContent=v;p.append(a);return a};
-const countries={IT:'Italia',DE:'Germania',FR:'Francia',ES:'Spagna',NL:'Paesi Bassi',GB:'Regno Unito',CH:'Svizzera'};
+const countries={IT:'Italia',DE:'Germania',FR:'Francia',ES:'Spagna',NL:'Paesi Bassi',GB:'Regno Unito',CH:'Svizzera',US:'Stati Uniti',JP:'Giappone',CN:'Cina',IN:'India',TW:'Taiwan',KR:'Corea del Sud'};
 function displayMacro(m){
  if(!m.macro||!['PRONTO','PARZIALE'].includes(m.Stato)||!/^\d{4}-\d{2}-\d{2}$/.test(m.date)||!Number.isFinite(Date.parse(m.date))||Date.parse(m.date)>Date.now()+7200000||!m.Scenario)throw Error('Nessun rapporto valido disponibile.');
  const partial=m.Stato==='PARZIALE'||[...Object.keys(countries),'Copertura','Fonti','Paesi','Settori','Alternative'].some(k=>!m[k]);
@@ -2209,4 +2217,57 @@ window.vfeWatchCapture=async function(payload){
  }catch(e){if(token===epoch)status.textContent='Watchlist: '+e.message+' Nessun salvataggio confermato.'}finally{busy=false}
 };
 })();
-</script></html>
+</script><script>
+(function(root){
+'use strict';
+const factors=[
+ {key:'growth',label:'Crescita e ciclo economico',weight:25,help:'PIL reale, PMI, occupazione: accelerazione o deterioramento.'},
+ {key:'policy',label:'Inflazione e politica monetaria',weight:20,help:'Inflazione rispetto al target, direzione dei tassi e condizioni finanziarie.'},
+ {key:'trend',label:'Trend e ampiezza azionaria',weight:25,help:'Indici di riferimento, partecipazione al rialzo e forza relativa.'},
+ {key:'stress',label:'Stress finanziario',weight:20,help:'Volatilità, spread di credito e tensioni di liquidità.'},
+ {key:'geo',label:'Rischio geopolitico ed energetico',weight:10,help:'Rischi commerciali, energetici e politici documentati.'}
+];
+function evaluate(ratings,date,sources,now=new Date()){
+ if(!Array.isArray(ratings)||ratings.length!==factors.length||!ratings.every(x=>Number.isInteger(x)&&x>=0&&x<=4))return {status:'INCOMPLETO'};
+ if(typeof sources!=='string'||!sources.trim())return {status:'FONTI_MANCANTI'};
+ if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date))return {status:'DATA_NON_VALIDA'};
+ const t=Date.parse(date+'T00:00:00Z'), current=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate());
+ if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,10)!==date||t>current)return {status:'DATA_NON_VALIDA'};
+ if(current-t>3*86400000)return {status:'DATI_STORICI'};
+ const score=factors.reduce((a,f,i)=>a+f.weight*ratings[i]/4,0);
+ let regime=score>=75?'FAVOREVOLE':score>=50?'NEUTRALE':score>=35?'DIFENSIVO':'CRITICO';
+ // Severe stress is a veto; never override structural portfolio or strategy constraints.
+ if(ratings[3]===0||ratings[4]===0)regime='CRITICO';
+ return {status:'REVIEW',score,regime,tacticalCeiling:{FAVOREVOLE:10,NEUTRALE:5,DIFENSIVO:0,CRITICO:0}[regime],ordersEnabled:false};
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={factors,evaluate};
+if(!root.document)return;
+const d=root.document,id=k=>d.getElementById(k),host=id('mdFactors'),out=id('mdResult');
+if(!host||!out)return;
+const labels=['Molto sfavorevole','Sfavorevole','Neutro','Favorevole','Molto favorevole'];
+const fields=factors.map(f=>{
+ const lab=d.createElement('label');lab.textContent=f.label+' · '+f.weight+'%';
+ const select=d.createElement('select');select.style.cssText='display:block;width:100%;margin:6px 0;padding:10px;font-size:16px';
+ for(const [value,title] of [['','Non valutato'],...labels.map((v,i)=>[String(i),v])]){
+  const option=d.createElement('option');option.value=value;option.textContent=title;select.append(option);
+ }
+ lab.append(select);host.append(lab);
+ const hint=d.createElement('small');hint.textContent=f.help;host.append(hint);
+ return select;
+});
+function reset(){out.textContent='Valutazione da ricalcolare.'}
+[...fields,id('mdDate'),id('mdSources')].forEach(f=>f.addEventListener('input',reset));
+id('mdRun').addEventListener('click',()=>{
+ const res=evaluate(fields.map(f=>f.value===''?NaN:Number(f.value)),id('mdDate').value,id('mdSources').value);
+ out.replaceChildren();
+ const add=(tag,text)=>{const a=d.createElement(tag);a.textContent=text;out.append(a)};
+ if(res.status!=='REVIEW'){add('p','Calcolo sospeso · '+res.status+'. Completa tutti i fattori con fonti documentate e una valutazione recente.');return}
+ add('h3',res.regime+' · '+res.score.toLocaleString('it-IT',{maximumFractionDigits:2})+'/100');
+ add('p','Limite sperimentale per nuove posizioni tattiche: '+res.tacticalCeiling+'% del patrimonio, nel rispetto dei limiti esistenti. Non è un importo da investire.');
+ add('p','Buy & Hold: nessuna vendita automatica. Quote difensive: resta necessario calcolare e verificare separatamente il budget e la riserva per le spese.');
+ add('small','Pesi, soglie e veto non convalidati con un backtest storico. Valutazione manuale: fonti e contenuto non verificati automaticamente.');
+});
+})(typeof window==='undefined'?globalThis:window);
+
+</script>
+</html>
