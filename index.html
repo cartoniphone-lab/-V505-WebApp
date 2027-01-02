@@ -1,4 +1,4 @@
-<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://vfe-portfolio.carton-iphone.workers.dev/portfolio https://data-api.ecb.europa.eu/service/data/ https://vfe-market-api.carton-iphone.workers.dev/search https://vfe-market-api.carton-iphone.workers.dev/chart https://proxy.cors.dev/ https://api.openfigi.com/v3/ https://api.twelvedata.com/time_series https://query1.finance.yahoo.com/v8/finance/chart/; img-src 'self' data:; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/legacy/build/; style-src 'unsafe-inline'; base-uri 'none';form-action 'none'"><link rel="apple-touch-icon" sizes="180x180" href="./vfe-oro-180.png"><link rel="icon" type="image/png" href="./vfe-oro-180.png"><meta name="apple-mobile-web-app-title" content="VFE"><title>VFE · Value Financial Engine</title>
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://stats.bis.org/api/v1/data/WS_CBPOL/ https://vfe-portfolio.carton-iphone.workers.dev/portfolio https://data-api.ecb.europa.eu/service/data/ https://vfe-market-api.carton-iphone.workers.dev/search https://vfe-market-api.carton-iphone.workers.dev/chart https://proxy.cors.dev/ https://api.openfigi.com/v3/ https://api.twelvedata.com/time_series https://query1.finance.yahoo.com/v8/finance/chart/; img-src 'self' data:; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/legacy/build/; style-src 'unsafe-inline'; base-uri 'none';form-action 'none'"><link rel="apple-touch-icon" sizes="180x180" href="./vfe-oro-180.png"><link rel="icon" type="image/png" href="./vfe-oro-180.png"><meta name="apple-mobile-web-app-title" content="VFE"><title>VFE · Value Financial Engine</title>
 <style>
 *{box-sizing:border-box}body{max-width:760px;margin:auto;padding:24px 18px 50px;background:#c4d6ce;color:#123937;font:16px/1.45 system-ui}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:800;letter-spacing:2px;background:#084737;color:#fff;border-radius:14px;padding:16px clamp(12px,4vw,20px)}small{font-size:12px;letter-spacing:.5px;font-weight:600}header small{color:#084737;background:#c3efcf;padding:6px 10px;border-radius:20px}h1{font-size:30px;letter-spacing:-1px;margin:26px 0 12px}h2{font-size:19px}article{padding:22px;border-radius:20px;background:#103e3e;color:white}strong{font-size:36px;letter-spacing:-1px}p,summary{font-size:14px}article p{color:#c8e8db;margin:4px 0 15px}button,input,select,.btn{font:inherit;border:1px solid #becfc7;border-radius:10px;padding:10px;color:inherit;background:white;max-width:100%;min-width:0}button,.btn,summary,select{cursor:pointer}select{width:100%;margin-bottom:14px}button,.btn{font-size:14px;font-weight:600}button{background:#116456;color:white;border:0}section,details{background:white;border-radius:16px;padding:16px;margin-top:14px}section h2{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{width:100%;margin:4px 0 12px}label{font-size:14px}a{color:#14685d}i{display:block;height:9px;border-radius:9px;background:#60d4ae;margin:5px 0 10px}#chart{font-size:13px;font-variant-numeric:tabular-nums}#msg{color:#993700}code{overflow-wrap:anywhere}summary{font-weight:700}
 .pick{position:relative;display:block;text-align:center;overflow:hidden;margin:12px 0}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#joint{overflow-wrap:anywhere}#joint article{padding:16px;margin:14px 0}#joint h2{margin:6px 0 10px}#joint h3,#pout h3{font-size:16px;margin:20px 0 6px}.metric9{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe9e3;padding:9px 0;font-size:14px}.metric9 b{text-align:right}.note9{background:#fff3d8;color:#704609;padding:12px;border-radius:10px}#pout details{margin:0;padding:10px 0;border-radius:0;border-bottom:1px solid #dfe9e3}#pout summary{font-weight:500}#joint .verdict{margin:12px 0;padding:14px;background:#f2f6f3;border-radius:12px;border-left:4px solid #46716a}#joint .verdict b{display:block;font-size:18px;margin:3px 0}#joint .verdict p{margin:4px 0}#joint .watch{background:#fff5da;border-color:#bf8217}.decision33{margin:14px 0;padding:14px;border-radius:14px;background:#edf5f2;border-left:4px solid #296358;overflow-wrap:anywhere}.decision33[data-state="VENDERE"]{background:#fff0eb;border-color:#a53120}.decision33[data-state="OSSERVARE"]{background:#fff6e2;border-color:#a27019}.decision33 h3{margin:7px 0;font-size:21px}.decision33 p,.decision33 li{font-size:15px;line-height:1.42}.decision33 ul{padding-left:19px;margin:6px 0 14px}.decision33 label{display:block;margin:12px 0}.decision33 select{width:100%;margin-top:5px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
@@ -127,7 +127,33 @@ html{scroll-padding-bottom:100px}
 <details class="euCountry" data-country="Italia"><summary><span>Italia</span><b style="color:#075a42">+0,1%</b></summary><div class="euCountryBody"><p>PIL reale · 3° trimestre 2026 · variazione sul trimestre precedente.</p><p class="euPublicNote">Dati storici. Carica lo screening per l’analisi macro del paese.</p></div></details><details class="euCountry" data-country="Germania"><summary><span>Germania</span><b style="color:#075a42">+0,1%</b></summary><div class="euCountryBody"><p>PIL reale · 3° trimestre 2026 · variazione sul trimestre precedente.</p><p class="euPublicNote">Dati storici. Carica lo screening per l’analisi macro del paese.</p></div></details><details class="euCountry" data-country="Francia"><summary><span>Francia</span><b style="color:#933b27">−0,2%</b></summary><div class="euCountryBody"><p>PIL reale · 3° trimestre 2026 · variazione sul trimestre precedente.</p><p class="euPublicNote">Dati storici. Carica lo screening per l’analisi macro del paese.</p></div></details><details class="euCountry" data-country="Spagna"><summary><span>Spagna</span><b style="color:#075a42">+0,6%</b></summary><div class="euCountryBody"><p>PIL reale · 3° trimestre 2026 · variazione sul trimestre precedente.</p><p class="euPublicNote">Dati storici. Carica lo screening per l’analisi macro del paese.</p></div></details><details class="euCountry" data-country="Paesi Bassi"><summary><span>Paesi Bassi</span><b style="color:#075a42">+0,6%</b></summary><div class="euCountryBody"><p>PIL reale · 3° trimestre 2026 · variazione sul trimestre precedente.</p><p class="euPublicNote">Dati storici. Carica lo screening per l’analisi macro del paese.</p></div></details><details class="euCountry" data-country="Regno Unito"><summary><span>Regno Unito</span><b style="color:#075a42">+0,6%</b></summary><div class="euCountryBody"><p>PIL reale · 3° trimestre 2026 · variazione sul trimestre precedente.</p><p class="euPublicNote">Dati storici. Carica lo screening per l’analisi macro del paese.</p></div></details><details class="euCountry" data-country="Svizzera"><summary><span>Svizzera</span><b style="color:#933b27">−0,1%</b></summary><div class="euCountryBody"><p>PIL reale · 3° trimestre 2026 · variazione sul trimestre precedente.</p><p class="euPublicNote">Dati storici. Carica lo screening per l’analisi macro del paese.</p></div></details>
 <details class="euCountry" data-country="Stati Uniti"><summary><span>Stati Uniti</span><b style="color:#075a42">+1,1%</b></summary><div class="euCountryBody"><p>PIL reale · 3° trimestre 2026 · variazione sul trimestre precedente.</p><p>OCSE 14/12/2026; dato trimestrale</p><p class="euPublicNote">Dati storici. Carica lo screening per l’analisi macro del paese.</p></div></details><details class="euCountry" data-country="Giappone"><summary><span>Giappone</span><b style="color:#933b27">−0,2%</b></summary><div class="euCountryBody"><p>PIL reale · 3° trimestre 2026 · variazione sul trimestre precedente.</p><p>OCSE 14/12/2026; dato trimestrale</p><p class="euPublicNote">Dati storici. Carica lo screening per l’analisi macro del paese.</p></div></details><details class="euCountry" data-country="Cina"><summary><span>Cina</span><b style="color:#075a42">+1,2%</b></summary><div class="euCountryBody"><p>PIL reale · 3° trimestre 2026 · variazione sul trimestre precedente.</p><p>OCSE 14/12/2026; dato trimestrale</p><p class="euPublicNote">Dati storici. Carica lo screening per l’analisi macro del paese.</p></div></details><details class="euCountry" data-country="India"><summary><span>India</span><b style="color:#075a42">+2,0%</b></summary><div class="euCountryBody"><p>PIL reale · 3° trimestre 2026 · variazione sul trimestre precedente.</p><p>OCSE 14/12/2026; dato trimestrale</p><p class="euPublicNote">Dati storici. Carica lo screening per l’analisi macro del paese.</p></div></details><details class="euCountry" data-country="Taiwan"><summary><span>Taiwan</span><b style="color:#075a42">+2,86%</b></summary><div class="euCountryBody"><p>PIL reale · 3° trimestre 2026 · variazione sul trimestre precedente.</p><p>DGBAS 27/11/2026; dato trimestrale ricavato da 11,94% annualizzato</p><p class="euPublicNote">Dati storici. Carica lo screening per l’analisi macro del paese.</p></div></details><details class="euCountry" data-country="Corea del Sud"><summary><span>Corea del Sud</span><b style="color:#075a42">+1,1%</b></summary><div class="euCountryBody"><p>PIL reale · 3° trimestre 2026 · variazione sul trimestre precedente.</p><p>OCSE 14/12/2026; dato trimestrale</p><p class="euPublicNote">Dati storici. Carica lo screening per l’analisi macro del paese.</p></div></details><small>Copertura del riepilogo storico: 13/13 Paesi. Nuovi sei Paesi: OCSE 14/12/2026 e DGBAS 27/11/2026; Taiwan convertito da tasso annualizzato (11,94%). Fonti e date di revisione possono differire. Solo PIL: non è un segnale operativo.</small><div style="display:flex;gap:14px"><a target="_blank" rel="noopener noreferrer" href="https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-07122026-ap">Eurostat</a><a target="_blank" rel="noopener noreferrer" href="https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/quarterlynationalaccounts/JulytoSeptember2026">ONS · UK</a></div><div style="display:flex;gap:14px;flex-wrap:wrap"><a target="_blank" rel="noopener noreferrer" href="https://www.oecd.org/en/data/insights/statistical-releases/2026/12/g20-gdp-growth-third-quarter-2026.html">OCSE · G20</a><a target="_blank" rel="noopener noreferrer" href="https://eng.stat.gov.tw/News_Content.aspx?n=2337&amp;s=236907">DGBAS · Taiwan</a></div></div>
 <label>Chiave VFE<input type="password" id="euKey" autocomplete="off" placeholder="Usa solo la chiave VFE"></label><button type="button" id="euRun">Carica ultimo screening</button><p role="status" id="euState">Rapporto privato da Notion · nessun ordine</p><div id="euReport"></div></section>
-<section id="macroDefReview"><h2>Regime Macro e Difesa</h2>
+<section id="fxVFE"><style>
+#fxVFE{background:#fffdf6;border:1px solid #c9b17d;color:#073d31}
+#fxVFE h2{font:600 23px Georgia,serif;margin:0 0 8px}
+#fxVFE button{background:#063d31;color:#fff4d2;width:100%;margin:8px 0}
+#fxVFE button:disabled{opacity:.55}
+#fxVFE .fxRow{margin:0;padding:0;border:0;border-top:1px solid #e8ddc8;border-radius:0;background:transparent}
+#fxVFE .fxRow>summary{display:flex;align-items:center;gap:8px;list-style:none;padding:9px 0;min-height:44px;font-size:15px}
+#fxVFE .fxRow>summary::-webkit-details-marker{display:none}
+#fxVFE .fxRow>summary b{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+#fxVFE .fxRow>summary::after{content:"";width:8px;height:8px;border-right:2px solid #426e61;border-bottom:2px solid #426e61;transform:rotate(-45deg);margin:0 4px;flex-shrink:0}
+#fxVFE .fxRow[open]>summary::after{transform:rotate(45deg)}
+#fxVFE .fxBody{padding:5px 10px 12px;border-left:2px solid #d6c6a5;background:#faf9f4;overflow-wrap:anywhere}
+#fxVFE .fxBody p,#fxVFE .fxBody label{font-size:14px}
+#fxVFE input,#fxVFE select{width:100%;font-size:16px;margin:4px 0 10px}
+#fxVFE .fxLine{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #e5ddcd;font-size:14px}
+</style><h2>Valute e politiche monetarie</h2><p>Monetario in EUR, USD, GBP e CHF · confronto sperimentale.</p><button id="fxLoad" type="button">Aggiorna cambi e tassi</button><p id="fxStatus" role="status">Cambi BCE e tassi di politica monetaria BIS. Nessuna previsione garantita.</p><div id="fxRows"></div>
+<details><summary>Confronto monetario e scenari di cambio</summary>
+<label>Valuta estera<select id="fxCurrency"><option value="USD">USD · Dollaro</option><option value="GBP">GBP · Sterlina</option><option value="CHF">CHF · Franco svizzero</option></select></label>
+<p id="fxAutoFactors"></p><details><summary>Dati tassi manuali se la fonte non risponde</summary><p>Inserisci tassi ufficiali solo da comunicati verificabili, in percentuale. Dati manuali distinti dai dati automatici.</p><label>Tasso EUR (%)<input id="fxManualEUR" inputmode="decimal"></label><label>Tasso valuta selezionata (%)<input id="fxManualRate" inputmode="decimal"></label><label>Data dei tassi<input id="fxManualRateDate" type="date"></label><label>Fonti per entrambi i tassi<input id="fxManualRateSource" placeholder="Banca centrale, data e riferimento"></label><button id="fxManualApply" type="button">Usa tassi manuali</button><p id="fxManualRateStatus" role="status"></p></details><label>Data valutazione macro<input id="fxDate" type="date"></label><div id="fxManual"></div>
+<button id="fxScore" type="button">Valuta orientamento valutario</button><div id="fxScoreOut" role="status"></div>
+<h3>Simulazione rendimento a 12 mesi</h3><p>Inserisci il rendimento ipotizzato dei fondi dopo costi correnti, prima delle imposte. I tassi ufficiali non sono rendimenti degli ETF. Nessun fondo viene selezionato.</p>
+<label>Monetario EUR · rendimento annuo (%)<input id="fxYieldEUR" inputmode="decimal" placeholder="Es. 2"></label>
+<label>Monetario estero · rendimento annuo in valuta (%)<input id="fxYieldForeign" inputmode="decimal" placeholder="Es. 4"></label>
+<label>Costi aggiuntivi estero rispetto a EUR (% del capitale iniziale)<input id="fxCost" inputmode="decimal" placeholder="Es. 0,3"></label>
+<label>Scenario ipotizzato della valuta vs euro (%)<input id="fxAssume" inputmode="decimal" placeholder="Es. 3"></label>
+<button id="fxSim" type="button">Confronta scenari</button><div id="fxSimOut" role="status"></div>
+</details><details><summary>Metodo, fonti e limiti</summary><p>Pesi REVIEW: differenziale tassi 20%, politica monetaria 20%, crescita e occupazione 15%, inflazione 10%, tecnica cambio 15%, petrolio/energia 10%, geopolitica 10%. I primi e il cambio si ricavano dai dati verificati; gli altri fattori richiedono motivazione e fonte. Nessun punteggio se manca un fattore. Scenari indipendenti dal punteggio: non sono previsioni, né consigli di acquisto.</p><a href="https://data.ecb.europa.eu/data/datasets/EXR" target="_blank" rel="noopener noreferrer">BCE · tassi di cambio</a> · <a href="https://data.bis.org/topics/CBPOL" target="_blank" rel="noopener noreferrer">BIS · tassi delle banche centrali</a><p>Rischio di cambio su strumenti non coperti; mantenere distinta la riserva in euro. Nessuna quota automatica, nessuna modifica al portafoglio.</p></details></section><section id="macroDefReview"><h2>Regime Macro e Difesa</h2>
 <p>Simulazione REVIEW · nessun segnale operativo o ordine. I mercati osservati non cambiano quelli negoziabili.</p>
 <details open><summary>Valutazione manuale documentata</summary>
 <label>Data di valutazione<input id="mdDate" type="date"></label>
@@ -2173,6 +2199,93 @@ el('macroLoad').onclick=async function(){
  finally{clearTimeout(timer);this.disabled=false;el('macroRun').disabled=false;inputs.slice(5).forEach(f=>f.disabled=false)}
 };
 }
+</script><script>
+(()=>{
+'use strict';
+const id=x=>document.getElementById(x),currencies={USD:'Dollaro USA',GBP:'Sterlina britannica',CHF:'Franco svizzero'},areas={EUR:'XM',USD:'US',GBP:'GB',CHF:'CH'};
+const ecb='https://data-api.ecb.europa.eu/service/data/',bis='https://stats.bis.org/api/v1/data/WS_CBPOL/';
+let fx={},rates={},opened=false;
+const add=(p,t,v)=>{const a=document.createElement(t);a.textContent=v;p.append(a);return a};
+const fmt=(x,n=2)=>Number.isFinite(x)?x.toLocaleString('it-IT',{maximumFractionDigits:n}):'N/D',pct=x=>Number.isFinite(x)?(x>0?'+':'')+fmt(x)+'%':'N/D';
+const age=d=>(Date.now()-Date.parse(d))/86400000,validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(Date.parse(d)).toISOString().slice(0,10)===d;
+function csvLine(line){let result=[],v='',quoted=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'){if(quoted&&line[i+1]==='"'){v+='"';i++}else quoted=!quoted}else if(c===','&&!quoted){result.push(v);v=''}else v+=c}if(quoted)throw Error('CSV non valido');result.push(v);return result}
+function parseCSV(input,field,expected){
+ const [first,...body]=String(input).replace(/^\uFEFF/,'').trim().split(/\r?\n/);const h=csvLine(first).map(x=>x.trim().split(':')[0]),t=h.indexOf('TIME_PERIOD'),v=h.indexOf('OBS_VALUE'),f=h.indexOf(field);
+ if(t<0||v<0||f<0)throw Error('Schema/identità non verificati');
+ const result=new Map();for(const line of body){const row=csvLine(line),d=row[t],raw=row[v];if(row[f]?.trim().split(':')[0]!==expected||!validDate(d)||age(d)<0||!raw?.trim()||!Number.isFinite(Number(raw)))continue;const val=Number(raw);if(result.has(d)&&result.get(d)!==val)throw Error('Dati duplicati discordanti');result.set(d,val)}
+ return [...result.entries()].sort((a,b)=>a[0].localeCompare(b[0]))
+}
+async function request(url,field,code){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
+ try{const r=await fetch(url,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});if(!r.ok)throw Error('HTTP '+r.status);return parseCSV(await r.text(),field,code)}finally{clearTimeout(timer)}
+}
+function fxMetrics(rows){
+ if(rows.length<64||rows.some(x=>x[1]<=0)||age(rows.at(-1)[0])>7)throw Error('Cambio obsoleto o storico insufficiente');
+ const last=rows.at(-1),r20=100*(rows.at(-21)[1]/last[1]-1),r63=100*(rows.at(-64)[1]/last[1]-1);
+ const tech=r20>0&&r63>0?(r20>=1&&r63>=2?2:1):r20<0&&r63<0?(r20<=-1&&r63<=-2?-2:-1):0;
+ return {date:last[0],value:last[1],r20,r63,tech}
+}
+function differential(e,f){if(!e||!f||age(e.date)>15||age(f.date)>15||Math.abs(Date.parse(e.date)-Date.parse(f.date))>7*86400000)return null;return f.value-e.value}
+function rateSignal(d){return d===null?null:d>=1.5?2:d>=.5?1:d<=-1.5?-2:d<=-.5?-1:0}
+const factors=[['Politica monetaria attesa',20],['Crescita e occupazione',15],['Inflazione',10],['Petrolio, energia e materie prime',10],['Geopolitica e rischio finanziario',10]];
+const manual={USD:[],GBP:[],CHF:[]};
+function drawManual(){
+ const cur=id('fxCurrency').value,host=id('fxManual');host.replaceChildren();
+ factors.forEach(([name,w],i)=>{
+  const lab=add(host,'label',name+' · '+w+'%'),sel=add(lab,'select','');
+  for(const [val,txt] of [['','Non valutato'],['-2','Molto sfavorevole alla valuta'],['-1','Sfavorevole'],['0','Neutro'],['1','Favorevole'],['2','Molto favorevole']]){const opt=add(sel,'option',txt);opt.value=val}
+  const source=add(host,'input','');source.placeholder='Fonte, periodo e motivazione';source.setAttribute('aria-label','Fonte e motivazione: '+name);
+  const old=manual[cur][i]||{v:'',source:''};sel.value=old.v;source.value=old.source;
+  const change=()=>{manual[cur][i]={v:sel.value,source:source.value.trim()};id('fxScoreOut').replaceChildren()};sel.onchange=change;source.oninput=change;
+ });
+ const d=differential(rates.EUR,rates[cur]),x=fx[cur];id('fxAutoFactors').textContent='Differenziale tassi '+(d===null?'N/D':pct(d)+' punti percentuali')+' · tecnica cambio '+(x?('20 sedute '+pct(x.r20)+' / 63 '+pct(x.r63)):'N/D');
+}
+function render(){
+ const out=id('fxRows');out.replaceChildren();const e=rates.EUR;
+ add(out,'p','EUR · '+(e?e.source+' '+fmt(e.value)+'% · '+e.date:'N/D'));
+ for(const [cur,name] of Object.entries(currencies)){
+  const x=fx[cur],r=rates[cur],d=differential(e,r),row=add(out,'details','');row.className='fxRow';
+  const h=add(row,'summary','');add(h,'span',cur+' · '+name);const b=add(h,'b',x?pct(x.r20):'N/D');b.style.color=x?(x.r20<0?'#933b27':'#075a42'):'#6b706b';
+  const body=add(row,'div','');body.className='fxBody';
+  add(body,'p',x?'BCE · 1 EUR = '+fmt(x.value,5)+' '+cur+' · '+x.date:'Cambio BCE non disponibile o non recente.');
+  add(body,'p',x?'Valuta vs EUR: 20 rilevazioni '+pct(x.r20)+' · 63 rilevazioni '+pct(x.r63):'Tecnica cambio: N/D');
+  add(body,'p',r?'Tasso di politica monetaria · '+r.source+' '+fmt(r.value)+'% · '+r.date:'Tasso BIS non disponibile o non recente.');
+  add(body,'p','Differenziale vs EUR: '+(d===null?'N/D':pct(d)+' punti percentuali'));
+  const btn=add(body,'button','Valuta '+cur);btn.type='button';btn.onclick=()=>{if(id('fxCurrency').value!==cur){id('fxCurrency').value=cur;currencyChanged()}id('fxCurrency').closest('details').open=true;id('fxCurrency').scrollIntoView({block:'center',behavior:'smooth'})};
+ }
+ drawManual();
+}
+async function load(){
+ const btn=id('fxLoad');if(btn.disabled)return;btn.disabled=true;fx={};rates={};id('fxScoreOut').replaceChildren();id('fxStatus').textContent='Recupero dati ufficiali…';id('fxManualRateStatus').textContent='';
+ const jobs=[...Object.keys(currencies).map(cur=>async()=>{try{fx[cur]=fxMetrics(await request(ecb+'EXR/D.'+cur+'.EUR.SP00.A?format=csvdata&lastNObservations=70','CURRENCY',cur))}catch{}}),...Object.entries(areas).map(([cur,area])=>async()=>{try{const rows=await request(bis+'D.'+area+'/all?detail=dataonly&format=csv&lastNObservations=10','REF_AREA',area),r=rows.at(-1);if(r&&age(r[0])<=15&&Math.abs(r[1])<=100)rates[cur]={date:r[0],value:r[1],source:'BIS'}}catch{}})];
+ let done=0;try{for(let i=0;i<jobs.length;i+=3){await Promise.all(jobs.slice(i,i+3).map(async job=>{await job();id('fxStatus').textContent='Fonti verificate '+(++done)+'/'+jobs.length}))}
+ if(!rates.EUR){try{const rows=await request(ecb+'FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata&lastNObservations=10','CURRENCY','EUR'),r=rows.at(-1);if(r&&age(r[0])<=15&&Math.abs(r[1])<=100)rates.EUR={date:r[0],value:r[1],source:'BCE deposito'}}catch{}}
+ const n=Object.keys(fx).length,m=Object.keys(rates).length;id('fxStatus').textContent='Cambi '+n+'/3 · tassi '+m+'/4 · '+(n===3&&m===4?'copertura dati di mercato completa':'COPERTURA PARZIALE: non colmare con stime');
+ render()}finally{btn.disabled=false}
+}
+function score(){
+ const out=id('fxScoreOut');out.replaceChildren();const cur=id('fxCurrency').value,x=fx[cur],d=differential(rates.EUR,rates[cur]),ds=rateSignal(d),m=manual[cur],date=id('fxDate').value;
+ if(!x||age(x.date)>7||ds===null||!validDate(date)||age(date)<0||age(date)>31||factors.some((_,i)=>!m[i]||m[i].v===''||!m[i].source)){add(out,'p','N/D · occorrono cambio, tassi recenti, data macro entro 31 giorni e tutti i cinque fattori con fonte e motivazione.');return}
+ const weighted=20*ds+15*x.tech+factors.reduce((sum,z,i)=>sum+z[1]*Number(m[i].v),0),score=50+weighted/4;
+ add(out,'p','Orientamento '+fmt(score,1)+'/100 · '+(score>=65?'FAVOREVOLE':score<=35?'SFAVOREVOLE':'NEUTRO')+' alla valuta '+cur+' (REVIEW)');
+ add(out,'p','Fonti tassi: EUR '+rates.EUR.source+' · '+cur+' '+rates[cur].source+'. Soglie 65/35 e pesi non validati. Valutazione qualitativa, non probabilità né previsione del cambio. Nessun segnale d’acquisto.');
+}
+const num=k=>{const x=id(k).value.trim();return /^[-+]?\d+(?:[.,]\d+)?$/.test(x)?Number(x.replace(',','.')):NaN};
+function scenario(e,f,c,x){return {eur:e,foreign:100*((1+f/100)*(1+x/100)-1)-c,breakeven:100*((1+(e+c)/100)/(1+f/100)-1)}}
+function simulate(){
+ const out=id('fxSimOut');out.replaceChildren();const [e,f,c,x]=['fxYieldEUR','fxYieldForeign','fxCost','fxAssume'].map(num);
+ if(![e,f,c,x].every(Number.isFinite)||e<=-100||f<=-100||e>100||f>100||c<0||c>100||x<=-100||x>100){add(out,'p','Completa tutti i valori con numeri validi.');return}
+ const cur=id('fxCurrency').value,a=scenario(e,f,c,x);add(out,'p','Rendimento EUR '+pct(e)+' · pareggio estero se variazione '+cur+'/EUR = '+pct(a.breakeven));
+ for(const [name,v] of [['Valuta −5%',-5],['Valuta stabile',0],['Valuta +5%',5],['Scenario inserito',x]]){const r=scenario(e,f,c,v),row=add(out,'div','');row.className='fxLine';add(row,'span',name);add(row,'b',pct(r.foreign)+' · Δ '+pct(r.foreign-e))}
+ add(out,'p','Rendimenti in EUR, prima delle imposte, al netto dei soli costi aggiuntivi inseriti. Δ = differenza rispetto al monetario EUR. Simulazione, non previsione.');
+}
+function currencyChanged(){for(const k of ['fxYieldForeign','fxCost','fxAssume','fxManualRate','fxManualRateSource','fxManualRateDate'])id(k).value='';drawManual();id('fxScoreOut').replaceChildren();id('fxSimOut').replaceChildren();id('fxManualRateStatus').textContent=''}
+id('fxLoad').onclick=load;id('fxCurrency').onchange=currencyChanged;
+id('fxManualApply').onclick=()=>{const e=num('fxManualEUR'),f=num('fxManualRate'),date=id('fxManualRateDate').value,source=id('fxManualRateSource').value.trim(),status=id('fxManualRateStatus'),cur=id('fxCurrency').value;if(![e,f].every(Number.isFinite)||Math.max(Math.abs(e),Math.abs(f))>100||!validDate(date)||age(date)<0||age(date)>15||!source){status.textContent='Valori, fonte e data recente obbligatori.';return}rates.EUR={date,value:e,source:'Manuale · '+source};rates[cur]={date,value:f,source:'Manuale · '+source};status.textContent='Tassi manuali impostati; non verificati automaticamente.';id('fxScoreOut').replaceChildren();render()};id('fxDate').oninput=()=>id('fxScoreOut').replaceChildren();
+for(const k of ['fxYieldEUR','fxYieldForeign','fxCost','fxAssume'])id(k).oninput=()=>id('fxSimOut').replaceChildren();
+id('fxScore').onclick=score;id('fxSim').onclick=simulate;drawManual();
+function auto(){if(location.hash==='#difesa'&&!opened){opened=true;load()}}window.addEventListener('hashchange',auto);auto();
+})();
 </script><script>
 (()=>{
 const id=x=>document.getElementById(x),out=id('euReport'),state=id('euState');
