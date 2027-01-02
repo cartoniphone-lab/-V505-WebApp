@@ -2614,7 +2614,10 @@ const ids=Object.keys(names),metrics={NGDP_RPCH:'PIL reale · crescita annua',PC
 const year=()=>new Date().getFullYear(),add=(p,t,v)=>{const a=document.createElement(t);a.textContent=v;p.append(a);return a};
 const fmt=v=>Number.isFinite(v)?v.toLocaleString('it-IT',{maximumFractionDigits:2})+'%':'N/D';
 const safe=(v,m)=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<1000&&(m!=='LUR'||(v>=0&&v<=100))?v:null;
-const key='vfe.macro.forecast.v1';
+const key='vfe.macro.forecast.v2';
+// Official IMF DataMapper responses inspected 2027-01-02; explicitly dated reserve, never labelled live.
+const reserve={"NGDP_RPCH":{"CHE":{"2026":1.9,"2027":1.2,"2028":1.9},"CHN":{"2026":4.5,"2027":4,"2028":4},"DEU":{"2026":1.3,"2027":1.1,"2028":1.1},"ESP":{"2026":2.5,"2027":1.8,"2028":1.8},"FRA":{"2026":0.4,"2027":0.7,"2028":1.2},"GBR":{"2026":1.3,"2027":1.2,"2028":1.6},"IND":{"2026":7,"2027":7,"2028":6.9},"ITA":{"2026":0.8,"2027":0.6,"2028":0.7},"JPN":{"2026":0.7,"2027":0.7,"2028":0.6},"KOR":{"2026":3.3,"2027":2.8,"2028":2.3},"NLD":{"2026":1.5,"2027":1.3,"2028":1.4},"TWN":{"2026":10.7,"2027":4.3,"2028":3.2},"USA":{"2026":2.3,"2027":2.3,"2028":2.1}},"PCPIPCH":{"CHE":{"2026":0.7,"2027":0.8,"2028":0.8},"CHN":{"2026":1,"2027":1.4,"2028":1.6},"DEU":{"2026":2.7,"2027":3.1,"2028":2},"ESP":{"2026":3.7,"2027":2.7,"2028":2.5},"FRA":{"2026":2.4,"2027":2.2,"2028":1.9},"GBR":{"2026":3.3,"2027":2.8,"2028":2},"IND":{"2026":5,"2027":4.4,"2028":3.9},"ITA":{"2026":3.3,"2027":2.8,"2028":2.3},"JPN":{"2026":2,"2027":2.6,"2028":2},"KOR":{"2026":2.7,"2027":2.3,"2028":2},"NLD":{"2026":2.9,"2027":2.8,"2028":2.6},"TWN":{"2026":2,"2027":1.8,"2028":1.6},"USA":{"2026":3.6,"2027":2.8,"2028":2.1}},"LUR":{"CHE":{"2026":3,"2027":3,"2028":2.8},"CHN":{"2026":5.1,"2027":5.1,"2028":5.1},"DEU":{"2026":4,"2027":3.7,"2028":3.3},"ESP":{"2026":9.8,"2027":9.8,"2028":9.9},"FRA":{"2026":8.4,"2027":8.3,"2028":7.9},"GBR":{"2026":5.3,"2027":5.3,"2028":4.8},"IND":{"2026":5,"2027":5,"2028":5},"ITA":{"2026":5.6,"2027":5.8,"2028":5.9},"JPN":{"2026":2.5,"2027":2.5,"2028":2.5},"KOR":{"2026":2.8,"2027":2.9,"2028":2.8},"NLD":{"2026":4,"2027":4.1,"2028":4.2},"TWN":{"2026":3.4,"2027":3.4,"2028":3.4},"USA":{"2026":4.2,"2027":4,"2028":4}}};
+const reserveDate='02/01/2027';
 async function req(url,type='json'){
  const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
  try{const r=await fetch(url,{signal:c.signal,credentials:'omit',cache:'no-cache',referrerPolicy:'no-referrer',redirect:'error'});if(!r.ok)throw Error('HTTP '+r.status);return type==='json'?await r.json():await r.text()}finally{clearTimeout(t)}
@@ -2657,17 +2660,17 @@ async function eurostat(y){
 }
 function render(x,mode,errors=[]){
  out.replaceChildren();
- const y=x.year,main=x.data||{},coverage=ids.filter(id=>Number.isFinite(main.NGDP_RPCH?.[id]?.[y])).length,total=ids.length*Object.keys(metrics).length*2;
+ const y=x.year,main=x.data||{},fallback=new Set(x.fallback||[]),coverage=ids.filter(id=>Number.isFinite(main.NGDP_RPCH?.[id]?.[y])).length,total=ids.length*Object.keys(metrics).length*2;
  let n=0;for(const id of ids)for(const m of Object.keys(metrics))for(const p of [y,y+1])if(Number.isFinite(main[m]?.[id]?.[p]))n++;
- status.textContent=mode+' · FMI PIL '+coverage+'/13 · '+n+'/'+total+' previsioni FMI · acquisizione '+new Date(x.saved).toLocaleString('it-IT')+(errors.length?' · '+errors.join(' | '):'');
+ status.textContent=mode+' · FMI PIL '+coverage+'/13 · '+n+'/'+total+' valori FMI'+(fallback.size?' · include copia FMI del '+reserveDate+' (non acquisita oggi dalla web app)':'')+' · OCSE PIL '+ids.filter(id=>Number.isFinite(main.oecd?.[id]?.[y])).length+'/13 · Eurostat '+Object.keys(main.eurostat||{}).length+'/6 · ultimo tentativo '+new Date(x.saved).toLocaleString('it-IT')+(errors.length?' · '+errors.join(' | '):'');
  for(const id of ids){
   const row=add(out,'details','');row.className='euCountry';
-  const head=add(row,'summary','');add(head,'span',names[id]);const val=main.NGDP_RPCH?.[id]?.[y],oc=main.oecd?.[id]?.[y],v=add(head,'b',Number.isFinite(val)?fmt(val):Number.isFinite(oc)?fmt(oc)+' OCSE':'N/D');v.style.color=Number.isFinite(val)?(val<0?'#933b27':'#075a42'):'#6b706b';
+  const head=add(row,'summary','');add(head,'span',names[id]);const val=main.NGDP_RPCH?.[id]?.[y],oc=main.oecd?.[id]?.[y],v=add(head,'b',Number.isFinite(val)?fmt(val)+(fallback.has('NGDP_RPCH')?' FMI copia':''):Number.isFinite(oc)?fmt(oc)+' OCSE':'N/D');v.style.color=Number.isFinite(val)?(val<0?'#933b27':'#075a42'):'#6b706b';
   const b=add(row,'div','');b.className='euCountryBody';
   const g=main.eurostat?.[id];
   add(b,'p',g?'PIL osservato Eurostat · '+g.period+' · '+fmt(g.value)+' sul trimestre precedente'+(g.updated?' · aggiornamento dataset '+g.updated:''):'PIL trimestrale: consulta il riepilogo storico o il rapporto Notion; dato automatico Eurostat N/D per questo Paese.');
   add(b,'strong','Proiezioni FMI WEO · '+y+' e '+(y+1));
-  for(const [metric,label] of Object.entries(metrics)){const a=main[metric]?.[id]||{};add(b,'p',label+': '+y+' '+fmt(a[y])+' · '+(y+1)+' '+fmt(a[y+1]));add(b,'small','WEO '+(y-1)+' (dato/stima, non necessariamente definitivo): '+fmt(a[y-1]))}
+  for(const [metric,label] of Object.entries(metrics)){const a=main[metric]?.[id]||{};add(b,'p',label+': '+y+' '+fmt(a[y])+' · '+(y+1)+' '+fmt(a[y+1])+(fallback.has(metric)?' · copia FMI '+reserveDate:' · API FMI'));add(b,'small','WEO '+(y-1)+' (dato/stima, non necessariamente definitivo): '+fmt(a[y-1]))}
   add(b,'p','PIL OCSE · confronto indipendente: '+y+' '+fmt(oc)+' · '+(y+1)+' '+fmt(main.oecd?.[id]?.[y+1]));
   if(Number.isFinite(val)&&Number.isFinite(oc))add(b,'p','Scostamento FMI − OCSE '+(val-oc).toLocaleString('it-IT',{maximumFractionDigits:2})+' punti percentuali; verificare periodi e revisioni.');
   if(Number.isFinite(val)&&Number.isFinite(main.NGDP_RPCH?.[id]?.[y+1])){const next=main.NGDP_RPCH[id][y+1];add(b,'p','Lettura VFE · crescita prevista '+(next>val?'in accelerazione':next<val?'in rallentamento':'stabile')+(val<0?' · contrazione annua prevista':'')+'. Non è un segnale operativo.')}
@@ -2680,10 +2683,10 @@ async function load(){
  if(previous?.year===y&&Number.isFinite(previous.saved)&&previous.saved<=Date.now()&&previous.data)render(previous,'Dati salvati · verifica online in corso');
  const jobs=[...Object.keys(metrics).map(m=>[m,()=>imf(m,y)]),['oecd',()=>oecd(y)],['eurostat',()=>eurostat(y)]];
  const result=await Promise.all(jobs.map(async ([k,job])=>{try{return [k,await job(),null]}catch(e){return [k,null,e.message||'N/D']}}));
- const data={},errors=[];for(const [k,v,e] of result){if(v)data[k]=v;else errors.push(k+' N/D')}
- const complete=Object.keys(metrics).every(m=>data[m]&&ids.every(id=>[y,y+1].every(p=>Number.isFinite(data[m]?.[id]?.[p]))));
+ const data={},errors=[],fallback=[];for(const [k,v,e] of result){if(v)data[k]=v;else if(y===2027&&reserve[k]){data[k]=reserve[k];fallback.push(k);errors.push(k+' API N/D, copia datata')}else errors.push(k+' N/D')}
+ const complete=!fallback.length&&Object.keys(metrics).every(m=>data[m]&&ids.every(id=>[y,y+1].every(p=>Number.isFinite(data[m]?.[id]?.[p]))));
  try{
-  if(Object.keys(data).length){let x={year:y,saved:Date.now(),data};render(x,complete?'Dati FMI completi':'Copertura parziale',errors);try{if(!previous?.data||previous.year!==y||complete&&Object.keys(data).length>=Object.keys(previous.data).length)localStorage.setItem(key,JSON.stringify(x))}catch{}}
+  if(Object.keys(data).length){let x={year:y,saved:Date.now(),data,fallback};render(x,complete?'Dati FMI completi online':fallback.length?'FMI copia datata · aggiornamento OCSE/Eurostat separato':'Copertura parziale',errors);try{if(!previous?.data||previous.year!==y||complete&&Object.keys(data).length>=Object.keys(previous.data).length)localStorage.setItem(key,JSON.stringify(x))}catch{}}
   else if(previous?.year===y&&Number.isFinite(previous.saved)&&previous.saved<=Date.now()&&previous.data)render(previous,'DATI SALVATI · connessioni non riuscite',errors);
   else{out.replaceChildren();status.textContent='Dati non disponibili · '+errors.join(' | ')+' · consulta le fonti pubbliche nei dettagli.'}
  }finally{busy=false;run.disabled=false}
