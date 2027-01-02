@@ -192,25 +192,42 @@ function exits(rows,i,entry,qty,fx){
  return 'Soglia all’ultima chiusura '+fmt(stop)+' · massimo delle chiusure '+fmt(high)+(active?' · protezione attiva dalla seduta successiva al +10%.':' · stop iniziale −10%.')
 }
 function panel(box,node,rows,unit,sym,quota,signal){
- const d=node(box,'details','');node(d,'summary','Trading tattico · metodo A e gestione posizione');
+ const d=node(box,'details','');node(d,'summary','Trading tattico · mercato, settori, quota e uscita');
  const end=last(rows).date;
  const input=(name,type='text')=>{let l=node(d,'label',name);l.style.display='block';let f=node(l,'input','');f.type=type;if(type==='text')f.inputMode='decimal';f.style.cssText='display:block;width:100%;padding:9px;box-sizing:border-box;font-size:16px';return f};
  if(sym&&!['SPY','IVV','VOO','QQQ','DIA'].includes(sym)){
  node(d,'p','USA · simulazione su chiusure rettificate. Il pullback P50 è distinto dal segnale tecnico di breakout. Solo per nuovi ingressi tattici. Nessun ordine.');
- const btn=node(d,'button','Verifica P50 e mercato USA'),status=node(d,'p',''),area=node(d,'div','');
+ const known=Object.keys(sectors).find(k=>sectors[k].split(' ').includes(sym));
+ const label=node(d,'label','Settore USA di '+sym+' · controlla la classificazione ');
+ const pick=node(label,'select','');
+ node(pick,'option','Seleziona settore').value='';
+ for(const [i,k] of Object.keys(sectors).entries())node(pick,'option',k+' · '+['Tecnologia','Energia','Finanza','Salute','Consumi discrezionali','Beni essenziali','Industria','Servizi pubblici','Materiali','Immobiliare','Comunicazioni'][i]).value=k;
+ pick.value=known||'';
+ const btn=node(d,'button','Verifica mercato, rotazione e quota'),status=node(d,'p',''),scan=node(d,'p',''),result=node(d,'p',''),area=node(d,'div','');
+ result.setAttribute('role','status');
+ node(d,'small','Confronto sperimentale su 11 ETF e campioni fissi USA. La conferma settoriale è un filtro aggiuntivo, non validato insieme al P50. Il candidato è il primo del campione per momentum.');
+ pick.onchange=()=>{area.replaceChildren();result.textContent=scan.textContent=status.textContent=''};
  btn.onclick=async()=>{
- area.replaceChildren();btn.disabled=true;status.textContent='Verifica titolo e SPY…';
+ area.replaceChildren();result.textContent=scan.textContent='';btn.disabled=pick.disabled=true;status.textContent='Verifica titolo e SPY…';
  try{
- if(Date.now()-Date.parse(end)>7*86400000||Date.parse(end)>Date.now())throw Error('Aggiorna le chiusure.');
+ if(unit!=='USD')throw Error('Richiesta quotazione USD.');
+ if(!Number.isFinite(Date.parse(end))||Date.now()-Date.parse(end)>7*86400000||Date.parse(end)>Date.now())throw Error('Aggiorna le chiusure.');
  const [a,b]=await Promise.all([series(sym,end),series('SPY',end)]);
  const score=p50(a,b),base=b.filter(r=>r.d.slice(0,7)<end.slice(0,7)),factor=regime(base.map(z=>z.c)),now=regime(b.map(z=>z.c));
  const limit=Math.min(factor,now);
- status.textContent='P50 · '+(score?fmt(score)+'/100':'condizioni assenti')+' · budget SPY a inizio mese '+pct(factor)+' · attuale '+pct(now)+' · applicato il minore. '+(score<94||!limit||signal==='VENDERE'?'Nessun ingresso nel modello A.':'Soglia raggiunta. Verifica prima la natura tattica del titolo.');
- if(score>=94&&limit&&signal!=='VENDERE')quota(area,node,last(rows).close,unit,{score,factor:limit});
- }catch(e){status.textContent=e.message+' Calcolo sospeso.'}finally{btn.disabled=false}
+ status.textContent='Modello A · P50 '+(score?fmt(score)+'/100':'assente')+' · SPY inizio mese '+pct(factor)+' · oggi '+pct(now)+' · budget prudenziale '+pct(limit)+'. '+(score>=94&&limit?'Soglia P50 e mercato superati.':'Ingresso escluso dal modello.');
+ const sector=await rotationUSA(d,scan,end,pick.value,b,sym,a);
+ if(!d.isConnected)return;
+ const reason=gateUSA(signal,score,limit,pick.value,sector);
+ result.textContent=sym+' · '+(pick.value&&sector?.confirm?pick.value+' confermato · ':'')+reason;
+ if(reason!=='Filtri superati')return;
+ const l=node(area,'label',''),ok=node(l,'input','');ok.type='checkbox';
+ node(l,'span',' Confermo titolo tattico, escluso dal Buy & Hold e non già detenuto.');
+ const calc=node(area,'div','');
+ ok.onchange=()=>{calc.replaceChildren();if(ok.checked)quota(calc,node,last(rows).close,unit,{score,factor:limit,end})};
+ }catch(e){result.textContent=e.message+' · Verifica incompleta, quota sospesa.'}finally{btn.disabled=pick.disabled=false}
  };
- sectorPanel(d,node,end)
- }
+ }else node(d,'p','P50 e rotazione disponibili solo per azioni USA con serie rettificate. Quota automatica sospesa.');
  node(d,'h4','Posizione aperta · uscita A e protezione +10%');
  node(d,'p','Prezzi nella stessa unità del grafico. Controllo sulle chiusure, senza esecuzione. Dopo +10% si applicano pareggio stimato e stop mobile a 3 ATR, 4 se il rendimento a 63 sedute supera il 20%. Verifica anche il canale.');
  const date=input('Prima seduta detenuta','date'),cost=input('Prezzo di carico ('+unit+')'),qty=input('Quantità'),fx=unit==='EUR'?null:input('Euro per unità di quotazione ('+unit+')');
@@ -218,44 +235,57 @@ function panel(box,node,rows,unit,sym,quota,signal){
  run.onclick=()=>{try{out.textContent=exits(rows,rows.findIndex(r=>r.date===date.value),num(cost),num(qty),fx?num(fx):1)+(signal==='VENDERE'?' Segnale tecnico di vendita presente.':'')}catch(e){out.textContent=e.message}};
  d.addEventListener('input',()=>out.textContent='');
 }
-function sectorPanel(d,node,end){
- const b=node(d,'button','Analizza rotazione USA'),out=node(d,'p','');
- node(d,'small','11 ETF e SPY, poi il campione fisso dei settori in preallerta. Ricerca sperimentale, indipendente dal titolo aperto.');
- b.onclick=async()=>{
- b.disabled=true;out.textContent='Verifica degli 11 settori…';
- try{
- if(Date.now()-Date.parse(end)>7*86400000)throw Error('Chiusure da aggiornare');
+function gateUSA(signal,score,limit,key,sector){
+ if(signal==='VENDERE')return 'Vendita tecnica · ingresso escluso';
+ if(signal!=='ACQUISTARE')return 'Attendere conferma tecnica · quota zero';
+ if(!(score>=94&&score<=100&&limit>0))return 'P50 o mercato insufficienti · quota zero';
+ if(!key)return 'Seleziona il settore e ripeti la verifica';
+ if(!sector)return key+' · campione insufficiente · quota sospesa';
+ if(!sector.confirm)return key+' · rotazione non confermata · quota zero';
+ return 'Filtri superati'
+}
+async function rotationUSA(d,out,end,key,spy,sym,stock){
+ out.textContent='Verifica degli 11 settori…';
+ let selected={confirm:false};
+ const load=t=>t===sym?stock:series(t,end);
+ async function batch(items,fn){
+ const result=[];
+ for(let i=0;i<items.length;i+=3){
+ if(!d.isConnected)throw Error('Analisi interrotta');
+ result.push(...await Promise.all(items.slice(i,i+3).map(fn)))
+ }
+ return result
+ }
  const aligned=(a,s)=>{if(a.length<64||s.length<64||a.slice(-64).some((z,i)=>z.d!==s.at(i-64).d))throw Error('Date disallineate');return a.slice(-64).map(z=>z.c)};
  const ret=(c,n)=>last(c)/c.at(-1-n)-1,vol=a=>{const avg=mean(a.slice(-21,-1).map(z=>z.v));return avg>0?last(a).v/avg:NaN};
- const spy=await series('SPY',end),s=aligned(spy,spy),list=[];
- for(const etf of Object.keys(sectors)){
+ const s=aligned(spy,spy),list=await batch(Object.keys(sectors),async etf=>{
  if(!d.isConnected)return;
- const a=await series(etf,end),c=aligned(a,spy),ratio=c.map((p,i)=>p/s[i]);
- list.push({etf,c,a,ratio,r:ret(ratio,5)})
- }
+ const a=await load(etf),c=aligned(a,spy),ratio=c.map((p,i)=>p/s[i]);
+ return {etf,c,a,ratio,r:ret(ratio,5)}
+ });
  const messages=[];
  for(const {etf,c,a,ratio,r} of list.sort((a,b)=>b.r-a.r)){
- if(list.filter(x=>x.r>r).length>=3||r<=0||ret(c,5)<=0||r<=ret(ratio.slice(0,-1),5))continue;
+ if(list.findIndex(x=>x.etf===etf)>=3||r<=0||ret(c,5)<=0||r<=ret(ratio.slice(0,-1),5))continue;
  out.textContent='Controllo ampiezza · '+etf;
  let n=0,w=0;const leads=[];
- for(const t of sectors[etf].split(' ')){
+ await batch(sectors[etf].split(' '),async t=>{
  if(!d.isConnected)return;
  try{
- const h=await series(t,end),y=aligned(h,spy);n++;
+ const h=await load(t),y=aligned(h,spy);n++;
  if(last(y)>ma(y,20)&&ret(y,5)>0)w++;
  const ema=(a,k)=>a.reduce((z,p,i)=>{z.push(i?last(z)+(p-last(z))*2/(k+1):p);return z},[]);
  const prices=h.map(z=>z.c),slow=ema(prices,26),mac=ema(prices,12).map((p,i)=>p-slow[i]);
  if(ret(y,5)>ret(c,5)&&ret(y,20)>ret(c,20)&&last(y)>ma(y,20)&&ma(y,20)>ma(y,50)&&last(mac)>last(ema(mac,9))&&vol(h)>=1.2)leads.push({t,v:ret(y,5)+ret(y,20)})
  }catch{}
- }
- if(n<6){messages.push(etf+' · campione insufficiente');continue}
+ });
+ if(n<6){if(key===etf)selected=null;messages.push(etf+' · campione insufficiente');continue}
  if(w/n<.6)continue;
  const confirm=last(c)>ma(c,20)&&last(ratio)>ma(ratio,20)&&vol(a)>=1&&last(s)>ma(s,50);
- messages.push(etf+' · '+(confirm?'conferma tecnica':'preallerta')+' · '+w+'/'+n+' in rialzo sopra MA20'+(leads.length?' · candidato '+leads.sort((a,b)=>b.v-a.v)[0].t:' · nessun candidato'))
+ if(key===etf)selected={confirm};
+ messages.push(etf+' · '+(confirm?'conferma tecnica':'preallerta')+' · '+w+'/'+n+' in rialzo sopra MA20'+(leads.length?' · candidato '+leads.sort((a,b)=>b.v-a.v||a.t.localeCompare(b.t))[0].t:' · nessun candidato'))
  }
  out.textContent=end+' · '+(messages.join(' | ')||'Nessuna preallerta rilevata.')
- }catch(e){out.textContent=e.message+' · analisi incompleta.'}finally{b.disabled=false}
- }
+ return selected
 }
 return {panel,record:(a,date)=>{snapshot=a?{a,date}:null;window.dispatchEvent(new Event('vfe-capital'))},get:()=>snapshot}
 })();
@@ -1132,12 +1162,7 @@ function quotaVFE(box,node,price,unit,model){
  field('Prezzo previsto in '+unit+' · ultima chiusura proposta',String(price).replace('.',','));
  const pence=unit==='GBp'||unit==='GBX';
  if(unit!=='EUR')field('Euro per 1 '+(pence?'GBP · conversione da pence automatica':unit));
- const review=node(card,'details','');node(review,'summary','Parametri del test A · facoltativi');
- node(review,'p','Usa solo il punteggio P50 a 126 sedute del test, diverso dal punteggio tecnico VFE. Sotto 94 la quota è zero. Senza punteggio si simula la fascia minima. Il fattore di mercato non viene rilevato automaticamente.');
- const rank=node(node(review,'label','Punteggio P50 (0–100) '),'input','');rank.inputMode='decimal';rank.oninput=update;rank.style.width='100%';
- const regime=node(node(review,'label','Budget tattico attivo '),'select','');
- for(const k of [100,75,50,25,0])node(regime,'option',k+'%').value=String(k/100);
- regime.onchange=update;
+ const {score,factor}=model,fmtScore=score.toLocaleString('it-IT',{maximumFractionDigits:2});
  node(card,'p','Simulazione A adattata · 10/15/20/25% del budget attivo secondo le soglie 95/97/99. Riserva 20%, minimo 350 €, maggiorazione prezzo 0,05%.');
  node(card,'p','Limiti sul capitale totale · 2% per titolo, 4% per settore, 10% tattico, massimo 5 posizioni. Riserva di 14 € per acquisto e vendita. Dati inseriti solo in questa scheda.');
  node(card,'p','Stop iniziale −10%. La perdita può aumentare per salti di prezzo, cambio o costi aggiuntivi. Nessun ordine automatico.');
@@ -1145,23 +1170,22 @@ function quotaVFE(box,node,price,unit,model){
  function update(){
  tranches.textContent='';const values=fields.map(el=>{const s=el.value.trim();return /^\d+([.,]\d+)?$/.test(s)?Number(s.replace(',','.')):NaN});
  const [cap,cash,sector,total,count,p,rate=1]=values;
- const v=rank.value.trim(),score=!v?94:/^\d+([.,]\d+)?$/.test(v)?Number(v.replace(',','.')):NaN;
- if(cap<cash||total+cash>cap+.001||count<0){out.textContent='Verifica capitale, liquidità ed esposizione.';return}const a=sizeVFE(cap,cash,sector,total,count,p,pence?rate/100:rate,score,Number(regime.value));
+ if(Date.now()-Date.parse(model.end)>7*86400000){out.textContent='Aggiorna le chiusure.';return}if(cap<cash||total+cash>cap+.001||count<0){out.textContent='Verifica capitale, liquidità ed esposizione.';return}const a=sizeVFE(cap,cash,sector,total,count,p,pence?rate/100:rate,score,factor);
  if(!a||(!count&&total>0)||(count>0&&!total)){out.textContent='Quota da calcolare · completa i dati coerenti, senza separatori delle migliaia.';return}
- out.textContent=(model?'P50 automatico · ':v?'P50 manuale · ':'Scenario senza verifica P50 · fascia minima · ')+regime.value*100+'% del budget tattico attivato · '+(a.qty? a.qty+(a.qty===1?' azione':' azioni')+' · '+euro(a.value)+' ('+a.weight.toLocaleString('it-IT',{maximumFractionDigits:2})+'% del capitale). Esborso con acquisto '+euro(a.entry)+'. Stop teorico '+(p*1.0005*.9).toLocaleString('it-IT',{maximumFractionDigits:6})+' '+unit+'. Perdita stimata allo stop con commissioni '+euro(a.loss)+'.':'0 € · Nessun ingresso. Verifica soglia P50, limiti e minimo di 350 € dopo arrotondamento.');
+ out.textContent='P50 '+fmtScore+' · '+factor*100+'% del budget tattico attivato · '+(a.qty? a.qty+(a.qty===1?' azione':' azioni')+' · '+euro(a.value)+' ('+a.weight.toLocaleString('it-IT',{maximumFractionDigits:2})+'% del capitale). Esborso con acquisto '+euro(a.entry)+'. Stop teorico '+(p*1.0005*.9).toLocaleString('it-IT',{maximumFractionDigits:6})+' '+unit+'. Perdita stimata allo stop con commissioni '+euro(a.loss)+'.':'0 € · Nessun ingresso. Verifica soglia P50, limiti e minimo di 350 € dopo arrotondamento.');
  if(a.qty>=3){
  const nq=Math.floor((a.value-14)/(a.value/a.qty)),n=Math.floor(nq/3),q=[n,n,nq-2*n],risk=nq*a.value/a.qty*.1+28;
- const allowed=nq>=3&&q[0]*a.value/a.qty>=350&&(nq*a.value/a.qty+21)<=cap*.10*Number(regime.value)*(score<=95 ? .10 : score<=97 ? .15 : score<=99 ? .20 : .25)&&(nq*a.value/a.qty+21)<=Math.min(cash,cap*.02,cap*.04-sector,cap*.08*Number(regime.value)-total)&&risk<=cap*.002*Number(regime.value);
+ const allowed=nq>=3&&q[0]*a.value/a.qty>=350&&(nq*a.value/a.qty+21)<=cap*.10*factor*(score<=95 ? .10 : score<=97 ? .15 : score<=99 ? .20 : .25)&&(nq*a.value/a.qty+21)<=Math.min(cash,cap*.02,cap*.04-sector,cap*.08*factor-total)&&risk<=cap*.002*factor;
  tranches.textContent=allowed?'Variante in tre ingressi a prezzo invariato · '+q.join(' + ')+' azioni. Commissioni 28 € con una sola uscita. Rivaluta prima di ogni ingresso, mai in perdita.':'Tre ingressi esclusi per importo minimo, costi o rischio.'
  }
  }
  const tranches=node(card,'p',''),note=node(card,'p','');
- if(model){rank.value=String(model.score);regime.value=String(model.factor);rank.disabled=regime.disabled=true;review.hidden=true}
  function sync(){
  const snap=vfeTactical.get();
  if(!snap){note.textContent='Importa il portafoglio da Notion nella stessa scheda per precompilare i dati.';update();return}
  const {a,date}=snap;
- if(Date.now()-Date.parse(date)>7*86400000){note.textContent='Portafoglio del '+date+' oltre 7 giorni. Servono valori aggiornati.';update();return}
+ if(a.reduce((rest,v,i)=>i?rest-v:v,0)!==0){note.textContent='Portafoglio non riconciliato. Verifica i dati prima della simulazione.';update();return}
+ if(!Number.isFinite(Date.parse(date))||Date.parse(date)>Date.now()||Date.now()-Date.parse(date)>7*86400000){note.textContent='Portafoglio del '+date+' oltre 7 giorni. Servono valori aggiornati.';update();return}
  fields[0].value=(a[0]/100).toFixed(2);fields[1].value=(a[7]/100).toFixed(2);
  fields[3].value=a[9]?'':(a[2]/100).toFixed(2);
  fields[2].value=fields[4].value=a[2]||a[9]?'':'0';
@@ -1174,8 +1198,8 @@ function quotaVFE(box,node,price,unit,model){
 function panel33(parent,node,rows,unit,sym){
  const x=signal33(rows),box=node(parent,'div','');box.className='decision33';box.dataset.state=x.state;
  node(box,'small','SEGNALE TECNICO · GIORNALIERO · '+rows.at(-1).date);
- node(box,'h3',x.state);node(box,'p',x.why);
- vfeTactical.panel(box,node,rows,unit,sym,quotaVFE,x.state);if(x.state==='ACQUISTARE')quotaVFE(box,node,rows.at(-1).close,unit);
+ node(box,'h3',x.state);node(box,'p',x.why);if(x.state==='ACQUISTARE')node(box,'p','Segnale tecnico. Apri Trading tattico per verificare i filtri prima di simulare la quota.');
+ vfeTactical.panel(box,node,rows,unit,sym,quotaVFE,x.state);
  const fmt34=v=>v.toLocaleString('it-IT',{maximumFractionDigits:3});
  node(box,'strong','Punteggio tecnico · '+(x.w?fmt34(x.w.score)+'/100':'N/D'));
  node(box,'p','50 = neutro. Pesi sperimentali, non validati. Il punteggio non è una probabilità.');
