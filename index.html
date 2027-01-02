@@ -151,20 +151,30 @@ async function series(sym,end){
  }catch{throw Error('Serie rettificata mancante o incompleta · '+sym)}finally{clearTimeout(timer)}
 }
 function exits(rows,i,entry,qty,fx){
- if(i<63||!(entry>0&&qty>=1&&Number.isSafeInteger(qty)&&fx>0))throw Error('Controlla i valori e includi almeno 63 sedute prima dell’ingresso.');
- let high=entry,floor=0,stop=entry*.9;
+ if(i<63||![entry,qty,fx].every(Number.isFinite)||!(entry>0&&qty>=1&&Number.isSafeInteger(qty)&&fx>0))throw Error('Controlla i valori e includi almeno 63 sedute prima dell’ingresso.');
+ let high=entry,floor=0,stop=entry*.9,active=false;
  for(let k=i;k<rows.length;k++){
  const p=rows[k].close;
- if(high>=entry*1.1){
- const atr=mean(rows.slice(k-13,k+1).map((r,j)=>Math.max(r.high,rows[k-14+j].close)-Math.min(r.low,rows[k-14+j].close)));
- if(!(atr>0))throw Error('ATR non disponibile.');
- floor=Math.max(floor,Math.max(high,p)-(p>1.2*rows[k-63].close?4:3)*atr);
+ if(!(Number.isFinite(p)&&p>0))throw Error('Prezzo non disponibile.');
+ if(active){
+ const tr=rows.slice(k-13,k+1).map((r,j)=>{
+ if(!(r.high>=r.close&&r.low>0&&r.low<=r.close))throw Error('Massimi o minimi non validi.');
+ const prev=rows[k-14+j].close;
+ return Math.max(r.high,prev)-Math.min(r.low,prev)
+ });
+ const atr=mean(tr);
+ if(!(Number.isFinite(atr)&&atr>0))throw Error('ATR non disponibile.');
+ floor=Math.max(floor,Math.max(high,p)-(p/rows[k-63].close>1.2?4:3)*atr);
  stop=Math.max(entry+14/(qty*fx),floor)
  }
  if(p<=stop)return 'Soglia di uscita raggiunta in chiusura il '+rows[k].date+' · livello '+fmt(stop)+'. Verifica la prima apertura successiva.';
- high=Math.max(high,p)
+ high=Math.max(high,p);
+ if(!active&&high/entry>=1.1-1e-12){
+ active=true;
+ if(k===rows.length-1)return 'Prima chiusura a +10% o oltre il '+rows[k].date+'. Dalla prossima seduta pareggio stimato '+fmt(entry+14/(qty*fx))+' e stop mobile da ricalcolare alla chiusura.'
  }
- return 'Soglia all’ultima chiusura '+fmt(stop)+' · massimo delle chiusure '+fmt(high)+(high>=1.1*entry?' · protezione attiva dalla seduta successiva al +10%.':' · stop iniziale −10%.')
+ }
+ return 'Soglia all’ultima chiusura '+fmt(stop)+' · massimo delle chiusure '+fmt(high)+(active?' · protezione attiva dalla seduta successiva al +10%.':' · stop iniziale −10%.')
 }
 function panel(box,node,rows,unit,sym,quota,signal){
  const d=node(box,'details','');node(d,'summary','Trading tattico · metodo A e gestione posizione');
@@ -186,7 +196,7 @@ function panel(box,node,rows,unit,sym,quota,signal){
  };
  sectorPanel(d,node,end)
  }
- node(d,'h4','Posizione aperta · uscita A');
+ node(d,'h4','Posizione aperta · uscita A e protezione +10%');
  node(d,'p','Prezzi nella stessa unità del grafico. Controllo sulle chiusure, senza esecuzione. Dopo +10% si applicano pareggio stimato e stop mobile a 3 ATR, 4 se il rendimento a 63 sedute supera il 20%. Verifica anche il canale.');
  const date=input('Prima seduta detenuta','date'),cost=input('Prezzo di carico ('+unit+')'),qty=input('Quantità'),fx=unit==='EUR'?null:input('Euro per unità di quotazione ('+unit+')');
  const run=node(d,'button','Calcola soglia di uscita'),out=node(d,'p',''),num=f=>Number(f.value.replace(',','.'));
@@ -201,7 +211,7 @@ function sectorPanel(d,node,end){
  try{
  if(Date.now()-Date.parse(end)>7*86400000)throw Error('Chiusure da aggiornare');
  const aligned=(a,s)=>{if(a.length<64||s.length<64||a.slice(-64).some((z,i)=>z.d!==s.at(i-64).d))throw Error('Date disallineate');return a.slice(-64).map(z=>z.c)};
- const ret=(c,n)=>last(c)/c.at(-1-n)-1,vol=a=>last(a).v/mean(a.slice(-21,-1).map(z=>z.v));
+ const ret=(c,n)=>last(c)/c.at(-1-n)-1,vol=a=>{const avg=mean(a.slice(-21,-1).map(z=>z.v));return avg>0?last(a).v/avg:NaN};
  const spy=await series('SPY',end),s=aligned(spy,spy),list=[];
  for(const etf of Object.keys(sectors)){
  if(!d.isConnected)return;
@@ -1126,7 +1136,7 @@ function quotaVFE(box,node,price,unit,model){
  out.textContent=(model?'P50 automatico · ':v?'P50 manuale · ':'Scenario senza verifica P50 · fascia minima · ')+regime.value*100+'% del budget tattico attivato · '+(a.qty? a.qty+(a.qty===1?' azione':' azioni')+' · '+euro(a.value)+' ('+a.weight.toLocaleString('it-IT',{maximumFractionDigits:2})+'% del capitale). Esborso con acquisto '+euro(a.entry)+'. Stop teorico '+(p*1.0005*.9).toLocaleString('it-IT',{maximumFractionDigits:6})+' '+unit+'. Perdita stimata allo stop con commissioni '+euro(a.loss)+'.':'0 € · Nessun ingresso. Verifica soglia P50, limiti e minimo di 350 € dopo arrotondamento.');
  if(a.qty>=3){
  const nq=Math.floor((a.value-14)/(a.value/a.qty)),n=Math.floor(nq/3),q=[n,n,nq-2*n],risk=nq*a.value/a.qty*.1+28;
- const allowed=nq>=3&&q[0]*a.value/a.qty>=350&&(nq*a.value/a.qty+21)<=cap*.10*Number(regime.value)*(score<=95?.10:score<=97?.15:score<=99?.20:.25)&&(nq*a.value/a.qty+21)<=Math.min(cash,cap*.02,cap*.04-sector,cap*.08*Number(regime.value)-total)&&risk<=cap*.002*Number(regime.value);
+ const allowed=nq>=3&&q[0]*a.value/a.qty>=350&&(nq*a.value/a.qty+21)<=cap*.10*Number(regime.value)*(score<=95 ? .10 : score<=97 ? .15 : score<=99 ? .20 : .25)&&(nq*a.value/a.qty+21)<=Math.min(cash,cap*.02,cap*.04-sector,cap*.08*Number(regime.value)-total)&&risk<=cap*.002*Number(regime.value);
  tranches.textContent=allowed?'Variante in tre ingressi a prezzo invariato · '+q.join(' + ')+' azioni. Commissioni 28 € con una sola uscita. Rivaluta prima di ogni ingresso, mai in perdita.':'Tre ingressi esclusi per importo minimo, costi o rischio.'
  }
  }
